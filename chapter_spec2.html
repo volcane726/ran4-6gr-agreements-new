@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6G spectrum (part II) · RAN4 6G 协议进展</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4338ca;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,#1e1b4b,#312e81 55%,#3730a3);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand a{color:#fff}
+.brand small{opacity:.72;font-weight:400;font-size:12px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:5px 12px;border-radius:6px;font-size:13px}
+.nav-links a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.nav-links a.active{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{padding:6px 10px 6px 30px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:13px;width:300px;outline:none}
+.searchbox input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.75}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:278px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0 40px;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}
+.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{opacity:.55;font-size:11px;white-space:nowrap}
+.sidebar .grp{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.main{flex:1;min-width:0;padding:24px 28px 64px}
+.wrap{max-width:1160px;margin:0 auto}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 4px;font-size:24px;color:#1e1b4b;line-height:1.3}
+.hero .subtitle{color:#475569;font-size:14px;margin:2px 0 8px}
+.hero p{margin:6px 0 0;color:#475569;font-size:14px}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
+.hero .contact b{color:#1e1b4b}
+.hero .contact svg{vertical-align:-2px;margin-right:4px}
+/*BUSUANZI*/
+.pvbar{text-align:right;font-size:14px;color:#475569;margin:0 0 10px}
+.pvbox{display:none}
+.pvbox b{color:#4f46e5;font-size:15px;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block;vertical-align:middle}
+.bd-ok{background:#dcfce7;color:#166534}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}
+.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.bd-extra{background:#e2e8f0;color:#475569;margin-left:6px}
+.bd-rrm{background:#ede9fe;color:#5b21b6;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 14px;text-align:center;min-width:82px}
+.stat .n{font-size:20px;font-weight:700;color:#4338ca;line-height:1.2}
+.stat .l{font-size:11px;color:#475569;letter-spacing:.03em}
+#statline{color:#475569;font-size:13px;margin-left:4px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px 17px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:3px}
+.card .s{font-size:12px;color:#64748b;margin-bottom:5px}
+.card .c{font-size:12px;color:#64748b}
+.card .c b{color:#4338ca;font-size:15px;margin-right:2px}
+.card.hit,.topic-box.hit{border-color:#fbbf24;box-shadow:0 0 0 1px #fde68a}
+.topic-box{background:#fff;border:1px solid #dbe3ef;border-left:4px solid #16a34a;border-radius:10px;margin:18px 0;box-shadow:0 1px 3px rgba(15,23,42,.06);scroll-margin-top:66px;overflow:hidden}
+.box-head{padding:13px 18px 11px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0;position:relative}
+.box-title{font-size:17px;color:#1e1b4b;margin:6px 0 4px;font-weight:700;padding-right:150px}
+.box-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+.box-sub .sep{opacity:.55;margin:0 5px}
+.box-link{position:absolute;top:14px;right:18px;font-size:12px;color:#4f46e5;background:#eef2ff;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.box-link:hover{background:#e0e7ff;text-decoration:none}
+.box-body{padding:14px 18px 18px}
+.topic-box.variant{border-left-color:#d97706}
+.doc-part + .doc-part{border-top:1px dashed #cbd5e1;margin-top:16px;padding-top:14px}
+.doc-part-head{margin-bottom:8px}
+.doc-part-title{font-weight:600;color:#1e1b4b;font-size:14px;margin-top:3px}
+.box-hint{font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+/* Word body base */
+.wbody{font-family:"Times New Roman",serif;font-size:10pt;color:#000;line-height:normal;max-width:740px;overflow-x:auto;overflow-wrap:break-word}
+.wbody img.w-img{max-width:100%;height:auto}
+.wbody .w-table-wrap{overflow-x:auto;max-width:100%;margin:6px 0}
+.wbody table{border-collapse:collapse;max-width:100%}
+.wbody ins{text-decoration:underline}
+.wbody del{text-decoration:line-through}
+.wbody .slide-stack{max-width:100%}
+.wbody .slide-img{display:block;width:100%;max-width:920px;height:auto;margin:10px auto;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+mark.hit{background:#fde047;color:#1f2937;padding:0 1px;border-radius:2px}
+.wbody mark.hit{color:inherit;font-weight:inherit}
+/* matrix */
+.matrix-wrap{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px}
+table.matrix{border-collapse:collapse;width:100%;font-size:12px;min-width:980px}
+table.matrix th,table.matrix td{border:1px solid #e2e8f0;padding:5px 6px;text-align:center;vertical-align:middle}
+table.matrix thead th{background:#eef2ff;color:#312e81;font-weight:600;white-space:nowrap}
+table.matrix thead th a{color:#312e81}
+table.matrix tbody th{text-align:left;background:#f8fafc;font-weight:600;white-space:normal;min-width:210px}
+table.matrix tbody th a{color:#1e1b4b}
+table.matrix tr.extra-row tbody th{background:#fafafa}
+.mx-cell{display:block;border-radius:6px;padding:3px 4px;font-size:10.5px;line-height:1.35;white-space:nowrap}
+a.mx-cell.has{background:#dcfce7;color:#166534;font-weight:600}
+a.mx-cell.has:hover{background:#bbf7d0;text-decoration:none}
+a.mx-cell.variant{background:#fef3c7;color:#92400e;font-weight:600}
+a.mx-cell.variant:hover{background:#fde68a;text-decoration:none}
+span.mx-empty{color:#cbd5e1}
+.matrix-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin:8px 2px 0;align-items:center}
+.noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+.note-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:9px 13px;font-size:13px;margin-top:10px}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+@media(max-width:980px){.sidebar{display:none}.main{padding:16px 14px 50px}.topbar{gap:8px}.brand small{display:none}.searchbox{width:100%;margin-left:0}.searchbox input{width:100%}.hero{padding:16px}.box-title{padding-right:0}.box-link{position:static;display:inline-block;margin-top:6px}.wbody{max-width:100%}}
+
+#doc_R42602292 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602292 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602292 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602292 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602292 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602292 h3{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:111.05pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602292 h4{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602292 h5{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602292 h6{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602292 p.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 li.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 div.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602292 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602292 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602292 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602292 span.a{font-family:"MS Mincho"}
+#doc_R42602292 .MsoChpDefault{font-size:10.0pt}
+#doc_R42602292 ol{margin-bottom:0cm}
+#doc_R42602292 ul{margin-bottom:0cm}
+#doc_R42604708 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42604708 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42604708 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42604708 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42604708 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42604708 h3{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:111.05pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42604708 h4{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42604708 h5{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42604708 h6{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42604708 p.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 li.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 div.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42604708 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42604708 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42604708 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42604708 span.a{font-family:"MS Mincho"}
+#doc_R42604708 .MsoChpDefault{font-size:10.0pt}
+#doc_R42604708 ol{margin-bottom:0cm}
+#doc_R42604708 ul{margin-bottom:0cm}
+#doc_R42607342 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607342 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607342 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607342 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607342 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607342 h3{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607342 h4{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607342 h5{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607342 h6{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607342 p.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 li.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 div.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607342 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607342 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607342 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607342 span.a{font-family:"MS Mincho"}
+#doc_R42607342 .MsoChpDefault{font-size:10.0pt}
+#doc_R42607342 ol{margin-bottom:0cm}
+#doc_R42607342 ul{margin-bottom:0cm}
+#doc_R42612243 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612243 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612243 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612243 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612243 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612243 h3{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612243 h4{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612243 h5{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612243 h6{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612243 p.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 li.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 div.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612243 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612243 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612243 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612243 span.a{font-family:"MS Mincho"}
+#doc_R42612243 .MsoChpDefault{font-size:10.0pt}
+#doc_R42612243 ol{margin-bottom:0cm}
+#doc_R42612243 ul{margin-bottom:0cm}
+#doc_R42621657 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:106%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621657 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:106%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621657 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:106%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621657 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621657 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:92.55pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621657 h3{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:111.05pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621657 h4{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621657 h5{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621657 h6{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621657 p.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 li.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 div.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621657 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621657 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621657 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621657 span.a{font-family:"MS Mincho"}
+#doc_R42621657 .MsoChpDefault{font-size:10.0pt}
+#doc_R42621657 ol{margin-bottom:0cm}
+#doc_R42621657 ul{margin-bottom:0cm}
+#doc_R42632183 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:106%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632183 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:106%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632183 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:8.0pt;margin-left:0cm;line-height:106%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632183 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632183 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:92.55pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632183 h3{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:111.05pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632183 h4{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632183 h5{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:105.0pt;text-indent:-21.0pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632183 h6{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632183 p.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 li.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 div.MsoHeading7{margin-top:6.0pt;margin-right:5.0pt;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632183 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632183 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632183 p.TAC{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 li.TAC{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 div.TAC{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42632183 span.TACChar{font-family:"Arial",sans-serif}
+#doc_R42632183 span.a{font-family:"MS Mincho"}
+#doc_R42632183 .MsoChpDefault{font-size:10.0pt}
+#doc_R42632183 ol{margin-bottom:0cm}
+#doc_R42632183 ul{margin-bottom:0cm}</style></head><body><div class="topbar"><div class="brand"><a href="index.html">RAN4 · 6G 协议进展</a><small>TSG-RAN WG4 #116bis–#121 · 6G WF 汇编</small></div><div class="nav-links"><a href="index.html#by-meeting" class="">按会议</a><a href="index.html#by-chapter" class="active">按章节</a><a href="index.html#matrix">进展总览</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索议题 / R4 文稿号 / 关键词…" autocomplete="off"></div></div><div class="layout"><aside class="sidebar"><h3>覆盖会议</h3><a href="#m118"><span>RAN4 #118</span><span class="count">1 份</span></a><a href="#m118bis"><span>RAN4 #118bis</span><span class="count">1 份</span></a><a href="#m119"><span>RAN4 #119</span><span class="count">1 份</span></a><a href="#m120"><span>RAN4 #120</span><span class="count">1 份</span></a><a href="#m120bis"><span>RAN4 #120bis</span><span class="count">1 份</span></a><a href="#m121"><span>RAN4 #121</span><span class="count">1 份</span></a><div class="grp"><h3>全部议题章节</h3><a href="chapter_sys1.html"><span>6G system parameter (part I)</span><span class="count">8</span></a><a href="chapter_sys2.html"><span>6G system parameter (part II)</span><span class="count">6</span></a><a href="chapter_rf1.html"><span>6G general RF and UE RF (part I)</span><span class="count">8</span></a><a href="chapter_rf2.html"><span>6G general RF and UE RF (part II)</span><span class="count">6</span></a><a href="chapter_spec1.html"><span>6G spectrum (part I)</span><span class="count">8</span></a><a href="chapter_spec2.html" class="active"><span>6G spectrum (part II)</span><span class="count">6</span></a><a href="chapter_rrm1.html"><span>6G RRM (part I)</span><span class="count">8</span></a><a href="chapter_rrm2.html"><span>6G RRM (part II)</span><span class="count">4</span></a><a href="chapter_ai1.html"><span>6G AI (part I)</span><span class="count">8</span></a><a href="chapter_ai2.html"><span>6G AI (part II)</span><span class="count">4</span></a><a href="chapter_sharing.html"><span>6G spectrum sharing</span><span class="count">8</span></a><a href="chapter_opef.html"><span>6G operation efficiency</span><span class="count">8</span></a><a href="chapter_demod1.html"><span>6G_Demod_Part1</span><span class="count">8</span></a><a href="chapter_demod2.html"><span>6G_Demod_Part2</span><span class="count">5</span></a><a href="chapter_ota.html"><span>6G_testability_OTA</span><span class="count">8</span></a><a href="chapter_bsrf.html"><span>6G BS RF and co-existence</span><span class="count">3</span></a><a href="chapter_sensing.html"><span>6G sensing</span><span class="count">2</span></a><a href="chapter_siplan.html"><span>6G SI workplan</span><span class="count">1</span></a><a href="chapter_resp.html"><span>6G RRM test case responsibility (RAN4/RAN5)</span><span class="count">1</span></a></div></aside><main class="main"><div class="wrap"><div class="hero"><h1>6G spectrum (part II)</h1><div class="subtitle"><span class="badge bd-ok">核心议题 · Main session</span></div><p>本页按会议时间顺序汇总该议题的 6 份已同意 WF，覆盖 6/8 次会议；每个会议的内容完整放在一个框内。</p><div class="stats"><div class="stat"><div class="n">6</div><div class="l">覆盖会议</div></div><div class="stat"><div class="n">6</div><div class="l">WF 文档</div></div><div class="stat"><div class="n">13</div><div class="l">表格</div></div><div class="stat"><div class="n">3</div><div class="l">图片 / 公式</div></div><span id="statline"></span></div></div><div id="noresult" class="noresult">没有匹配的内容。</div><section class="topic-box" id="m118" data-extra=""><div class="box-head"><a class="box-link" href="meeting_118.html#chap_spec2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2602292</span></div><h2 class="box-title">RAN4 #118</h2><div class="box-sub">WF on [118][104-B] 6G spectrum (part II)<br>Agenda item 8.1<span class="sep">·</span>Source: Feature Lead (China Telecom)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42602292"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">0</span><span style="color:black">Introduction</span></h1>
+
+</div>
+
+<p class="MsoNormal"><b><span style="color:black">Back ground: Agreement
+in WF of R4-2522463 in RAN4 #117</span></b></p>
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="642" valign="top" style="width:481.55pt;border:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="font-size:10.5pt;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:10.5pt">RAN4 to study the
+  Band Group Concept to structure the RF requirement improvement </span></p>
+  <p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="font-size:10.5pt;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:10.5pt">Concept of band group
+  includes RF requirements simplifications and FFS on whether include RF
+  architecture assumptions.</span></p>
+  <p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="font-size:10.5pt;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:10.5pt">Note that the Band
+  Group Concept is not a replacement to normal CA.</span></p>
+  <p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="font-size:10.5pt;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:10.5pt">No restriction on
+  operators’ request on band combination</span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span style="color:black">Topic #1: </span><span style="color:black">Band group concept study</span></h1>
+
+</div>
+
+<h2><span style="color:black;display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span style="color:black">Open issues summary</span></h2>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt"><span style="color:black;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span style="color:black">Sub-topic 1-1 Scopes for band
+group study</span></h3>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-1: </span></u></b><b><u><span style="color:black">Sco</span></u></b><b><u><span style="color:black">pes for band group study in 6G</span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreements: </span></b></p>
+
+<p class="MsoNormal"><span style="color:black">RAN4 to study the Band
+Group Concept to structure the RF requirement improvement, which includes RF
+requirements simplifications.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Study the benefits and
+feasibility for below options for band group definition</span><span style="color:black"> for </span><span style="color:black">RF
+requirement improvement</span><span style="color:black">/</span><span style="color:black">simplifications</span><span style="color:black">.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 1: based on
+operators’ requests</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 2: based on
+region/country’s spectrum allocation.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black">Example for Option 1 and Option 2 band group
+definition</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="163" valign="top" style="width:121.95pt;border:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band groups </span></b></p>
+  </td>
+  <td width="164" valign="top" style="width:123.3pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Supported bands </span></b></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>CA with in band group</span></b></p>
+  </td>
+  <td width="154" valign="top" style="width:115.55pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="line-height:normal;vertical-align:baseline"><b><span style='font-size:10.0pt;font-family:"Calibri",sans-serif;color:black'>Descriptions (Reason for supported bands in one band group)</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="163" valign="top" style="width:121.95pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>[BG1]</span></p>
+  </td>
+  <td width="164" valign="top" style="width:123.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>n5, n8</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>CA_n5-n8</span></p>
+  </td>
+  <td width="154" valign="top" style="width:115.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Adjacent bands</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="163" valign="top" style="width:121.95pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>[BG2]</span></p>
+  </td>
+  <td width="164" valign="top" style="width:123.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>n1, n3,</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>CA_n1-n3</span></p>
+  </td>
+  <td width="154" valign="top" style="width:115.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Adjacent bands</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="163" valign="top" style="width:121.95pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>[BG3]</span></p>
+  </td>
+  <td width="164" valign="top" style="width:123.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>n78</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'> </span></p>
+  </td>
+  <td width="154" valign="top" style="width:115.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="488" colspan="3" valign="top" style="width:366.0pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Note: CAs across band groups are composed with one band/CA per
+  band group</span></p>
+  </td>
+  <td width="154" valign="top" style="width:115.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'> </span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 3: based on operating frequency range
+considering companies’ input.</span></p>
+
+<p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black">Example for Option 3 band group definition</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="184" valign="top" style="width:138.25pt;border:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band group </span></b></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Operating frequency </span></b></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Supported bands </span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="184" valign="top" style="width:138.25pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>[BG1]</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>TBD</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>TBD</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="184" valign="top" style="width:138.25pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>…</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>…</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>…</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 4: Other options are
+not precluded.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:32.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Study how to
+structure/specify requirements such as delta TIB, delta RIB and MSD etc.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:73.0pt;text-indent:-18.0pt"><span style="color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span style="color:black">Whether delta TIB, delta RIB
+parameters will be retained in 6G is under discussion in UE RF session</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">FFS on </span><span style="color:black">benefits and feasibility for band group related
+UE capabilities. </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">FFS on band switching
+operation mode for inter-band combination within the band group which is based
+on UE capability on top of the current CA operation.</span></p>
+
+<p class="MsoNormal"><span style="color:black"> </span></p>
+
+<p class="MsoNormal"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center"><b><span style="font-size:14.0pt;color:#0070C0;background:yellow">Below
+captures information for reference </span></b></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><u><span style="color:black"><span style="text-decoration:none"> </span></span></u></b></p>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-2: Requirements structure for band group</span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Proposals</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 1:</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="137" valign="top" style="width:103.05pt;border:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band group </span></b></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Operating frequency </span></b></p>
+  </td>
+  <td width="141" valign="top" style="width:105.75pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Supported bands </span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="137" valign="top" style="width:103.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>FR1-BG1</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>&lt;1GHz</span></p>
+  </td>
+  <td width="141" valign="top" style="width:105.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band 8, 20,28</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="137" valign="top" style="width:103.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>FR1-BG2</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>1GHz ~ 2.3GHz</span></p>
+  </td>
+  <td width="141" valign="top" style="width:105.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band 1, 3, 39</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="137" valign="top" style="width:103.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>FR1-BG3</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>2.3 GHz ~3GHz</span></p>
+  </td>
+  <td width="141" valign="top" style="width:105.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band 7, 40, 41 </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="137" valign="top" style="width:103.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>FR1-BG4</span></p>
+  </td>
+  <td width="184" valign="top" style="width:138.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>3GHz ~5GHz</span></p>
+  </td>
+  <td width="141" valign="top" style="width:105.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black'>Band 77, 79</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 2:</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr style="height:19.35pt">
+  <td width="77" style="width:58.05pt;border:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">Frequency</span></b><b><span style="color:black"> group numbering</span></b></p>
+  </td>
+  <td width="196" style="width:147.25pt;border:solid #000000 1.0pt;border-left:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">Frequency range</span></b></p>
+  </td>
+  <td width="123" style="width:92.15pt;border:solid #000000 1.0pt;border-left:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">Definition</span></b></p>
+  </td>
+  <td width="85" style="width:63.8pt;border:solid #000000 1.0pt;border-left:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">SCS (kHz)</span></b></p>
+  </td>
+ </tr>
+ <tr style="height:19.35pt">
+  <td width="77" valign="top" style="width:58.05pt;border:solid #000000 1.0pt;border-top:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">1</span></p>
+  </td>
+  <td width="196" valign="top" style="width:147.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">Around 400MHz</span><span style="color:black">
+  </span><span style="color:black">~</span><span style="color:black"> </span><span style="color:black">1695MHz</span></p>
+  </td>
+  <td width="123" valign="top" style="width:92.15pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">Low band</span></p>
+  </td>
+  <td width="85" style="width:63.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">15</span></p>
+  </td>
+ </tr>
+ <tr style="height:19.35pt">
+  <td width="77" valign="top" style="width:58.05pt;border:solid #000000 1.0pt;border-top:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">2</span></p>
+  </td>
+  <td width="196" valign="top" style="width:147.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">1695MHz</span><span style="color:black"> </span><span style="color:black">~</span><span style="color:black"> </span><span style="color:black">2690MHz</span></p>
+  </td>
+  <td width="123" valign="top" style="width:92.15pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">Mid band</span></p>
+  </td>
+  <td width="85" style="width:63.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">15</span></p>
+  </td>
+ </tr>
+ <tr style="height:19.35pt">
+  <td width="77" valign="top" style="width:58.05pt;border:solid #000000 1.0pt;border-top:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">3</span></p>
+  </td>
+  <td width="196" valign="top" style="width:147.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">2690MHz</span><span style="color:black"> </span><span style="color:black">~</span><span style="color:black"> </span><span style="color:black">3300MHz</span></p>
+  </td>
+  <td width="123" valign="top" style="width:92.15pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">High band</span></p>
+  </td>
+  <td width="85" style="width:63.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">30</span></p>
+  </td>
+ </tr>
+ <tr style="height:19.35pt">
+  <td width="77" valign="top" style="width:58.05pt;border:solid #000000 1.0pt;border-top:none;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">…</span></p>
+  </td>
+  <td width="196" valign="top" style="width:147.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">…</span></p>
+  </td>
+  <td width="123" valign="top" style="width:92.15pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">…</span></p>
+  </td>
+  <td width="85" style="width:63.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:19.35pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">…</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 3:</span></p>
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" width="520" style="width:389.8pt;margin-left:35.2pt;border-collapse:collapse;border:none">
+ <tr>
+  <td width="76" style="width:2.0cm;border:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><b><span style='font-family:"Calibri",sans-serif;color:black'>Band Group</span></b></p>
+  </td>
+  <td width="104" style="width:77.95pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><b><span style='font-family:"Calibri",sans-serif;color:black'>Frequency Range</span></b></p>
+  </td>
+  <td width="142" style="width:106.35pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><b><span style="color:black">Representative NR Bands (Example)</span></b></p>
+  </td>
+  <td width="198" style="width:148.8pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><b><span style='font-family:"Calibri",sans-serif;color:black'>Description</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="76" style="width:2.0cm;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>BG-L</span></p>
+  </td>
+  <td width="104" style="width:77.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>sub-1 GHz</span></p>
+  </td>
+  <td width="142" style="width:106.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style="color:black">n5, n8, n12, n20, n28</span></p>
+  </td>
+  <td width="198" style="width:148.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>Coverage-oriented,
+  strong harmonic impact</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="76" style="width:2.0cm;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>BG-M1</span></p>
+  </td>
+  <td width="104" style="width:77.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>1.4 – 2.3 GHz</span></p>
+  </td>
+  <td width="142" style="width:106.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style="color:black">n1, n3, n66</span></p>
+  </td>
+  <td width="198" style="width:148.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>Low/Mid boundary</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="76" style="width:2.0cm;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>BG-M2</span></p>
+  </td>
+  <td width="104" style="width:77.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>2.3 – 3.0 GHz</span></p>
+  </td>
+  <td width="142" style="width:106.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style="color:black">n7, n38, n40, n41</span></p>
+  </td>
+  <td width="198" style="width:148.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>Upper mid-band</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="76" style="width:2.0cm;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>…</span></p>
+  </td>
+  <td width="104" style="width:77.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>…</span></p>
+  </td>
+  <td width="142" style="width:106.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style="color:black">…</span></p>
+  </td>
+  <td width="198" style="width:148.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style='font-family:"Calibri",sans-serif;color:black'>…</span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 4:</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" align="left" style="border-collapse:collapse;border:none;margin-left:6.75pt;margin-right:6.75pt">
+ <tr>
+  <td width="223" valign="top" style="width:167.6pt;border:solid #000000 1.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">Frequency ranges</span></b></p>
+  </td>
+  <td width="128" valign="top" style="width:96.2pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">Band group No</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="223" valign="top" style="width:167.6pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">[410MHz]-1GHz</span></p>
+  </td>
+  <td width="128" valign="top" style="width:96.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">0</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="223" valign="top" style="width:167.6pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">1.3GHz-1.695GHz</span></p>
+  </td>
+  <td width="128" valign="top" style="width:96.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">1</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="223" valign="top" style="width:167.6pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">1.695GHz-2.4GHz</span></p>
+  </td>
+  <td width="128" valign="top" style="width:96.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">2</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="223" valign="top" style="width:167.6pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black">…</span></p>
+  </td>
+  <td width="128" valign="top" style="width:96.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><b><span style="color:black">…</span></b></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 5:</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>Band group </span></b></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>Frequency range</span></b></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border:solid #000000 1.0pt;border-left:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>Corresponding bands</span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG1</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>&lt;1 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>n5, n8, n20, n26, n28,
+  n105,…</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG2</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>1.4 GHz – 2.2 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>n1, n2, n3, n34, n39, n66,…</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG3</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>2.3 GHz – 2.7 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>n7, n38, n40, n41,…</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG4</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>3.3 GHz – 5 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>n48, n77, n78, n79</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG5</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>5 GHz – 7 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>n96, n102, n104</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG6</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>7 GHz – 15 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>TBD</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>BG7</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>24.25 GHz – 52.6 GHz</span></p>
+  </td>
+  <td width="227" valign="top" style="width:6.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="20" style="margin-right:10.0pt;vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Times New Roman",serif;color:black'>n257, n258, n259, n260,
+  n261, n262</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:black"> </span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Recommended WF</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">For the reference of issue
+1-1-1 discussion</span></p>
+
+<p class="MsoNormal"><b><span style="color:black"> </span></b></p>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-3:
+Operation mode for inter-band combination</span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Proposals</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 1: Only legacy CA
+operation </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 2: Both band
+switching and legacy CA operation</span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Recommended WF</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">TBA</span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><u><span style="color:black"><span style="text-decoration:none"> </span></span></u></b></p>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-4: The
+applicable inter-band combinations for band switching operation mode</span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Proposals</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 1: Per specific
+inter-band combination</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 2: Inter-band
+combinations within certain frequency range</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Option 3: All inter-band
+combinations to be defined</span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Recommended WF</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:10.0pt;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">TBA</span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><u><span style="color:black"><span style="text-decoration:none"> </span></span></u></b></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span style="color:black">Topic #2: Spectrum related
+regulatory survey</span></h1>
+
+</div>
+
+<h2><span style="color:black;display:inline-block;text-indent:0;width:28.80pt" class="w-mark">2.1</span><span style="color:black">Open issues summary</span></h2>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">2.1.1</span><span style="font-size:12.0pt;color:black">Sub-topic 2-1 Potential 6G
+operating bands survey</span></h3>
+
+<p class="MsoNormal"><span style="color:black">Many companies provided
+their observations and servey at different regions on potential 6G bands. Most
+views think we should discuss bands around 7GHz at first and keep following
+guidance from WRC in 6G. </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 2-1-1:
+Candidate 6G operating bands survey</span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Proposals</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Proposal 1: RAN4 can
+consider the candidate 6G operating bands in these refarming FR1 bands from 5G
+NR and 6G new spectrums (7.125~15.35GHz) as following priority</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">1<sup>st</sup> Priority is
+around 7GHz and these 5G NR refarming bands in FR1.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">2<sup>nd</sup> priority is
+around 15GHz.</span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Recommended WF</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Encourage companies to give
+input to the TR38.760-4 based on above proposal</span></p></div></div></section><section class="topic-box" id="m118bis" data-extra=""><div class="box-head"><a class="box-link" href="meeting_118bis.html#chap_spec2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2604708</span></div><h2 class="box-title">RAN4 #118bis</h2><div class="box-sub">WF on [118bis][104-B] 6G spectrum (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Moderator (China Telecom)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42604708"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">0</span><span style="color:black">Introduction</span></h1>
+
+</div>
+
+<p class="MsoNormal"><span style="color:black">According to chairman’s
+guidance, the topics/sub-topics for [118bis] [104-B] 6G spectrum (part II) are
+listed as follows:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Topic#1: [8.5.3] </span><span style="color:black">Band</span><span style="color:black">
+combination simplification and </span><span style="color:black">band
+group concept study</span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span style="color:black">Topic #1: </span><span style="color:black">Band</span><span style="color:black">
+combination simplification and </span><span style="color:black">band
+group concept study</span></h1>
+
+</div>
+
+<h2><span style="color:black;display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span style="color:black">Open issues summary</span></h2>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt"><span style="color:black;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span style="color:black">Sub-topic 1-1 Band combination
+simplification </span></h3>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-1: </span></u></b><b><u><span style="color:black">BCS in 6G </span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreements:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:22.0pt;text-indent:-22.0pt"><span style="background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">▯</span><span style="background:lime">RAN4 can assume all
+channel bandwidth supported for single CC are supported for CA by default. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">Any
+exception shall be explicitly indicated by the UE via e.g.:</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:110.65pt;text-indent:-18.0pt"><span style="background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="background:lime">signalling to indicate
+max and min CBW</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:110.65pt;text-indent:-18.0pt"><span style="background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="background:lime">signalling to indicate
+the max aggregated CBW</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:110.65pt;text-indent:-18.0pt"><span style="background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="background:lime">other indications not
+precluded </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:black"><span style="text-decoration:none"> </span></span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black;background:lime">Agreement
+for band combination simplification:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black;background:lime">Further
+discuss the impact and solution with above agreement of removing BCS.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="background:lime">Companies are encouraged
+to provide specific inputs and practical solutions on band combination
+simplification by considering the following situation:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">MSD
+requirement is discussed in UE RF thread</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">TIB and RIB
+is still under discussion in UE RF thread</span></p>
+
+<p class="MsoNormal"><span style="color:black">Chair: we will organize
+a joint discussion across UE RF and Spectrum on the MSD/TIB/RIB discussion in
+May. FLs from both sides will coordinate to lead the discussion. </span></p></div></div></section><section class="topic-box" id="m119" data-extra=""><div class="box-head"><a class="box-link" href="meeting_119.html#chap_spec2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2607342</span></div><h2 class="box-title">RAN4 #119</h2><div class="box-sub">WF on [119][104-B] 6G spectrum (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Moderator (China Telecom)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42607342"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">0</span><span style="color:black">Introduction</span></h1>
+
+</div>
+
+<p class="MsoNormal"><span style="color:black">According to chairman’s
+guidance, the topics/sub-topics for [119] [104-B] 6G spectrum (part II) are
+listed as follows:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Topic#1: [8.5.3] </span><span style="color:black">Band combination simplification</span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span style="color:black">Topic #1: </span><span style="color:black">Band</span><span style="color:black">
+combination simplification</span></h1>
+
+</div>
+
+<h2><span style="color:black;display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span style="color:black">Open issues summary</span></h2>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt"><span style="color:black;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span style="color:black">Sub-topic 1-1 General band
+combination simplification </span></h3>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-1: </span></u></b><b><u><span style="color:black">UE capability signalling to handle the removal
+of BCS </span></u></b></p>
+
+<p class="MsoNormal"><span style="color:black;background:lime">Agreements:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black;background:lime">At least for
+inter-band CA, the </span><span style="color:black;background:lime">maximum
+aggregated bandwidth should be indicated </span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black;background:lime">The other
+candidate exceptions which can be explicitly indicated by the UE may include:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:58.0pt;text-indent:-22.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">The maximum UL/DL channel
+bandwidth supported within a single CC</span></p>
+
+<p class="MsoListParagraph" style="margin-left:58.0pt;text-indent:-22.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">The minimum UL/DL channel
+bandwidth supported within a single CC</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><s><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span></s><span style="color:black;background:lime">Study
+how UE can indicate beyond aggregated bandwidth based on the number of CCs, the
+bandwidth of the CC’s, max MIMO layers and/or max modulation order (per CC or
+per band or per SFR) with aiming to simplifying the UE capability signaling
+which will be decided in RAN2. </span></p>
+
+<p class="MsoNormal"><span style="color:black"> </span></p>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt"><span style="color:black;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.2</span><span style="color:black">Sub-topic 1-1 RF requirement simplification
+via Sub-Frequency Range (SFR)  </span></h3>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-2-1: </span></u></b><b><u><span style="color:black">Framework</span></u></b><b><u><span style="color:black"> of defining RF requirements in 6G</span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black;background:lime">Agreements:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="background:lime">Strive to </span><span style="color:black;background:lime">establish a unified structural
+framework for 6G RF requirements. The candidate enhancements which are subject
+to feasibility study include, but not limited to :</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">Sub-Frequency
+Ranges (SFR), which aims to simplify the band combination RF requirements,
+derived from physical/practical RF constraints.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">A model to
+map the interference relationship/magnitude between and within SFRs.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black;background:lime">A
+pointer-based specification drafting principle for MSD (e.g., a master
+combination list pointing to LUTs for impairments).</span></p>
+
+<p class="MsoListParagraph" style="margin-left:78.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">◆</span><span style="color:black;background:lime">This
+discussion should be coordinated with the MSD related enhancement discussed in
+other thread</span></p></div></div></section><section class="topic-box" id="m120" data-extra=""><div class="box-head"><a class="box-link" href="meeting_120.html#chap_spec2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2612243</span></div><h2 class="box-title">RAN4 #120</h2><div class="box-sub">WF on [120][104-B] 6G spectrum (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (China Telecom)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42612243"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">0</span><span style="color:black">Introduction</span></h1>
+
+</div>
+
+<p class="MsoNormal"><span style="color:black">According to chairman’s
+guidance, the topics/sub-topics for [120] [104-B] 6G spectrum (part II) are
+listed as follows:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Topic#1: [8.5.3] </span><span style="color:black">Band combination simplification</span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span style="color:black">Topic #1: </span><span style="color:black">Band</span><span style="color:black">
+combination simplification</span></h1>
+
+</div>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt"><span style="color:black;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span style="color:black">Sub-topic 1-1 General band
+combination simplification </span></h3>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-1-1: </span></u></b><b><u><span style="color:black">New signalling for removing BCS in 6G  </span></u></b></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreements:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:0cm"><span style="color:black">Explicitly indicate the maximum aggregated
+bandwidth at least for 6G inter-band and intra-band CA per band combination. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:49.4pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">FFS on</span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">The definition of the aggregated bandwidth. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">The optionality of such indication.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">The definition of 6G spectrum aggregation.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">NOTE: this agreement can be revisited if it
+contradicts with the agreements of the aforementioned items. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:49.4pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">NOTE: BW class will be
+discussed separately. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:49.4pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Discuss whether to
+explicitly indicate Maximum and Minimum UL/DL channel bandwidth per CC for 6G
+inter-band and intra-band CA, including single CC. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:0cm"><span style="color:black">Discuss whether to reuse 5G reporting structure
+to report the max number of MIMO layers and max number of modulation order of
+UL/DL supported by UE per CC per band per band combination</span></p>
+
+<p class="MsoListParagraph" style="margin-left:49.4pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Study the consolidated
+envelope metric (e.g., considering data rate and baseband complexity) at least
+per band combination </span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">FFS on the definition of the envelope metric. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">Both network scheduling complexity and UE
+implementation flexibility should be taken into account. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:64.65pt;text-indent:-17.85pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:17.85pt" class="w-mark">○</span><span style="color:black">Coordination with RAN2 is required. </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1 style="border:none"><span style="color:black;display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span style="color:black">For Information</span></h1>
+
+</div>
+
+<p class="MsoNormal" style="margin-left:14.2pt"><span style="color:black"> </span></p>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:46.0pt;text-indent:-46.0pt"><span style="color:black;display:inline-block;text-indent:0;width:46.00pt" class="w-mark">2.1.1</span><span style="color:black">Sub-topic 1-2 RF requirement simplification via
+Sub-Frequency Range (SFR) </span></h3>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-2-1: </span></u></b><b><u><span style="color:black">Framework</span></u></b><b><u><span style="color:black"> for defining MSD requirements in 6G</span></u></b></p>
+
+<p class="MsoListParagraph" style="margin-left:1.0pt;text-indent:0cm"><span style="color:black">After last meeting, we agreed to strive to find
+a unified structural framework, like SFR based LUT or N×N interaction matrix,
+and specifically agreed on "a pointer-based specification drafting
+principle for MSD". </span><span>In this meeting, companies
+provided detailed methods on how to practically implement this pointer-based
+framework to map MSD requirements with SFRs without repeating values per band
+combination.</span></p>
+
+<p class="MsoNormal"><b><span>Proposals: </span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">1: Structure 6G UE RF specifications using a
+pointer-based Master Combination Table that references standalone Look-Up
+Tables (LUTs) for normative MSD values based on the defined MSD levels and SFR
+interaction rules. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">2: One way of specifying UL harmonic MSD is that
+a band combination that has an issue of uplink harmonic lists a pointer to the
+MSD LUT through the MSD Type identifier (UL2/DL1 to UL5/DL1). SFR relation is
+seen from the bands constituting the band combination and the agreed SFRs
+(Table 1)</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">3: A band combination that has an issue of
+harmonic mixing points to the MSD LUT through the MSD Type identifier (UL1/DL2
+to UL4/DL3), while the SFR relation is seen from the bands constituting the
+band combination and the agreed SFR frequency ranges</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">4: All cases of uplink harmonic must be
+presented in a combined 2 CA list of all band combinations that has any MSD
+type at the affected downlink band using the classification UL2DL1, UL3DL1,
+UL4DL1, UL5DL1 and these taxonomies point into the LUT for uplink harmonic.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">5: RAN4 may consider the minimum information for
+an SFR/LUT mapping entry, including the SFR name and frequency range or
+associated bands, the relevant SFR relation and affected band or CC where
+applicable, the RF requirement type, the RF impairment mechanism or order where
+applicable, the applicability condition, the corresponding LUT, table or clause
+pointer, and any combination-specific handling.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">6: RAN4 should further study SFR interaction
+classes and their applicability to RF requirement simplification, including the
+organization of reusable RF requirement profiles through SFR interaction
+entries and their relationship with future SFR segmentation, without
+predetermining the final SFR boundaries, requirement definitions, or normative
+values.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">7: No matter SFR or band group, RAN4 should try
+to define the MSD and deltaTib/Rib requirements as band combination agnostic.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal </span><span style="color:black">8: If RAN4 decides to define MSD for 6G band
+combinations, RAN4 should consider re-using 5G MSD for 6G band combinations
+unless 6G-specific RF characteristics justify a different requirement.</span></p>
+
+<p class="MsoNormal"><b><span>Summarized options:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Option 1: The Pointer-based
+Master Table &amp; Table Architecture. Create a single "Master Band
+Combination Table" listing supported combinations. Instead of explicit dB
+values, this table uses standardized "MSD Type Identifiers" (e.g.,
+UL1/DL2, IMD3, CBI1A) as pointers. These pointers direct to standalone LUTs
+where the actual normative dB values are organized based on SFR relationships.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Option 2: Direct re-use of
+5G MSD. Directly re-use 5G MSD for 6G band combinations unless 6G-specific RF
+characteristics justify a different requirement.</span></p>
+
+<p class="MsoNormal"><b><span>Recommended WF:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Agree on Option 1 to
+implement the pointer-based specification drafting principle for 6G MSD
+requirements, including</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black">Master Combination Table: A
+consolidated table listing affected band combinations. Instead of normative dB
+values, this table shall utilize standardized MSD Type Identifiers (e.g.,
+ULx/DLy for harmonics/mixing, IMDx for intermodulation) as pointers.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black">Standalone MSD LUTs:
+Independent Look-Up Tables categorized by the aforementioned MSD Type
+Identifiers. The normative dB values within these LUTs are determined by the
+SFR-to-SFR interaction.</span></p>
+
+<p class="MsoNormal"><b><u><span style="color:black"><span style="text-decoration:none"> </span></span></u></b></p>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-2-3: MSD
+requirement Derivation Model within the SFR/LUT Framework</span></u></b></p>
+
+<p class="MsoListParagraph" style="margin-left:1.0pt;text-indent:0cm"><span>While Issue 2-1-1 establishes the drafting structure (Pointers +
+LUTs), companies have proposed different methodologies for how the actual
+normative values within these LUTs should be derived. The core discussion is
+whether to explicitly list fixed dB values for every SFR interaction or to use
+mathematical formulas to derive them dynamically based on variables like
+bandwidth, power class, and baseline factors</span></p>
+
+<p class="MsoNormal"><b><span>Proposals: </span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal 1: Structure the 6G
+MSD specification around a generic </span><span style="font-size:11.0pt;line-height:115%;font-family:等线"><img width="36" height="16" src="assets/R42612243_img01.png" class="w-img" alt="R42612243 figure 1"></span><span style="color:black"> SFR interaction matrix and independent LUTs, with
+normative dB values scaled via mathematical formulas. Detailed are listed below.</span></p>
+
+<p class="MsoNormal"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'><img width="337" height="16" src="assets/R42612243_img02.png" class="w-img" alt="R42612243 figure 2"></span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Proposal 2: Proper MSD can
+be defined by proposing MSD only for one reference BW DL for one harmonic order
+or IMD type from companies and deriving MSD for other BW DL by scaling the
+bandwidth for all band combinations from two band group, i.e. per harmonic
+order/IMD type per inter-BG BC granularity, with same PC and number of Tx due
+to UL harmonic.</span></p>
+
+<p class="MsoNormal"><b><span>Summarized options: </span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Option 1: Formula-based
+derivation. Derive the final MSD values within the LUTs using mathematical
+models (e.g., Baseline + Bandwidth Scaling Factor + Tx Power Margin). This
+minimizes the need to evaluate every new bandwidth configuration.</span></p>
+
+<p class="MsoNormal" align="center" style="margin-left:14.2pt;text-align:center"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'><img width="337" height="16" src="assets/R42612243_img03.png" class="w-img" alt="R42612243 figure 3"></span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Option 2: Fixed-value LUTs
+based on reference configurations. Define static dB values in the LUTs for
+combinations, without adopting mathematical scaling formulas.</span></p>
+
+<p class="MsoNormal"><b><span>Recommended WF</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Encourage companies to
+further study and consolidate the specific mathematical formulas (e.g., how to
+calculate bandwidth scaling ΔBW and Tx margin ΔTx for different impairment
+types</span></p></div></div></section><section class="topic-box" id="m120bis" data-extra=""><div class="box-head"><a class="box-link" href="meeting_120bis.html#chap_spec2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2621657</span></div><h2 class="box-title">RAN4 #120bis</h2><div class="box-sub">WF on [120bis][104-B] 6G spectrum (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (China Telecom)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42621657"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1 style="margin-left:0cm;text-indent:0cm"><span style="color:black">Topic
+#1: </span><span style="color:black">Band</span><span style="color:black"> combination simplification</span></h1>
+
+</div>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:0cm;text-indent:0cm"><span style="color:black">Sub-topic 1-2 RF
+requirement simplification via Sub-Frequency Range (SFR) </span></h3>
+
+<p class="41" style="margin-left:0cm;text-indent:0cm"><span>Issue 1-2-5:
+Naming conventions (Sub-Frequency Range vs. Band Group)</span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreement:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black;background:lime">Band Group
+is used as the official name.</span></p>
+
+<p class="MsoNormal"><span> </span></p>
+
+<p class="41" style="margin-left:0cm;text-indent:0cm"><span>Issue 1-2-4:
+Principles and definition of </span><span>Band</span><span>
+Group boundaries  </span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreement:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:-21.0pt"><span style="font-size:12.0pt;color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black;background:lime">The context of existing BG discussion is limited to deltaTIB, delta RIB
+and [MSD for default PC], other aspects are not excluded to be proposed during
+the study item.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:-21.0pt"><span style="font-size:12.0pt;color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black;background:lime">Agree on the following table as starting point for 6G Band Group
+boundaries.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black;background:lime">Note 1: Frequency boundaries should be a fixed value. The frequency
+boundaries should not be in the middle of any 6G band.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black;background:lime">Note 2: Boundaries with divergent views are captured within square
+brackets [ ] representing a range for FFS.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black;background:lime">Note 3: if new 6G bands identified could not be covered by BGx, then the
+BG frequency range can be extended.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;background:lime;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black;background:lime">Note 4: FFS on how to address the bands who UL and DL belong to different
+BGs.</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt">
+  <p class="2" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>Band Group name </span></b></p>
+  </td>
+  <td width="170" valign="top" style="width:127.55pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="2" style="vertical-align:baseline"><b><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>Frequency range </span></b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>BG1</span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>410 MHz – 1000 MHz</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>BG2</span></p>
+  </td>
+  <td width="170" style="width:127.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>1350 MHz – 2200 MHz</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" valign="top" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>BG3</span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>2300 MHz –3000</span><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'> </span><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>MHz</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>BG4</span></p>
+  </td>
+  <td width="170" style="width:127.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>3300 MHz – 5000 MHz</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="104" style="width:77.75pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>BG5</span></p>
+  </td>
+  <td width="170" style="width:127.55pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="2" style="vertical-align:baseline"><span style='font-size:10.0pt;line-height:150%;font-family:"Calibri",sans-serif;color:black;background:lime'>6425 MHz – [8400] MHz</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoNormal"><span> </span></p>
+
+<p class="41" style="margin-left:0cm;text-indent:0cm"><span>Issue 1-2-2:
+Framework for defining </span><span style="font-family:SimSun">△</span><span>TIB and </span><span style="font-family:SimSun">△</span><span>RIB requirements in 6G</span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreement:</span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black;background:lime">Agree that
+the framework for defining ΔTIB and ΔRIB shall be BG-based. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:42.0pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">○</span><span style="color:black;background:lime">it is considered as the starting
+point that ΔTIB and ΔRIB requirement values are based on BG or inter-BG.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:42.0pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">○</span><span style="color:black;background:lime">FFS on whether to introduce a CF
+on top of the baseline to handle specific band combinations with exceptions.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:-21.0pt"><span style="color:black;background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black;background:lime">Agree to use
+the following options of tables as starting point for studying how to strive to
+simplify and define ΔTIB and ΔRIB, </span><span style="background:lime">use separate table for TIB and RIB requirements.</span></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:0cm"><span style="color:black;background:lime"> Table1: BG based </span><span style="background:lime">ΔTIB/ΔRIB:</span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoNormalTable w-table" border="1" cellspacing="0" cellpadding="0" width="513" style="width:384.4pt;background:white;border-collapse:collapse;border:none">
+ <tr style="height:12.2pt">
+  <td width="513" colspan="5" style="width:384.4pt;border:solid #000000 1.0pt;height:12.2pt">
+  <p class="MsoNormal" align="center" style="text-align:center;vertical-align:baseline"><span style="color:black;background:lime">ΔTIB/ΔRIB for 6G bands (dB)</span></p>
+  </td>
+ </tr>
+ <tr style="height:11.7pt">
+  <td width="85" style="width:64.0pt;border:solid #000000 1.0pt;border-top:none;height:11.7pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1</span></p>
+  </td>
+  <td width="85" valign="top" style="width:64.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:11.7pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG2</span></p>
+  </td>
+  <td width="85" valign="top" style="width:64.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:11.7pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3</span></p>
+  </td>
+  <td width="85" valign="top" style="width:64.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:11.7pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG4</span></p>
+  </td>
+  <td width="171" valign="top" style="width:128.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:11.7pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG5</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="background:lime"> </span></p>
+  </td>
+ </tr>
+ <tr style="height:12.2pt">
+  <td width="85" style="width:64.0pt;border:solid #000000 1.0pt;border-top:none;height:12.2pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">TBD</span></p>
+  </td>
+  <td width="85" valign="top" style="width:64.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:12.2pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">TBD</span></p>
+  </td>
+  <td width="85" valign="top" style="width:64.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:12.2pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">TBD</span></p>
+  </td>
+  <td width="85" valign="top" style="width:64.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:12.2pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">TBD</span></p>
+  </td>
+  <td width="171" valign="top" style="width:128.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:12.2pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">TBD</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:0cm"><span style="color:black;background:lime"> </span></p>
+
+<p class="MsoListParagraph" style="margin-left:21.0pt;text-indent:0cm"><span style="color:black;background:lime">Table 2:  inter-BG based </span><span style="background:lime">ΔTIB/ΔRIB</span></p>
+
+<div class="w-table-wrap"><table class="MsoNormalTable w-table" border="1" cellspacing="0" cellpadding="0" style="background:white;border-collapse:collapse;border:none">
+ <tr>
+  <td style="border:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">SFR
+  Interaction </span></p>
+  </td>
+  <td style="border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">ΔTIB</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">Baseline
+  (dB)</span></p>
+  </td>
+  <td style="border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">ΔRIB</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">Baseline
+  (dB)</span></p>
+  </td>
+  <td style="border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">Note
+  / Candidate Correction Factors (CF) [FFS]</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1
+  + BG1</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1:[
+  0.5 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1:[
+  0.5 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="background:lime"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1
+  + BG3</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1:
+  [ 0.3 ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.3 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG1:
+  [ 0.2 ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="background:lime"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3
+  + BG3</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.5 ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.8 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.2 ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.5 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="background:lime"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3
+  + BG4</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.5 ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG4:
+  [ 0.8 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG3:
+  [ 0.2 ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BG4:
+  [ 0.5 ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt"></td>
+ </tr>
+ <tr>
+  <td style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BGx
+  + BGy</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BGx:
+  [ xx ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BGy:
+  [ xx ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BGx:
+  [ xx ]</span></p>
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime">BGy:
+  [ xx ]</span></p>
+  </td>
+  <td style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal" style="vertical-align:baseline"><span style="color:black;background:lime"> </span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal"><span style="color:black;background:lime">Note:
+The specific baseline values (e.g., [0.5]) in the square brackets are FFS and
+the exact formulation of Correction Factors (CF) are FFS.</span></p>
+
+<p class="MsoNormal"><span style="color:black;background:lime">Note:
+TIB/RIB based on more than 2 band groups are required to be defined based on
+table 2.</span></p></div></div></section><section class="topic-box" id="m121" data-extra=""><div class="box-head"><a class="box-link" href="meeting_121.html#chap_spec2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2632183</span></div><h2 class="box-title">RAN4 #121</h2><div class="box-sub">WF on [121][104-B] 6G spectrum (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (China Telecom)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42632183"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1 style="margin-left:0cm;text-indent:0cm"><span style="color:black">Topic
+#1: </span><span style="color:black">Band</span><span style="color:black"> combination simplification</span></h1>
+
+</div>
+
+<h3 style="margin-top:6.0pt;margin-right:10.0pt;margin-bottom:9.0pt;margin-left:0cm;text-indent:0cm"><span style="color:black">Sub-topic 1-2 RF
+requirement simplification via Band Group (BG) </span></h3>
+
+<p class="41" style="margin-left:0cm;text-indent:0cm"><span>Issue 1-2-1:
+Principles and definition of band groups boundaries  </span></p>
+
+<p class="MsoNormal"><span style="font-size:11.0pt;line-height:106%;color:black">Agreement:</span></p>
+
+<p class="MsoNormal" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="font-size:11.0pt;line-height:106%;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="font-size:11.0pt;line-height:106%;color:black">Keep the agreement in RAN4#120bis unchanged.</span></p>
+
+<p class="MsoNormal" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="font-size:11.0pt;line-height:106%;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="font-size:11.0pt;line-height:106%;color:black">For the bands whose UL and DL operating frequencies fall into
+different Band Groups, UL and DL BG can be separately indicated. </span></p>
+
+<p class="MsoNormal"><span style="color:black"> </span></p>
+
+<p class="41" style="margin-left:0cm;text-indent:0cm"><span>Issue 1-2-2:
+Solutions for defining </span><span style="font-family:SimSun">△</span><span>TIB and </span><span style="font-family:SimSun">△</span><span>RIB requirements in 6G</span></p>
+
+<p class="MsoNormal"><b><span style="color:black">Agreement: </span></b></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Agree on Table 1 as the
+baseline framework for defining 6G </span><span style="font-family:等线;color:black">Δ</span><span style="color:black">TIB/</span><span style="font-family:等线;color:black">Δ</span><span style="color:black">RIB
+requirements for inter-BG and intra-BG</span></p>
+
+<p class="MsoListParagraph" align="center" style="margin-left:35.2pt;text-align:center;text-indent:0cm"><span style="color:black">Table 1: baseline
+for </span><span>ΔT<sub>IB</sub>/ΔR<sub>IB</sub></span></p>
+
+<div align="center">
+
+<div class="w-table-wrap"><table class="MsoNormalTable w-table" border="1" cellspacing="0" cellpadding="0" width="473" style="width:355.1pt;background:white;border-collapse:collapse;border:none">
+ <tr style="height:9.4pt">
+  <td width="473" colspan="6" valign="top" style="width:355.1pt;border:solid #000000 1.0pt;height:9.4pt">
+  <p class="TAC"><span style="color:black">ΔT<sub>IB</sub>/ΔR<sub>IB</sub>
+  for 6G bands (dB)</span></p>
+  </td>
+ </tr>
+ <tr style="height:1.1pt">
+  <td width="106" valign="top" style="width:79.5pt;border:solid #000000 1.0pt;border-top:none;height:1.1pt">
+  <p class="TAC"><span> </span></p>
+  </td>
+  <td width="77" valign="top" style="width:57.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.1pt">
+  <p class="TAC"><span style="color:black">BG1</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.1pt">
+  <p class="TAC"><span style="color:black">BG2</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.1pt">
+  <p class="TAC"><span style="color:black">BG3</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.1pt">
+  <p class="TAC"><span style="color:black">BG4</span></p>
+  </td>
+  <td width="58" valign="top" style="width:43.65pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.1pt">
+  <p class="TAC"><span style="color:black">BG5</span></p>
+  </td>
+ </tr>
+ <tr style="height:1.85pt">
+  <td width="106" valign="top" style="width:79.5pt;border:solid #000000 1.0pt;border-top:none;height:1.85pt">
+  <p class="TAC"><span style="color:black">ΔTIB</span></p>
+  </td>
+  <td width="77" valign="top" style="width:57.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.85pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.85pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.85pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.85pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="58" valign="top" style="width:43.65pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:1.85pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+ </tr>
+ <tr style="height:.75pt">
+  <td width="106" valign="top" style="width:79.5pt;border:solid #000000 1.0pt;border-top:none;height:.75pt">
+  <p class="TAC"><span style="color:black">ΔRIB </span></p>
+  </td>
+  <td width="77" valign="top" style="width:57.95pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:.75pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:.75pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:.75pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="77" valign="top" style="width:58.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:.75pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="58" valign="top" style="width:43.65pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:.75pt">
+  <p class="TAC"><span style="color:black">TBD</span></p>
+  </td>
+ </tr>
+</table>
+
+</div></div>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black">Study the values for the
+baseline</span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Agree to study the need and
+how to capture exceptions. The following exception study is a starting point,
+specially to address:</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black">Intra-BG exception (i.e.,
+combinations consisting of multiple bands falling within the same Band Group,
+such as BG1+BG1), where tighter frequency separation or multiplexing
+constraints may require higher relaxation than the baseline</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black">At least the exceptions may
+be applicable to some intra-BG CAs,</span><span> strive to define these
+exception values as a unified exception baseline per BG</span></p>
+
+<p class="MsoListParagraph" style="margin-left:57.2pt;text-indent:-22.0pt"><span style="font-size:11.0pt;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">○</span><span style="color:black">If needed, define inter-BG
+exception</span></p>
+
+<p class="MsoListParagraph" align="center" style="margin-left:57.2pt;text-align:center;text-indent:0cm"><span style="color:black">Table 2: exceptions
+for </span><span>ΔT<sub>IB</sub>/ΔR<sub>IB</sub></span></p>
+
+<div class="w-table-wrap"><table class="MsoNormalTable w-table" border="1" cellspacing="0" cellpadding="0" width="648" style="width:486.2pt;background:white;border-collapse:collapse;border:none">
+ <tr style="height:43.15pt">
+  <td width="120" style="width:90.25pt;border:solid #000000 1.0pt;height:43.15pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">Exception</span></p>
+  </td>
+  <td width="105" style="width:78.4pt;border:solid #000000 1.0pt;border-left:none;height:43.15pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">ΔTIB Baseline (dB)</span></p>
+  </td>
+  <td width="106" style="width:79.2pt;border:solid #000000 1.0pt;border-left:none;height:43.15pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">ΔRIB Baseline (dB)</span></p>
+  </td>
+  <td width="318" style="width:238.35pt;border:solid #000000 1.0pt;border-left:none;height:43.15pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">Note / Candidate Correction Factors (CF)</span></p>
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">The exception applies to some of the combinations which
+  could be captured in the note, further improvement may need regarding the
+  table format</span></p>
+  </td>
+ </tr>
+ <tr style="height:17.55pt">
+  <td width="120" style="width:90.25pt;border:solid #000000 1.0pt;border-top:none;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">BG1 + BG1</span></p>
+  </td>
+  <td width="105" valign="top" style="width:78.4pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="106" valign="top" style="width:79.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="318" style="width:238.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+ <tr style="height:17.25pt">
+  <td width="120" style="width:90.25pt;border:solid #000000 1.0pt;border-top:none;height:17.25pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">BG2 + BG2</span></p>
+  </td>
+  <td width="105" valign="top" style="width:78.4pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.25pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="106" valign="top" style="width:79.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.25pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="318" style="width:238.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.25pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+ <tr style="height:17.55pt">
+  <td width="120" style="width:90.25pt;border:solid #000000 1.0pt;border-top:none;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">BGx + BGx</span></p>
+  </td>
+  <td width="105" valign="top" style="width:78.4pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="106" valign="top" style="width:79.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span style="color:black">TBD</span></p>
+  </td>
+  <td width="318" style="width:238.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:17.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center;line-height:normal;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:0cm"><span style="color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-left:35.2pt;text-indent:-21.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">•</span><span style="color:black">Agree to study on how to
+define the requirements for the case of inter-BG mixed with intra-BG</span></p></div></div></section><div class="nav-foot"><a href="chapter_spec1.html">← 上一议题：6G spectrum (part I)</a><a href="chapter_rrm1.html">下一议题：6G RRM (part I) →</a></div></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function normTxt(s){return (s||'').toLowerCase().replace(/\s+/g,' ');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlightEl(el, re, splitRe){
+  var nodes=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p)return NodeFilter.FILTER_REJECT;
+      var tag=p.nodeName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='MARK'||tag==='TEXTAREA'||tag==='INPUT')return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  },false);
+  while(tw.nextNode())nodes.push(tw.currentNode);
+  var count=0;
+  nodes.forEach(function(node){
+    var txt=node.nodeValue;
+    if(!txt||!re.test(txt))return;
+    var frag=document.createDocumentFragment(),last=0,m;
+    splitRe.lastIndex=0;
+    while((m=splitRe.exec(txt))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+      frag.appendChild(mk);count++;last=m.index+m[0].length;
+      if(m[0].length===0)splitRe.lastIndex++;
+    }
+    if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+    if(node.parentNode)node.parentNode.replaceChild(frag,node);
+  });
+  return count;
+}
+function initSearch(){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.topic-box'));
+  var isIndex=boxes.length===0;
+  boxes.forEach(function(b){b.dataset.search=normTxt(b.textContent+' '+(b.getAttribute('data-extra')||''));});
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card[data-search]'));
+  cards.forEach(function(c){c.dataset.search=normTxt(c.dataset.search+' '+c.textContent);});
+  var sbox=document.getElementById('sbox');
+  if(!sbox)return;
+  function apply(){
+    clearHits();
+    var q=normTxt(sbox.value).trim();
+    var terms=q?q.split(' ').filter(Boolean):[];
+    var shown=0, total=0, marks=0;
+    var items=isIndex?cards:boxes;
+    total=items.length;
+    var re=null,splitRe=null;
+    if(terms.length){
+      re=new RegExp(terms.map(escRe).join('|'),'i');
+      splitRe=new RegExp('('+terms.map(escRe).join('|')+')','gi');
+    }
+    items.forEach(function(it){
+      var hay=it.dataset.search||'';
+      var ok=!terms.length||terms.every(function(t){return hay.indexOf(t)>=0;});
+      it.style.display=ok?'':'none';
+      if(ok){
+        shown++;
+        if(re){marks+=highlightEl(it,re,splitRe);}
+      }
+      if(!isIndex){
+        it.classList.toggle('hit',!!(terms.length&&ok));
+      }
+    });
+    if(isIndex){
+      // hide empty sections? keep sections, cards hidden individually
+      document.querySelectorAll('.card[data-search]').forEach(function(c){c.classList.toggle('hit',!!(terms.length&&c.style.display!=='none'));});
+    }else{
+      // hide sidebar links whose target is hidden
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach(function(a){
+        var tgt=document.getElementById(a.getAttribute('href').slice(1));
+        if(tgt&&tgt.classList.contains('topic-box')){a.style.display=(tgt.style.display==='none')?'none':'';}
+      });
+    }
+    var st=document.getElementById('statline');
+    if(st)st.textContent=terms.length?('显示 '+shown+' / '+total+(isIndex?' 张卡片':' 个议题框')+' · 高亮 '+marks+' 处'):'';
+    var nr=document.getElementById('noresult');
+    if(nr)nr.style.display=(terms.length&&shown===0)?'block':'none';
+  }
+  sbox.addEventListener('input',apply);
+  sbox.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sbox.value='';apply();}});
+  apply();
+  // scroll spy for sidebar
+  var anchors=Array.prototype.slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+  if(anchors.length){
+    var targets=anchors.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    function update(){
+      var y=window.scrollY+90, best=-1;
+      targets.forEach(function(t,i){if(t&&t.offsetTop<=y)best=i;});
+      anchors.forEach(function(a,i){a.classList.toggle('active',i===best);});
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    update();
+  }
+}
+document.addEventListener('DOMContentLoaded',initSearch);
+</script></body></html>

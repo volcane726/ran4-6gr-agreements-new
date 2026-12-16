@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6G sensing · RAN4 6G 协议进展</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4338ca;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,#1e1b4b,#312e81 55%,#3730a3);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand a{color:#fff}
+.brand small{opacity:.72;font-weight:400;font-size:12px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:5px 12px;border-radius:6px;font-size:13px}
+.nav-links a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.nav-links a.active{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{padding:6px 10px 6px 30px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:13px;width:300px;outline:none}
+.searchbox input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.75}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:278px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0 40px;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}
+.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{opacity:.55;font-size:11px;white-space:nowrap}
+.sidebar .grp{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.main{flex:1;min-width:0;padding:24px 28px 64px}
+.wrap{max-width:1160px;margin:0 auto}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 4px;font-size:24px;color:#1e1b4b;line-height:1.3}
+.hero .subtitle{color:#475569;font-size:14px;margin:2px 0 8px}
+.hero p{margin:6px 0 0;color:#475569;font-size:14px}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
+.hero .contact b{color:#1e1b4b}
+.hero .contact svg{vertical-align:-2px;margin-right:4px}
+/*BUSUANZI*/
+.pvbar{text-align:right;font-size:14px;color:#475569;margin:0 0 10px}
+.pvbox{display:none}
+.pvbox b{color:#4f46e5;font-size:15px;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block;vertical-align:middle}
+.bd-ok{background:#dcfce7;color:#166534}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}
+.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.bd-extra{background:#e2e8f0;color:#475569;margin-left:6px}
+.bd-rrm{background:#ede9fe;color:#5b21b6;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 14px;text-align:center;min-width:82px}
+.stat .n{font-size:20px;font-weight:700;color:#4338ca;line-height:1.2}
+.stat .l{font-size:11px;color:#475569;letter-spacing:.03em}
+#statline{color:#475569;font-size:13px;margin-left:4px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px 17px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:3px}
+.card .s{font-size:12px;color:#64748b;margin-bottom:5px}
+.card .c{font-size:12px;color:#64748b}
+.card .c b{color:#4338ca;font-size:15px;margin-right:2px}
+.card.hit,.topic-box.hit{border-color:#fbbf24;box-shadow:0 0 0 1px #fde68a}
+.topic-box{background:#fff;border:1px solid #dbe3ef;border-left:4px solid #16a34a;border-radius:10px;margin:18px 0;box-shadow:0 1px 3px rgba(15,23,42,.06);scroll-margin-top:66px;overflow:hidden}
+.box-head{padding:13px 18px 11px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0;position:relative}
+.box-title{font-size:17px;color:#1e1b4b;margin:6px 0 4px;font-weight:700;padding-right:150px}
+.box-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+.box-sub .sep{opacity:.55;margin:0 5px}
+.box-link{position:absolute;top:14px;right:18px;font-size:12px;color:#4f46e5;background:#eef2ff;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.box-link:hover{background:#e0e7ff;text-decoration:none}
+.box-body{padding:14px 18px 18px}
+.topic-box.variant{border-left-color:#d97706}
+.doc-part + .doc-part{border-top:1px dashed #cbd5e1;margin-top:16px;padding-top:14px}
+.doc-part-head{margin-bottom:8px}
+.doc-part-title{font-weight:600;color:#1e1b4b;font-size:14px;margin-top:3px}
+.box-hint{font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+/* Word body base */
+.wbody{font-family:"Times New Roman",serif;font-size:10pt;color:#000;line-height:normal;max-width:740px;overflow-x:auto;overflow-wrap:break-word}
+.wbody img.w-img{max-width:100%;height:auto}
+.wbody .w-table-wrap{overflow-x:auto;max-width:100%;margin:6px 0}
+.wbody table{border-collapse:collapse;max-width:100%}
+.wbody ins{text-decoration:underline}
+.wbody del{text-decoration:line-through}
+.wbody .slide-stack{max-width:100%}
+.wbody .slide-img{display:block;width:100%;max-width:920px;height:auto;margin:10px auto;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+mark.hit{background:#fde047;color:#1f2937;padding:0 1px;border-radius:2px}
+.wbody mark.hit{color:inherit;font-weight:inherit}
+/* matrix */
+.matrix-wrap{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px}
+table.matrix{border-collapse:collapse;width:100%;font-size:12px;min-width:980px}
+table.matrix th,table.matrix td{border:1px solid #e2e8f0;padding:5px 6px;text-align:center;vertical-align:middle}
+table.matrix thead th{background:#eef2ff;color:#312e81;font-weight:600;white-space:nowrap}
+table.matrix thead th a{color:#312e81}
+table.matrix tbody th{text-align:left;background:#f8fafc;font-weight:600;white-space:normal;min-width:210px}
+table.matrix tbody th a{color:#1e1b4b}
+table.matrix tr.extra-row tbody th{background:#fafafa}
+.mx-cell{display:block;border-radius:6px;padding:3px 4px;font-size:10.5px;line-height:1.35;white-space:nowrap}
+a.mx-cell.has{background:#dcfce7;color:#166534;font-weight:600}
+a.mx-cell.has:hover{background:#bbf7d0;text-decoration:none}
+a.mx-cell.variant{background:#fef3c7;color:#92400e;font-weight:600}
+a.mx-cell.variant:hover{background:#fde68a;text-decoration:none}
+span.mx-empty{color:#cbd5e1}
+.matrix-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin:8px 2px 0;align-items:center}
+.noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+.note-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:9px 13px;font-size:13px;margin-top:10px}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+@media(max-width:980px){.sidebar{display:none}.main{padding:16px 14px 50px}.topbar{gap:8px}.brand small{display:none}.searchbox{width:100%;margin-left:0}.searchbox input{width:100%}.hero{padding:16px}.box-title{padding-right:0}.box-link{position:static;display:inline-block;margin-top:6px}.wbody{max-width:100%}}
+
+#doc_R42514592 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514592 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514592 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514592 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514592 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;line-height:107%;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514592 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;line-height:107%;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514592 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;line-height:107%;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514592 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;line-height:107%;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514592 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514592 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514592 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514592 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514592 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514592 span.a{font-family:"MS Mincho"}
+#doc_R42514592 .MsoChpDefault{font-size:10.0pt}
+#doc_R42514592 ol{margin-bottom:0cm}
+#doc_R42514592 ul{margin-bottom:0cm}
+#doc_R42602286 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602286 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602286 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602286 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602286 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;line-height:107%;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602286 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;line-height:107%;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602286 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;line-height:107%;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602286 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;line-height:107%;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602286 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602286 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;line-height:107%;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602286 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602286 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;line-height:107%;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602286 p.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 li.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 div.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;line-height:107%;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602286 span.CRCoverPageChar{font-family:"Arial",sans-serif}
+#doc_R42602286 span.a{font-family:"MS Mincho"}
+#doc_R42602286 span.msoIns{text-decoration:underline;color:teal}
+#doc_R42602286 .MsoChpDefault{font-size:10.0pt}
+#doc_R42602286 ol{margin-bottom:0cm}
+#doc_R42602286 ul{margin-bottom:0cm}</style></head><body><div class="topbar"><div class="brand"><a href="index.html">RAN4 · 6G 协议进展</a><small>TSG-RAN WG4 #116bis–#121 · 6G WF 汇编</small></div><div class="nav-links"><a href="index.html#by-meeting" class="">按会议</a><a href="index.html#by-chapter" class="active">按章节</a><a href="index.html#matrix">进展总览</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索议题 / R4 文稿号 / 关键词…" autocomplete="off"></div></div><div class="layout"><aside class="sidebar"><h3>覆盖会议</h3><a href="#m116bis"><span>RAN4 #116bis</span><span class="count">1 份</span></a><a href="#m118"><span>RAN4 #118</span><span class="count">1 份</span></a><div class="grp"><h3>全部议题章节</h3><a href="chapter_sys1.html"><span>6G system parameter (part I)</span><span class="count">8</span></a><a href="chapter_sys2.html"><span>6G system parameter (part II)</span><span class="count">6</span></a><a href="chapter_rf1.html"><span>6G general RF and UE RF (part I)</span><span class="count">8</span></a><a href="chapter_rf2.html"><span>6G general RF and UE RF (part II)</span><span class="count">6</span></a><a href="chapter_spec1.html"><span>6G spectrum (part I)</span><span class="count">8</span></a><a href="chapter_spec2.html"><span>6G spectrum (part II)</span><span class="count">6</span></a><a href="chapter_rrm1.html"><span>6G RRM (part I)</span><span class="count">8</span></a><a href="chapter_rrm2.html"><span>6G RRM (part II)</span><span class="count">4</span></a><a href="chapter_ai1.html"><span>6G AI (part I)</span><span class="count">8</span></a><a href="chapter_ai2.html"><span>6G AI (part II)</span><span class="count">4</span></a><a href="chapter_sharing.html"><span>6G spectrum sharing</span><span class="count">8</span></a><a href="chapter_opef.html"><span>6G operation efficiency</span><span class="count">8</span></a><a href="chapter_demod1.html"><span>6G_Demod_Part1</span><span class="count">8</span></a><a href="chapter_demod2.html"><span>6G_Demod_Part2</span><span class="count">5</span></a><a href="chapter_ota.html"><span>6G_testability_OTA</span><span class="count">8</span></a><a href="chapter_bsrf.html"><span>6G BS RF and co-existence</span><span class="count">3</span></a><a href="chapter_sensing.html" class="active"><span>6G sensing</span><span class="count">2</span></a><a href="chapter_siplan.html"><span>6G SI workplan</span><span class="count">1</span></a><a href="chapter_resp.html"><span>6G RRM test case responsibility (RAN4/RAN5)</span><span class="count">1</span></a></div></aside><main class="main"><div class="wrap"><div class="hero"><h1>6G sensing</h1><div class="subtitle"><span class="badge bd-extra">扩展议题 · Main session</span></div><p>本页按会议时间顺序汇总该议题的 2 份已同意 WF，覆盖 2/8 次会议；每个会议的内容完整放在一个框内。</p><div class="stats"><div class="stat"><div class="n">2</div><div class="l">覆盖会议</div></div><div class="stat"><div class="n">2</div><div class="l">WF 文档</div></div><div class="stat"><div class="n"></div><div class="l">表格</div></div><div class="stat"><div class="n"></div><div class="l">图片 / 公式</div></div><span id="statline"></span></div></div><div id="noresult" class="noresult">没有匹配的内容。</div><section class="topic-box" id="m116bis" data-extra=""><div class="box-head"><a class="box-link" href="meeting_116bis.html#chap_sensing">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514592</span></div><h2 class="box-title">RAN4 #116bis</h2><div class="box-sub">WF on 6G sensing<br>Agenda item 8.1<span class="sep">·</span>Source: ZTE Corporation<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42514592"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1 style="margin-left:0cm;text-indent:0cm"><span>Agreement for
+RAN4#116bis</span></h1>
+
+</div>
+
+<p class="MsoNormal"><i><span style="font-size:12.0pt;line-height:107%">Before April 2026, the agenda for sensing will be kept. RAN4 discussion
+will primarily focus on the following aspect</span></i></p>
+
+<p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;line-height:107%;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><i><span style="font-size:12.0pt;line-height:107%">Sensing
+related regulatory status and requirement survey</span></i></p>
+
+<p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;line-height:107%;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><i><span style="font-size:12.0pt;line-height:107%">Potential
+architecture consideration based on the RAN plenary use case study</span></i></p>
+
+<p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;line-height:107%;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><i><span style="font-size:12.0pt;line-height:107%">views
+sharing on the potential RAN4 scope based on the identified use cases out of
+RAN plenary study</span></i></p>
+
+<p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;line-height:107%;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><i><span style="font-size:12.0pt;line-height:107%">Identify
+less RAN1 design dependent RAN4 aspects if any</span></i></p></div></div></section><section class="topic-box" id="m118" data-extra=""><div class="box-head"><a class="box-link" href="meeting_118.html#chap_sensing">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2602286</span></div><h2 class="box-title">RAN4 #118</h2><div class="box-sub">WF on [118][109] 6G sensing<br>Agenda item 8.1<span class="sep">·</span>Source: ZTE Corporation<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42602286"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1 style="margin-left:0cm;text-indent:0cm"><span>Agreement for
+RAN4#118</span></h1>
+
+</div>
+
+<p class="MsoNormal"><b><span style="color:#0070C0">Issue 1-2: Use
+case</span></b></p>
+
+<p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">■</span><span style="color:#0070C0">Reuse the definition of use case from TR
+38.914 in Section 5.4.4:</span></p>
+
+<p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:#0070C0">“The 6GR and 6G RAN
+architecture shall at least support use cases of detection and/or tracking of
+passive objects, at least including UAVs, human, vehicles and AGVs”.</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:70.9pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:#0070C0">Update according to RAN
+decision, if there’s any, in the following plenaries.</span></p>
+
+<p class="MsoNormal"><b><span style="color:#0070C0"> </span></b></p>
+
+<p class="MsoNormal"><b><span style="color:#0070C0">Issue 1-3: Sensing
+mode</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="line-height:107%;color:#0070C0">Recommended
+WF: </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:#0070C0">To follow RAN and RAN1
+agreement: </span></p>
+
+<p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="line-height:107%;color:#0070C0"> </span></p>
+
+<p class="MsoNormal"><b><span style="color:#0070C0">Issue 1-4:
+Regulatory requirement for sensing</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="line-height:107%;color:#0070C0">Recommended
+WF: </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:#0070C0">Encourage the regulatory
+inputs from different regions;</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="line-height:107%;color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:#0070C0">Discuss how to capture and structure the
+regulatory information for sensing survey.</span></p>
+
+<p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:18.0pt"><span style="color:#0070C0"> </span></p>
+
+<p class="MsoNormal"><span style="line-height:107%;color:#0070C0"> </span><b><span style="color:#0070C0">Issue 1-5: Operating frequency and bandwidth
+for sensing</span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="line-height:107%;color:#0070C0">Recommended
+WF: </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:#0070C0">For 6G sensing, at least FR1
+(with possible extension to 8.4 GHz) and FR2-1 are not precluded to be
+considered..</span></p>
+
+<span style='font-size:10.0pt;line-height:107%;font-family:"Times New Roman",serif;color:#0070C0'><br clear="all">
+</span>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><span style="color:#0070C0">Issue 1-9: General issue for coexistence study for
+sensing and RF </span></b></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="line-height:107%;color:#0070C0">Recommended
+WF: </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="color:#0070C0;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:#0070C0">RAN4 to align coexistence
+scenarios, e.g. simulation assumptions, and metrics, propagation channel
+characterization with RAN1 as much as possible</span><span style="color:#0070C0">, if coexistence study is required in 6G sensing</span><span style="color:#0070C0">. </span></p></div></div></section><div class="nav-foot"><a href="chapter_bsrf.html">← 上一议题：6G BS RF and co-existence</a><a href="chapter_siplan.html">下一议题：6G SI workplan →</a></div></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function normTxt(s){return (s||'').toLowerCase().replace(/\s+/g,' ');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlightEl(el, re, splitRe){
+  var nodes=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p)return NodeFilter.FILTER_REJECT;
+      var tag=p.nodeName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='MARK'||tag==='TEXTAREA'||tag==='INPUT')return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  },false);
+  while(tw.nextNode())nodes.push(tw.currentNode);
+  var count=0;
+  nodes.forEach(function(node){
+    var txt=node.nodeValue;
+    if(!txt||!re.test(txt))return;
+    var frag=document.createDocumentFragment(),last=0,m;
+    splitRe.lastIndex=0;
+    while((m=splitRe.exec(txt))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+      frag.appendChild(mk);count++;last=m.index+m[0].length;
+      if(m[0].length===0)splitRe.lastIndex++;
+    }
+    if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+    if(node.parentNode)node.parentNode.replaceChild(frag,node);
+  });
+  return count;
+}
+function initSearch(){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.topic-box'));
+  var isIndex=boxes.length===0;
+  boxes.forEach(function(b){b.dataset.search=normTxt(b.textContent+' '+(b.getAttribute('data-extra')||''));});
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card[data-search]'));
+  cards.forEach(function(c){c.dataset.search=normTxt(c.dataset.search+' '+c.textContent);});
+  var sbox=document.getElementById('sbox');
+  if(!sbox)return;
+  function apply(){
+    clearHits();
+    var q=normTxt(sbox.value).trim();
+    var terms=q?q.split(' ').filter(Boolean):[];
+    var shown=0, total=0, marks=0;
+    var items=isIndex?cards:boxes;
+    total=items.length;
+    var re=null,splitRe=null;
+    if(terms.length){
+      re=new RegExp(terms.map(escRe).join('|'),'i');
+      splitRe=new RegExp('('+terms.map(escRe).join('|')+')','gi');
+    }
+    items.forEach(function(it){
+      var hay=it.dataset.search||'';
+      var ok=!terms.length||terms.every(function(t){return hay.indexOf(t)>=0;});
+      it.style.display=ok?'':'none';
+      if(ok){
+        shown++;
+        if(re){marks+=highlightEl(it,re,splitRe);}
+      }
+      if(!isIndex){
+        it.classList.toggle('hit',!!(terms.length&&ok));
+      }
+    });
+    if(isIndex){
+      // hide empty sections? keep sections, cards hidden individually
+      document.querySelectorAll('.card[data-search]').forEach(function(c){c.classList.toggle('hit',!!(terms.length&&c.style.display!=='none'));});
+    }else{
+      // hide sidebar links whose target is hidden
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach(function(a){
+        var tgt=document.getElementById(a.getAttribute('href').slice(1));
+        if(tgt&&tgt.classList.contains('topic-box')){a.style.display=(tgt.style.display==='none')?'none':'';}
+      });
+    }
+    var st=document.getElementById('statline');
+    if(st)st.textContent=terms.length?('显示 '+shown+' / '+total+(isIndex?' 张卡片':' 个议题框')+' · 高亮 '+marks+' 处'):'';
+    var nr=document.getElementById('noresult');
+    if(nr)nr.style.display=(terms.length&&shown===0)?'block':'none';
+  }
+  sbox.addEventListener('input',apply);
+  sbox.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sbox.value='';apply();}});
+  apply();
+  // scroll spy for sidebar
+  var anchors=Array.prototype.slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+  if(anchors.length){
+    var targets=anchors.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    function update(){
+      var y=window.scrollY+90, best=-1;
+      targets.forEach(function(t,i){if(t&&t.offsetTop<=y)best=i;});
+      anchors.forEach(function(a,i){a.classList.toggle('active',i===best);});
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    update();
+  }
+}
+document.addEventListener('DOMContentLoaded',initSearch);
+</script></body></html>
