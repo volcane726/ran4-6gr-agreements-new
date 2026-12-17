@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6G RRM (part II)（中英对照） · RAN4 6G 协议进展</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4338ca;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,#1e1b4b,#312e81 55%,#3730a3);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand a{color:#fff}
+.brand small{opacity:.72;font-weight:400;font-size:12px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:5px 12px;border-radius:6px;font-size:13px}
+.nav-links a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.nav-links a.active{background:#fff;color:#312e81;font-weight:600}
+.nav-links a.backhome{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{padding:6px 10px 6px 30px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:13px;width:300px;outline:none}
+.searchbox input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.75}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:278px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0 40px;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}
+.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{opacity:.55;font-size:11px;white-space:nowrap}
+.sidebar .grp{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.main{flex:1;min-width:0;padding:24px 28px 64px}
+.wrap{max-width:1160px;margin:0 auto}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 4px;font-size:24px;color:#1e1b4b;line-height:1.3}
+.hero .subtitle{color:#475569;font-size:14px;margin:2px 0 8px}
+.hero p{margin:6px 0 0;color:#475569;font-size:14px}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
+.hero .contact b{color:#1e1b4b}
+.hero .contact svg{vertical-align:-2px;margin-right:4px}
+/*BUSUANZI*/
+.pvbar{text-align:right;font-size:14px;color:#475569;margin:0 0 10px}
+.pvbox{display:none}
+.pvbox b{color:#4f46e5;font-size:15px;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block;vertical-align:middle}
+.bd-ok{background:#dcfce7;color:#166534}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}
+.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.bd-extra{background:#e2e8f0;color:#475569;margin-left:6px}
+.bd-rrm{background:#ede9fe;color:#5b21b6;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 14px;text-align:center;min-width:82px}
+.stat .n{font-size:20px;font-weight:700;color:#4338ca;line-height:1.2}
+.stat .l{font-size:11px;color:#475569;letter-spacing:.03em}
+#statline{color:#475569;font-size:13px;margin-left:4px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px 17px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:3px}
+.card .s{font-size:12px;color:#64748b;margin-bottom:5px}
+.card .c{font-size:12px;color:#64748b}
+.card .c b{color:#4338ca;font-size:15px;margin-right:2px}
+.card.hit,.topic-box.hit{border-color:#fbbf24;box-shadow:0 0 0 1px #fde68a}
+.topic-box{background:#fff;border:1px solid #dbe3ef;border-left:4px solid #16a34a;border-radius:10px;margin:18px 0;box-shadow:0 1px 3px rgba(15,23,42,.06);scroll-margin-top:66px;overflow:hidden}
+.box-head{padding:13px 18px 11px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0;position:relative}
+.box-title{font-size:17px;color:#1e1b4b;margin:6px 0 4px;font-weight:700;padding-right:150px}
+.box-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+.box-sub .sep{opacity:.55;margin:0 5px}
+.box-link{position:absolute;top:14px;right:18px;font-size:12px;color:#4f46e5;background:#eef2ff;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.box-link:hover{background:#e0e7ff;text-decoration:none}
+.box-body{padding:14px 18px 18px}
+.topic-box.variant{border-left-color:#d97706}
+.doc-part + .doc-part{border-top:1px dashed #cbd5e1;margin-top:16px;padding-top:14px}
+.doc-part-head{margin-bottom:8px}
+.doc-part-title{font-weight:600;color:#1e1b4b;font-size:14px;margin-top:3px}
+.box-hint{font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+/* Word body base */
+.wbody{font-family:"Times New Roman",serif;font-size:10pt;color:#000;line-height:normal;max-width:740px;overflow-x:auto;overflow-wrap:break-word}
+.wbody img.w-img{max-width:100%;height:auto}
+.wbody .w-table-wrap{overflow-x:auto;max-width:100%;margin:6px 0}
+.wbody table{border-collapse:collapse;max-width:100%}
+.wbody ins{text-decoration:underline}
+.wbody del{text-decoration:line-through}
+.wbody .slide-stack{max-width:100%}
+.wbody .slide-img{display:block;width:100%;max-width:920px;height:auto;margin:10px auto;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+mark.hit{background:#fde047;color:#1f2937;padding:0 1px;border-radius:2px}
+.wbody mark.hit{color:inherit;font-weight:inherit}
+/* matrix */
+.matrix-wrap{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px}
+table.matrix{border-collapse:collapse;width:100%;font-size:12px;min-width:980px}
+table.matrix th,table.matrix td{border:1px solid #e2e8f0;padding:5px 6px;text-align:center;vertical-align:middle}
+table.matrix thead th{background:#eef2ff;color:#312e81;font-weight:600;white-space:nowrap}
+table.matrix thead th a{color:#312e81}
+table.matrix tbody th{text-align:left;background:#f8fafc;font-weight:600;white-space:normal;min-width:210px}
+table.matrix tbody th a{color:#1e1b4b}
+table.matrix tr.extra-row tbody th{background:#fafafa}
+.mx-cell{display:block;border-radius:6px;padding:3px 4px;font-size:10.5px;line-height:1.35;white-space:nowrap}
+a.mx-cell.has{background:#dcfce7;color:#166534;font-weight:600}
+a.mx-cell.has:hover{background:#bbf7d0;text-decoration:none}
+a.mx-cell.variant{background:#fef3c7;color:#92400e;font-weight:600}
+a.mx-cell.variant:hover{background:#fde68a;text-decoration:none}
+span.mx-empty{color:#cbd5e1}
+.matrix-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin:8px 2px 0;align-items:center}
+.noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+.note-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:9px 13px;font-size:13px;margin-top:10px}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+/* bilingual */
+.bi-bar{display:flex;justify-content:center;padding:10px 16px 0}
+.bi-switch{display:inline-block;background:#312e81;color:#fff;padding:6px 16px;border-radius:16px;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(49,46,129,.22)}
+.bi-switch:hover{background:#4338ca;color:#fff;text-decoration:none}
+.wbody .zh-tr{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:9.5pt;line-height:1.55;color:#1e3a8a;background:#f5f8ff;border-left:3px solid #93c5fd;padding:2px 7px;margin:2px 0 6px;border-radius:0 3px 3px 0;text-indent:0;display:block;white-space:normal}
+.wbody h1 + .zh-tr,.wbody h2 + .zh-tr,.wbody h3 + .zh-tr,.wbody h4 + .zh-tr,.wbody h5 + .zh-tr{font-weight:600}
+.wbody td .zh-tr{font-size:9pt;margin:2px 0;padding:1px 5px}
+.slide-bi{margin:6px auto 16px;max-width:920px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px}
+.slide-en{font-family:"Times New Roman",serif;font-size:10pt;color:#0f172a;margin:4px 0 0}
+.slide-bi .zh-tr{margin:2px 0 6px}
+@media(max-width:980px){.sidebar{display:none}.main{padding:16px 14px 50px}.topbar{gap:8px}.brand small{display:none}.searchbox{width:100%;margin-left:0}.searchbox input{width:100%}.hero{padding:16px}.box-title{padding-right:0}.box-link{position:static;display:inline-block;margin-top:6px}.wbody{max-width:100%}}
+
+#doc_R42607347 p.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42607347 li.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42607347 div.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42607347 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607347 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607347 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607347 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607347 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607347 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607347 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42607347 p.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42607347 li.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42607347 div.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42607347 span.a{font-family:"MS Mincho"}
+#doc_R42607347 .MsoChpDefault{font-size:10.0pt}
+#doc_R42607347 ol{margin-bottom:0cm}
+#doc_R42607347 ul{margin-bottom:0cm}
+#doc_R42612270 p.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42612270 li.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42612270 div.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42612270 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612270 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612270 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612270 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612270 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612270 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612270 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42612270 p.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42612270 li.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42612270 div.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42612270 span.a{font-family:"MS Mincho"}
+#doc_R42612270 .MsoChpDefault{font-size:10.0pt}
+#doc_R42612270 ol{margin-bottom:0cm}
+#doc_R42612270 ul{margin-bottom:0cm}
+#doc_R42621632 p.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42621632 li.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42621632 div.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42621632 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621632 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621632 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621632 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621632 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621632 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621632 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42621632 p.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42621632 li.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42621632 div.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42621632 span.a{font-family:"MS Mincho"}
+#doc_R42621632 .MsoChpDefault{font-size:10.0pt}
+#doc_R42621632 ol{margin-bottom:0cm}
+#doc_R42621632 ul{margin-bottom:0cm}
+#doc_R42632237 p.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42632237 li.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42632237 div.MsoNormal{font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42632237 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632237 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632237 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632237 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632237 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632237 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632237 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42632237 p.MsoHeader{font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42632237 li.MsoHeader{font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42632237 div.MsoHeader{font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42632237 p.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42632237 li.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42632237 div.MsoListParagraph{text-indent:21.0pt;font-size:12.0pt;font-family:"Times New Roman",serif}
+#doc_R42632237 span.a{font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42632237 span.a0{font-family:"MS Mincho"}
+#doc_R42632237 .MsoChpDefault{font-size:10.0pt}
+#doc_R42632237 ol{margin-bottom:0cm}
+#doc_R42632237 ul{margin-bottom:0cm}</style></head><body><div class="topbar"><div class="brand"><a href="index.html">RAN4 · 6G 协议进展</a><small>TSG-RAN WG4 #116bis–#121 · 6G WF 汇编</small></div><div class="nav-links"><a href="index.html" class="backhome">← 回到RAN4主页</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索议题 / R4 文稿号 / 关键词…" autocomplete="off"></div></div><div class="bi-bar"><a class="bi-switch" href="chapter_rrm2.html">返回英文原文页面</a></div><div class="layout"><aside class="sidebar"><h3>覆盖会议</h3><a href="#m119"><span>RAN4 #119</span><span class="count">1 份</span></a><a href="#m120"><span>RAN4 #120</span><span class="count">1 份</span></a><a href="#m120bis"><span>RAN4 #120bis</span><span class="count">1 份</span></a><a href="#m121"><span>RAN4 #121</span><span class="count">1 份</span></a><div class="grp"><h3>全部议题章节</h3><a href="bilingual_chapter_sys1.html"><span>6G system parameter (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_sys2.html"><span>6G system parameter (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_rf1.html"><span>6G general RF and UE RF (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_rf2.html"><span>6G general RF and UE RF (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_spec1.html"><span>6G spectrum (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_spec2.html"><span>6G spectrum (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_rrm1.html"><span>6G RRM (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_rrm2.html" class="active"><span>6G RRM (part II)</span><span class="count">4</span></a><a href="bilingual_chapter_ai1.html"><span>6G AI (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_ai2.html"><span>6G AI (part II)</span><span class="count">4</span></a><a href="bilingual_chapter_sharing.html"><span>6G spectrum sharing</span><span class="count">8</span></a><a href="bilingual_chapter_opef.html"><span>6G operation efficiency</span><span class="count">8</span></a><a href="bilingual_chapter_demod1.html"><span>6G_Demod_Part1</span><span class="count">8</span></a><a href="bilingual_chapter_demod2.html"><span>6G_Demod_Part2</span><span class="count">5</span></a><a href="bilingual_chapter_ota.html"><span>6G_testability_OTA</span><span class="count">8</span></a><a href="bilingual_chapter_bsrf.html"><span>6G BS RF and co-existence</span><span class="count">3</span></a><a href="bilingual_chapter_sensing.html"><span>6G sensing</span><span class="count">2</span></a><a href="bilingual_chapter_siplan.html"><span>6G SI workplan</span><span class="count">1</span></a><a href="bilingual_chapter_resp.html"><span>6G RRM test case responsibility (RAN4/RAN5)</span><span class="count">1</span></a></div></aside><main class="main"><div class="wrap"><div class="hero"><h1>6G RRM (part II)</h1><div class="subtitle"><span class="badge bd-ok">核心议题 · Main session</span> · 中英对照阅读</div><p>本页按会议时间顺序汇总该议题的 4 份已同意 WF，覆盖 4/8 次会议；每个会议的内容完整放在一个框内。</p><div class="note-box">本页为中英对照阅读版：每段英文后附中文翻译，缩写的专业术语（如 RAN4、WF、UE、BS、RF、RRM、AI、EVM、PAPR、LLS 等）保留原文不翻译。</div><div class="stats"><div class="stat"><div class="n">4</div><div class="l">覆盖会议</div></div><div class="stat"><div class="n">4</div><div class="l">WF 文档</div></div><div class="stat"><div class="n">2</div><div class="l">表格</div></div><div class="stat"><div class="n">10</div><div class="l">图片 / 公式</div></div><span id="statline"></span></div></div><div id="noresult" class="noresult">没有匹配的内容。</div><section class="topic-box" id="m119" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_119.html#chap_rrm2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2607347</span></div><h2 class="box-title">RAN4 #119</h2><div class="box-sub">WF on [119][105-B] 6G RRM (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (LGE)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42607347"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>6G measurement gap design (8.</span><span>6.</span><span>1</span><span>)</span></h1>
+
+<div class="zh-tr">6G测量间隙设计（8.6.1）</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>Sub-topic 1-1: Scenarios to study for gap-less
+measurements</span></h2>
+
+<div class="zh-tr">子主题 1-1：无间隙测量研究场景</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span>Issue 1-</span><span>1-</span><span>4: </span><span>Analysis</span><span> of scenarios for 6G</span></h3>
+
+<div class="zh-tr">问题1-1-4：6G场景分析</div><p class="MsoNormal"><span style="background:lime">Agreements:</span></p>
+
+<div class="zh-tr">达成一致（Agreements）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>Companies are
+encouraged to submit their analysis for each scenario at the next meeting based
+on the table format below. Please refer to Topic summary (R4-2607257) for the
+scenarios and options.</span></p>
+
+<div class="zh-tr">鼓励公司根据下表格式在下次会议上提交对每种情况的分析。有关场景和选项，请参阅主题摘要（R4-2607257）。</div><div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="76" style="width:56.9pt;border:solid #000000 1.0pt;background:#FBE4D5">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span style="color:black">Scenario-option</span></p>
+  <div class="zh-tr">情景选项</div></td>
+  <td width="132" style="width:98.8pt;border:solid #000000 1.0pt;border-left:none;background:#FBE4D5">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span style="color:black">performance aspects<br>
+  (both UE and NW perspective)</span></p>
+  <div class="zh-tr">性能方面（UE和NW角度）</div></td>
+  <td width="132" style="width:99.2pt;border:solid #000000 1.0pt;border-left:none;background:#FBE4D5">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span style="color:black">UE complexity</span></p>
+  <div class="zh-tr">UE 复杂度</div></td>
+  <td width="161" style="width:120.5pt;border:solid #000000 1.0pt;border-left:none;background:#FBE4D5">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span style="color:black">Target/applicable Measurement Scenarios</span></p>
+  <div class="zh-tr">目标/适用测量场景</div></td>
+  <td width="132" style="width:99.25pt;border:solid #000000 1.0pt;border-left:none;background:#FBE4D5">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span style="color:black">Other pros/cons</span></p>
+  <div class="zh-tr">其他优点/缺点</div></td>
+ </tr>
+ <tr style="height:21.55pt">
+  <td width="76" style="width:56.9pt;border:solid #000000 1.0pt;border-top:none;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span>S1-O1</span></p>
+  </td>
+  <td width="132" style="width:98.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="161" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+ <tr style="height:21.55pt">
+  <td width="76" style="width:56.9pt;border:solid #000000 1.0pt;border-top:none;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span>S1-O2</span></p>
+  </td>
+  <td width="132" style="width:98.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="161" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+ <tr style="height:21.55pt">
+  <td width="76" style="width:56.9pt;border:solid #000000 1.0pt;border-top:none;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span>S2-O1</span></p>
+  </td>
+  <td width="132" style="width:98.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="161" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+ <tr style="height:21.55pt">
+  <td width="76" style="width:56.9pt;border:solid #000000 1.0pt;border-top:none;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span>S2-O2</span></p>
+  </td>
+  <td width="132" style="width:98.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.2pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="161" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+  <td width="132" style="width:99.25pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:21.55pt">
+  <p class="MsoNormal" align="center" style="margin-bottom:0cm;text-align:center;vertical-align:baseline"><span> </span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>Regarding the
+performance aspects, evaluations can be provided by companies in a
+contribution-driven manner, based on system-level simulations and/or numerical
+analysis. For the analysis, the interruption length granularity can be
+considered based on the symbol and/or slot level.</span></p>
+
+<div class="zh-tr">关于绩效方面，公司可以基于系统级模拟和/或数值分析，以贡献驱动的方式提供评估。对于分析，可以基于符号和/或时隙级别来考虑中断长度粒度。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>Scenario 3 is
+agreed to be feasible and beneficial out of 6G study. With this, no further
+feasibility study and the study on the benefit is required at this stage, and
+further discussion is subject to the 6G physical layer design if needed. </span></p>
+
+<div class="zh-tr">6G 研究认为方案 3 是可行且有益的。至此，现阶段无需进一步进行可行性研究和效益研究，如有需要，以6G物理层设计进一步讨论。</div><p class="MsoNormal" style="margin-bottom:6.0pt;text-align:justify"><span style='font-family:"PMingLiU",serif;color:black'> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>Sub-topic 1-2: Network configuration and UE
+indication for gap-less measurement</span></h2>
+
+<div class="zh-tr">子主题1-2：无间隙测量的网络配置和UE指示</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.2.1</span><span>Issue 1-2-2: Network configuration for gap-less measurement</span></h3>
+
+<div class="zh-tr">问题 1-2-2：无间隙测量的网络配置</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Before receiving UE reported capability or other
+indication, the by default assumption is NW will configure the MG if at least
+inter-frequency/inter-RAT MO is configured.</span></p>
+
+<div class="zh-tr">在接收 UE 报告的能力或其他指示之前，默认假设是如果至少配置了异频/间 RAT MO，则 NW 将配置 MG。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>The definition of MG configuration and
+inter-frequency/inter-RAT MO in NR is assumed. If 6G design becomes
+fundamentally different, the related impact can be further assessed.</span></p>
+
+<div class="zh-tr">假设NR中MG配置和异频/异频MO的定义。如果6G设计变得根本不同，则可以进一步评估相关影响。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>NOTE: Further study on the benefit by defining
+the by-default assumption as no gap is configured is not precluded. </span></p>
+
+<div class="zh-tr">NOTE：不排除通过定义默认假设（不配置间隙）来进一步研究收益。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>After receiving UE reported gap related
+capability or other indication, the MG configuration, including gap-less
+measurement, should be explicitly under network control</span></p>
+
+<div class="zh-tr">收到 UE 报告的间隙相关能力或其他指示后，MG 配置（包括无间隙测量）应明确处于网络控制之下</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>If UE requests gap, it is assumed that NW will
+always follow the request.</span></p>
+
+<div class="zh-tr">如果 UE 请求间隙，则假定 NW 将始终遵循该请求。</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:22.0pt"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.2.2</span><span>Issue 1-2-3: UE </span><span>indication to network </span><span>for gap-less measurement</span></h3>
+
+<div class="zh-tr">问题 1-2-3：UE 指示网络进行无间隙测量</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreements:</span></p>
+
+<div class="zh-tr">达成一致（Agreements）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:35.45pt;text-indent:-21.0pt"><span style="display:inline-block;text-indent:0;width:21.00pt" class="w-mark">-</span><span>RAN4 considers following UE indication to
+network</span></p>
+
+<div class="zh-tr">RAN4 考虑遵循 UE 向网络指示</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>gap, no-gap with interruption, no-gap without
+interruption</span></p>
+
+<div class="zh-tr">间隙、无间隙带中断、无间隙无中断</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Details on interruption and associated
+indication shall be discussed after conclusion of scenario discussion</span></p>
+
+<div class="zh-tr">有关中断和相关指示的详细信息应在场景讨论结束后讨论</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>FFS how to update the UE indication</span></p>
+
+<div class="zh-tr">FFS如何更新UE指示</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Other solutions can be discussed if identified
+some issues.</span></p>
+
+<div class="zh-tr">如果发现一些问题，可以讨论其他解决方案。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span>Other 6G RRM topics (8.</span><span>6.</span><span>4</span><span>)</span></h1>
+
+<div class="zh-tr">其他 6G RRM 主题 (8.6.4)</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">2.1</span><span>Open issues summary</span></h2>
+
+<div class="zh-tr">未决问题摘要</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Introduce ”Mobility related RRM” (the detailed
+scope is subject to further discussion and agreement by RAN4#119) as another
+RAN4 identified case for 6G RRM study. No other RAN4 identified cases are
+considered until the existing agreed cases to be studied are completed. </span></p>
+
+<div class="zh-tr">引入“移动相关RRM”（详细范围有待RAN4#119进一步讨论和同意）作为6G RRM研究的另一个RAN4确定案例。在待研究的现有商定案例完成之前，不会考虑其他 RAN4 确定的案例。</div><p class="00Text"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">2.1.1</span><span>Sub-topic 2-1 Mobility related RRM</span></h3>
+
+<div class="zh-tr">子主题2-1移动相关RRM</div><p class="MsoNormal"><span style="background:lime">Agreements:</span></p>
+
+<div class="zh-tr">达成一致（Agreements）：</div><p class="MsoNormal" style="margin-bottom:12.0pt"><span>•   RAN4 to study
+latency and/or interruption reduction for mobility in RRC CONNECTED</span></p>
+
+<div class="zh-tr">• RAN4 研究 RRC CONNECTED 中移动性的延迟和/或中断减少</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Study UE processing (e.g. T<sub>processing</sub>)
+within the overall handover/cell switch timeline</span></p>
+
+<div class="zh-tr">研究整个切换/小区切换时间线内的 UE 处理（例如 Tprocessing）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Study and categorize the components (including synchronization and UE
+processing) during handover/cell switch:</span></p>
+
+<div class="zh-tr">研究并分类切换/小区切换期间的组件（包括同步和 UE 处理）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Which components that can be performed while maintaining the source
+cell connection from UE perspective</span></p>
+
+<div class="zh-tr">从 UE 角度来看，在保持源单元连接的同时可以执行哪些组件</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span style='font-size:10.0pt;font-family:"Malgun Gothic",sans-serif;color:#242424'> </span><span>As a starting point, RAN4 considers FR1
+connected mode handover scenarios where the target cell can be measured without
+an MG and the UE is not configured with C-DRX.</span></p><div class="zh-tr">作为起点，RAN4 考虑 FR1 连接模式切换场景，其中可以在没有 MG 的情况下测量目标小区，并且 UE 未配置 C-DRX。</div></div></div></section><section class="topic-box" id="m120" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_120.html#chap_rrm2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2612270</span></div><h2 class="box-title">RAN4 #120</h2><div class="box-sub">WF on [120][105-B] 6G RRM (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (LGE)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42612270"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>6G measurement gap design (8.</span><span>6.</span><span>1</span><span>)</span></h1>
+
+<div class="zh-tr">6G测量间隙设计（8.6.1）</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>Sub-topic 1-1: Scenarios to study for gap-less
+measurements</span></h2>
+
+<div class="zh-tr">子主题 1-1：无间隙测量研究场景</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreement for gap-less measurement scenarios:</span></p>
+
+<div class="zh-tr">无间隙测量场景协议：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>S2-O1 (Interruption aware to both network and UE
+with network configured interruption)</span></p>
+
+<div class="zh-tr">S2-O1（网络和 UE 均可感知中断，并具有网络配置的中断）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Based on the study, it is recommended by RAN4 to
+introduce S2-O1 in Rel-21.</span></p>
+
+<div class="zh-tr">根据研究，RAN4推荐在Rel-21中引入S2-O1。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>The following scenarios will be further studied</span></p>
+
+<div class="zh-tr">将进一步研究以下场景</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>S1-O1 (UE autonomous interruption without
+time-domain restriction)</span></p>
+
+<div class="zh-tr">S1-O1（UE无时域限制自主中断）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Applicable limited scenario (Applicable scenario
+is FFS and discuss in WI phase)</span></p>
+
+<div class="zh-tr">适用有限场景（适用场景为FFS，在WI阶段讨论）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Reusing the NR interruption ratio as a
+baseline/starting point, subject to a maximum interruption</span></p>
+
+<div class="zh-tr">重新使用 NR 中断率作为基线/起点，受最大中断限制</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>S1-O2 (UE autonomous interruption with
+time-domain restriction)</span></p>
+
+<div class="zh-tr">S1-O2（UE带时域限制的自主中断）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Applicable limited scenario (Applicable scenario
+is FFS and discuss in WI phase)</span></p>
+
+<div class="zh-tr">适用有限场景（适用场景为FFS，在WI阶段讨论）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>FFS which part should be protected from
+interruption (e.g., control channel)</span></p>
+
+<div class="zh-tr">FFS 哪一部分应该被保护不被中断（例如控制通道）</div><p class="MsoNormal" style="margin-bottom:12.0pt"><span style="font-size:10.0pt"> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>Sub-topic 1-2</span><span>: Network
+configuration and UE indication for gap-less measurement</span></h2>
+
+<div class="zh-tr">子主题1-2：无间隙测量的网络配置和UE指示</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Issue 1-2-4:
+Reporting granularity of UE indication for gap-less measurement</span></u></b></h3>
+
+<div class="zh-tr">问题 1-2-4：无间隙测量的 UE 指示的报告粒度</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>RAN4 study finer granularity for UE indication
+reporting for target measurement compared to NR</span></p>
+
+<div class="zh-tr">与 NR 相比，RAN4 研究目标测量的 UE 指示报告的更细粒度</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Per band granularity is not precluded</span></p>
+
+<div class="zh-tr">不排除每频带粒度</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Exact signaling can be further discussed</span></p>
+
+<div class="zh-tr">确切的信号可以进一步讨论</div><p class="MsoNormal" style="margin-bottom:9.0pt"><span style="background:yellow"> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.3</span><span>Sub-topic 1-</span><span>4: Interruption
+associated with gap-less measurement</span></h2>
+
+<div class="zh-tr">子主题 1-4：与无间隙测量相关的中断</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Issue 1-4-2:
+Interruption length</span></u></b></h3>
+
+<div class="zh-tr">问题 1-4-2：中断长度</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>RRM Scenarios for studying switching time
+(including RF, BB and SW processing times)  for DL measurement (to facilitate
+the discussion in RF session)</span></p>
+
+<div class="zh-tr">RRM 用于研究 DL 测量的切换时间（包括 RF、BB 和 SW 处理时间）的场景（以方便 RF 会议中的讨论）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Scenario 1: switching within serving carrier,
+intra band (UE RF BW extension with same RF chain)</span></p>
+
+<div class="zh-tr">场景 1：在服务运营商内切换，带内（具有相同 RF 链的 UE RF BW 扩展）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Scenario 2: switching outside serving carrier,
+intra band.</span></p>
+
+<div class="zh-tr">场景 2：切换外部服务运营商、带内。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Scenario 3: switching outside serving carrier,
+inter band.</span></p>
+
+<div class="zh-tr">场景 3：切换外部服务运营商、频段间。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Other scenarios are not precluded</span></p>
+
+<div class="zh-tr">不排除其他场景</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Companies may bring a single value based on the
+worst case scenario</span></p>
+
+<div class="zh-tr">公司可能会根据最坏的情况带来单一价值</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Under the assumptions TA = 0 and MRTD = 0, RAN4
+needs to determine the absolute time duration, T (including RF, BB and SW
+processing times) needed by the UE to be ready to transmit/receive data
+together with measurement. Mapping this absolute time to interruption shall be
+further considered separately.</span></p>
+
+<div class="zh-tr">在假设 TA = 0 且 MRTD = 0 的情况下，RAN4 需要确定 UE 准备好发送/接收数据以及测量所需的绝对持续时间 T（包括 RF、BB 和 SW 处理时间）。将该绝对时间映射到中断应进一步单独考虑。</div><p class="MsoNormal" align="center" style="text-align:center"><span><img width="544" height="157" src="assets/R42612270_img01.gif" class="w-img" alt="R42612270 figure 1"></span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:0cm"><span>Note: the referred
+time duration in the above figure is equivalent to the switching time.</span></p>
+
+<div class="zh-tr">注：上图中提到的持续时间相当于切换时间。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>The study of measurement gap in RAN4 RRM focuses
+on FR1 first </span></p>
+
+<div class="zh-tr">RAN4 RRM中测量间隙的研究首先关注FR1</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.4</span><span>Sub-topic 1-</span><span>7: Other topics
+for MG</span></h2>
+
+<div class="zh-tr">子主题1-7：MG的其他主题</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:35.45pt;text-indent:-21.0pt"><span style="display:inline-block;text-indent:0;width:21.00pt" class="w-mark">-</span><span>No new RAN4-led RRM topics should be added before
+sufficient progress has been made for ongoing ones. The next check point will
+be on RAN4#121.</span></p>
+
+<div class="zh-tr">在正在进行的主题取得足够进展之前，不应添加新的 RAN4 主导的 RRM 主题。下一个检查点将位于 RAN4#121。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span>Mobility related RRM (8.</span><span>6.</span><span>4</span><span>)</span></h1>
+
+<div class="zh-tr">移动相关 RRM (8.6.4)</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">2.1</span><span>Sub-topic 2-1: Framework and Scope</span></h2>
+
+<div class="zh-tr">分主题2-1：框架和范围</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Issue 2-1-1: Assumptions
+for Mobility RRM study</span></u></b></h3>
+
+<div class="zh-tr">问题 2-1-1：移动性 RRM 研究的假设</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:35.45pt;text-indent:-21.0pt"><span style="display:inline-block;text-indent:0;width:21.00pt" class="w-mark">-</span><span>RAN4 discuss following aspect as starting point</span></p>
+
+<div class="zh-tr">RAN4 以以下方面为出发点进行讨论</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>proceeding with the discussion by dividing the
+handover timeline into the source cell connection maintenance period (1st
+phase) and the interruption period (2nd phase)</span></p>
+
+<div class="zh-tr">继续讨论，将切换时间线分为源小区连接维持期（第一阶段）和中断期（第二阶段）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>RAN4 will discuss point B (starting point
+interruption) how to align between NW and UE</span></p>
+
+<div class="zh-tr">RAN4将讨论B点（起点中断）如何在NW和UE之间对齐</div><p class="MsoListParagraph" style="margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>If needed, other WG can be coordinated by LS
+(not meaning create time unit in other WG). </span></p>
+
+<div class="zh-tr">如果需要，其他WG可以由LS协调（不是说在其他WG中创建时间单位）。</div><p class="MsoNormal" style="margin-bottom:9.0pt"><span> </span></p>
+
+<h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Issue</span></u></b><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'> 2-1-2: Scenario
+for Mobility RRM study</span></u></b></h3>
+
+<div class="zh-tr">问题 2-1-2：移动 RRM 研究场景</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:35.45pt;text-indent:-21.0pt"><span style="display:inline-block;text-indent:0;width:21.00pt" class="w-mark">-</span><span>No further discussion</span></p>
+
+<div class="zh-tr">没有进一步讨论</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">2.2</span><span>Sub-topic 2-</span><span>2: Categorize the
+components including Synchronization and UE processing</span></h2>
+
+<div class="zh-tr">子主题2-2：对组件进行分类，包括同步和UE处理</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Issue 2-2-1: UE
+processing part (e.g., Tprocessing, TRRC)</span></u></b></h3>
+
+<div class="zh-tr">问题 2-2-1：UE 处理部分（例如，Tprocessing、TRRC）</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:35.45pt;text-indent:-21.0pt"><span style="display:inline-block;text-indent:0;width:21.00pt" class="w-mark">-</span><span>RAN4 study how to reduce interruption time due
+to the components of T_processing </span></p>
+
+<div class="zh-tr">RAN4研究如何减少由于T_processing的组件而导致的中断时间</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Option 1: </span><span>Decomposition
+of T_processing by dividing into T_processing_1 and T_processing_2</span></p>
+
+<div class="zh-tr">选项1：将T_processing分解为T_processing_1和T_processing_2</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>T_processing_1: part of T_processing time which
+does not cause interruption</span></p>
+
+<div class="zh-tr">T_processing_1：T_processing时间中不引起中断的部分</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:110.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>T_processing_1 = 0 is not precluded</span></p>
+
+<div class="zh-tr">不排除T_processing_1 = 0</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>T_</span><span>_processing_2: part T_processing
+time which causes interruption</span></p>
+
+<div class="zh-tr">T__processing_2：导致中断的部分T_processing时间</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Option 2: </span><span>Focus on
+reduction T_processing (based on NR) </span></p>
+
+<div class="zh-tr">方案2：专注于缩减T_processing（基于NR）</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Issue 2-2-3: Factor
+affecting UE processing time</span></u></b></h3>
+
+<div class="zh-tr">问题2-2-3：影响UE处理时间的因素</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:35.45pt;text-indent:-21.0pt"><span style="display:inline-block;text-indent:0;width:21.00pt" class="w-mark">-</span><span>Interested companies are encouraged to provide
+the inputs on the factors contributing to different Tprocessing time across
+mobility scenarios and/or serving-cell/target-cell configuration changes</span></p>
+
+<div class="zh-tr">鼓励感兴趣的公司提供有关跨移动场景和/或服务小区/目标小区配置变化导致不同 T 处理时间的因素的意见</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Other</span><span> UE processing time
+can be discussed in future subject to RAN4 agreement. </span></p><div class="zh-tr">其他UE处理时间可根据RAN4协议另行商定。</div></div></div></section><section class="topic-box" id="m120bis" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_120bis.html#chap_rrm2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2621632</span></div><h2 class="box-title">RAN4 #120bis</h2><div class="box-sub">WF on [120bis][105-B] 6G RRM (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (LGE)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42621632"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>6G measurement gap design (8.</span><span>6.</span><span>1</span><span>)</span></h1>
+
+<div class="zh-tr">6G测量间隙设计（8.6.1）</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>Sub-topic 1-2</span><span>: Network
+configuration and UE indication for gap-less measurement</span></h2>
+
+<div class="zh-tr">子主题1-2：无间隙测量的网络配置和UE指示</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>UE indication for
+gap-less measurement</span></u></b></h3>
+
+<div class="zh-tr">UE 无间隙测量指示</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>UE can indicate the measurement with gap,
+gap-less with interruption or gapless without interruption based on the defined
+reporting granularity.</span></p>
+
+<div class="zh-tr">UE可以根据定义的报告粒度指示带间隙的测量、带中断的无间隙测量或不带中断的无间隙测量。</div><p class="MsoNormal" style="margin-bottom:12.0pt"><span> </span></p>
+
+<h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Reporting
+granularity of UE indication for gap-less measurement</span></u></b></h3>
+
+<div class="zh-tr">用于无间隙测量的 UE 指示的报告粒度</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>For reporting granularity for target measurement</span></p>
+
+<div class="zh-tr">用于报告目标测量的粒度</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>RAN4 to further discuss whether there are
+scenarios where different target frequencies/MOs in a band may have different
+gap status/interruption conditions, and whether such scenarios provide pros and
+cons for per-target frequencies/per-MO reporting beyond per-band reporting. </span></p>
+
+<div class="zh-tr">RAN4 进一步讨论是否存在频段中不同目标频率/MO 可能具有不同间隙状态/中断条件的场景，以及此类场景是否为每个目标频率/每个 MO 报告提供超出每个频段报告的利弊。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>FFS for per-band group reporting granularity
+depending on RF session discussion</span></p>
+
+<div class="zh-tr">FFS 用于每频段组报告粒度，具体取决于 RF 会话讨论</div><p class="MsoNormal" style="margin-bottom:9.0pt"><span style="background:yellow"> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>Sub-topic 1-</span><span>4: Interruption
+associated with gap-less measurement</span></h2>
+
+<div class="zh-tr">子主题 1-4：与无间隙测量相关的中断</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Interuption in
+frequency domain</span></u></b></h3>
+
+<div class="zh-tr">频域中断</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>For indication associated a target measurement
+with the affected serving cell(s) or carrier(s) in frequency domain</span></p>
+
+<div class="zh-tr">用于与频域中受影响的服务小区或载波相关的目标测量的指示</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Serving cell(s) or carrier(s)  (further
+discussion exact terminology after RAN1 discussion of Gothia Cell, e.g.,
+physical carrier)</span></p>
+
+<div class="zh-tr">服务小区或运营商（在 RAN1 讨论 Gothia 小区之后进一步讨论准确术语，例如物理运营商）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Option 1: per serving cell or carrier </span></p>
+
+<div class="zh-tr">选项 1：每个服务小区或运营商</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Option 2: one indication for PCell and one
+indication for all the other Cells</span></p>
+
+<div class="zh-tr">选项 2：PCell 的一种指示和所有其他 Cell 的一种指示</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Option 3: serving cell or carrier group (band
+group discussed in RF session)</span></p>
+
+<div class="zh-tr">选项 3：服务小区或载波组（RF 会话中讨论的频段组）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Further discussion on UL and DL indication </span></p>
+
+<div class="zh-tr">关于UL和DL指示的进一步讨论</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Companies are encouraged to provide analysis of
+indication for options above including signalling overhead and any pros/cons</span></p>
+
+<div class="zh-tr">鼓励公司提供上述选项的指示分析，包括信令开销和任何优点/缺点</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>FFS for no further finer indication for serving
+cell or carrier as 5G NR</span></p>
+
+<div class="zh-tr">FFS 对于服务小区或载波没有进一步更精细的指示，如 5G NR</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span>Mobility related RRM (8.</span><span>6.</span><span>4</span><span>)</span></h1>
+
+<div class="zh-tr">移动相关 RRM (8.6.4)</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">2.1</span><span>Sub-topic 2-</span><span>2</span><span>: </span><span style="font-size:12.0pt">UE Processing, Point B
+and Interruption Reduction</span></h2>
+
+<div class="zh-tr">子主题2-2：UE处理、B点和减少中断</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Components
+performed while maintaining the source cell connection and interruption</span></u></b></h3>
+
+<div class="zh-tr">维持源单元连接和中断时执行的组件</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>For the study components of two-phases framework
+</span></p>
+
+<div class="zh-tr">用于两阶段框架的研究组成部分</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Components which do not cause interruption (1<sup>st</sup>
+phase)</span></p>
+
+<div class="zh-tr">不会造成中断的组件（第一阶段）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>T<sub>RRC</sub></span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>T<sub>processing_1</sub>: the preparation part
+of UE processing time in case of the decomposition of T<sub>processing</sub> </span></p>
+
+<div class="zh-tr">Tprocessing_1：Tprocessing分解时UE处理时间的准备部分</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>DL synchronization (</span><span>T<sub>search</sub>,
+T<sub>T/F_tracking</sub></span><span>, </span><span>T<sub>margin</sub></span><span>)</span></p>
+
+<div class="zh-tr">DL同步（Tsearch、TT/F_tracking、Tmargin）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>components which cause interruption (2nd phase)</span></p>
+
+<div class="zh-tr">导致中断的组件（第二阶段）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>T<sub>processing_2</sub>: the execution part of
+UE processing time in case of the decomposition of T<sub>processing</sub> </span></p>
+
+<div class="zh-tr">Tprocessing_2：Tprocessing分解时UE处理时间的执行部分</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>T<sub>processing: </sub>in case of no
+decomposition of T<sub>processing</sub></span></p>
+
+<div class="zh-tr">Tprocessing：在Tprocessing没有分解的情况下</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Further study part</span></p>
+
+<div class="zh-tr">进一步学习部分</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>FFS for T<sub>IU</sub> (waiting time for first
+available target-cell UL resource/PRACH occasion)</span></p>
+
+<div class="zh-tr">FFS for TIU（第一个可用目标小区UL资源/PRACH场合的等待时间）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>FFS how to consider applicability depending on device
+type and UE complexity and different deployment/traffic scenario</span></p>
+
+<div class="zh-tr">FFS如何根据设备类型和UE复杂度以及不同部署/流量场景来考虑适用性</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Components
+performed parallel processing</span></u></b></h3>
+
+<div class="zh-tr">执行并行处理的组件</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Parallel processing assuming T<sub>processing</sub>
+decomposition</span></p>
+
+<div class="zh-tr">并行处理假设 Tprocessing 分解</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>FFS whether to perform parallel processing
+between DL synchronization (</span><span>T<sub>search</sub>, T<sub>T/F_tracking</sub></span><span>, </span><span>T<sub>margin</sub></span><span>)
+and T<sub>processing_1</sub></span></p>
+
+<div class="zh-tr">FFS DL同步（Tsearch、TT/F_tracking、Tmargin）和Tprocessing_1之间是否进行并行处理</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>FFS other parallel processing for different type
+of handover</span></p>
+
+<div class="zh-tr">FFS 针对不同类型切换的其他并行处理</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Parallel processing without T<sub>processing</sub>
+decomposition</span></p>
+
+<div class="zh-tr">并行处理，无需 Tprocessing 分解</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>FFS</span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Alignment of
+interruption starts (Point B)</span></u></b></h3>
+
+<div class="zh-tr">中断开始对齐（B点）</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-size:11.0pt;font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span style="font-size:11.0pt">Point B is defined as
+the starting point of the interruption.</span></p>
+
+<div class="zh-tr">B点定义为中断的起点。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-size:11.0pt;font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span style="font-size:11.0pt">It is strived to define
+Point B which is known by both NW and UE.</span></p>
+
+<div class="zh-tr">力求定义NW和UE都已知的B点。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-size:11.0pt;font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span style="font-size:11.0pt">At least, for
+intra-frequency HO</span></p>
+
+<div class="zh-tr">至少，对于同频 HO</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-size:11.0pt;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span style="font-size:11.0pt">If single Tprocessing
+is defined, the point B is the starting time of Tprocessing</span></p>
+
+<div class="zh-tr">如果定义了单个Tprocessing，则B点为Tprocessing的开始时间</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-size:11.0pt;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span style="font-size:11.0pt">If both Tprocessing1
+and Tprocessing2 are defined, the point B is the starting time of Tprocessing2</span></p>
+
+<div class="zh-tr">如果Tprocessing1和Tprocessing2都定义了，则B点就是Tprocessing2的开始时间</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Analysis of T<sub>processing</sub>
+with and without decomposition</span></u></b></h3>
+
+<div class="zh-tr">有分解和无分解的 T 处理分析</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>For further study on the T<sub>processing</sub> with
+and without decomposition, companies are encouraged to provide analysis based
+on the example timelines shown below, including: </span></p>
+
+<div class="zh-tr">为了进一步研究分解和不分解的 Tprocessing，鼓励公司根据下面所示的示例时间表提供分析，包括：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Potential reduction of overall handover
+interruption;</span></p>
+
+<div class="zh-tr">潜在地减少总体切换中断；</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Impact on interruption reduction due to actual
+point B known to NW should be taken into account</span></p>
+
+<div class="zh-tr">应考虑 NW 已知的实际 B 点对减少中断的影响</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Achievable processing time value (T<sub>processing</sub>,
+T<sub>processing_1</sub>, T<sub>procssing_2</sub>) for each approach;</span></p>
+
+<div class="zh-tr">每种方法可实现的处理时间值（Tprocessing、Tprocessing_1、Tprocssing_2）；</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Complexity from UE and Network perspective </span></p>
+
+<div class="zh-tr">UE 和网络角度的复杂性</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Any other pros and cons</span></p>
+
+<div class="zh-tr">任何其他优点和缺点</div><div class="w-table-wrap"><table class="MsoNormalTable w-table" border="0" cellspacing="0" cellpadding="0" width="699" style="width:524.55pt;margin-left:-21.55pt;border-collapse:collapse">
+ <tr style="height:18.0pt">
+  <td width="123" nowrap style="width:92.2pt;border:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="79" nowrap style="width:59.45pt;border:solid #000000 1.0pt;border-left:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">T<sub>processing_1</sub></span></p>
+  </td>
+  <td width="81" nowrap style="width:61.05pt;border:solid #000000 1.0pt;border-left:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">T<sub>processing_2</sub></span></p>
+  </td>
+  <td width="76" nowrap style="width:2.0cm;border:solid #000000 1.0pt;border-left:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">T<sub>processing</sub></span></p>
+  <div class="zh-tr">处理</div></td>
+  <td width="131" nowrap style="width:98.0pt;border:solid #000000 1.0pt;border-left:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">Potential reduction of overall handover interruption</span></p>
+  <div class="zh-tr">可能减少总体切换中断</div></td>
+  <td width="124" nowrap style="width:93.35pt;border:solid #000000 1.0pt;border-left:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">Complexity from UE and NW perspective</span></p>
+  <div class="zh-tr">UE 和 NW 角度的复杂性</div></td>
+  <td width="85" style="width:63.8pt;border:solid #000000 1.0pt;border-left:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">Other pros and cons</span></p>
+  <div class="zh-tr">其他优点和缺点</div></td>
+ </tr>
+ <tr style="height:18.0pt">
+  <td width="123" nowrap style="width:92.2pt;border:solid #000000 1.0pt;border-top:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">T<sub>processing</sub> with decomposition</span></p>
+  <div class="zh-tr">分解处理</div></td>
+  <td width="79" nowrap style="width:59.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="81" nowrap style="width:61.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="76" nowrap style="width:2.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="131" nowrap style="width:98.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="124" nowrap style="width:93.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="85" style="width:63.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black"> </span></p>
+  </td>
+ </tr>
+ <tr style="height:18.0pt">
+  <td width="123" nowrap style="width:92.2pt;border:solid #000000 1.0pt;border-top:none;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black">T<sub>processing</sub> without decomposition</span></p>
+  <div class="zh-tr">不分解处理</div></td>
+  <td width="79" nowrap style="width:59.45pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="81" nowrap style="width:61.05pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="76" nowrap style="width:2.0cm;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="131" nowrap style="width:98.0pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="124" nowrap style="width:93.35pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt"></td>
+  <td width="85" style="width:63.8pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt;height:18.0pt">
+  <p class="MsoNormal" align="center" style="text-align:center"><span style="color:black"> </span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Examples of timeline of handover </span></p>
+
+<div class="zh-tr">移交时间表示例</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:66.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>In case of decomposition of T<sub>processing</sub>
+</span></p>
+
+<div class="zh-tr">Tprocessing分解的情况</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>without parallel processing of DL
+synchronization and T<sub>processing_1</sub></span></p>
+
+<div class="zh-tr">没有DL同步和Tprocessing_1的并行处理</div><p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center"><span><img width="442" height="72" src="assets/R42621632_img01.gif" class="w-img" alt="R42621632 figure 1"></span></p>
+
+<p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>with parallel processing of DL synchronization and T<sub>processing_1</sub></span></p>
+
+<div class="zh-tr">具有 DL 同步和 Tprocessing_1 的并行处理</div><p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center"><span><img width="431" height="73" src="assets/R42621632_img02.gif" class="w-img" alt="R42621632 figure 2"></span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>In case of no decomposition of T<sub>processing</sub></span></p>
+
+<div class="zh-tr">在不分解Tprocessing的情况下</div><p class="MsoNormal" align="center" style="margin-bottom:6.0pt;text-align:center"><span><img width="433" height="71" src="assets/R42621632_img03.gif" class="w-img" alt="R42621632 figure 3"></span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:88.0pt;text-indent:-22.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Other timelines of handover are not precluded.</span></p>
+
+<div class="zh-tr">不排除其他移交时间表。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Note:</span></b><span> The timelines shown in the figures above are provided only for
+discussion purposes and do not imply agreement on any mobility procedure. As
+there was no agreement on T<sub>IU</sub> yet, it would be better to exclude the
+impact related to T<sub>IU</sub> from the initial discussion. Companies are
+encouraged to use the same timeline assumptions when evaluating the benefits
+and impacts of T<sub>processing</sub> with and without decomposition. </span></p>
+
+<div class="zh-tr">注意：上图中显示的时间表仅供讨论之用，并不意味着就任何流动程序达成一致。由于尚未就 TIU 达成一致，因此最好从初步讨论中排除与 TIU 相关的影响。鼓励公司在评估分解和不分解的 Tprocessing 的好处和影响时使用相同的时间线假设。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">3</span><span>Other RRM Topics (driven by LS) (8.</span><span>6.</span><span>5</span><span>)</span></h1>
+
+<div class="zh-tr">其他 RRM 主题（由 LS 驱动）(8.6.5)</div></div>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span>For
+information, Reply LS on WUS/C-DRX (R4-2621633) was approved.</span></p><div class="zh-tr">如需了解信息，请在 WUS/C-DRX (R4-2621633) 上回复 LS 已获得批准。</div></div></div></section><section class="topic-box" id="m121" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_121.html#chap_rrm2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2632237</span></div><h2 class="box-title">RAN4 #121</h2><div class="box-sub">WF on [121][105-B] 6G RRM (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Feature lead (LGE)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42632237"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>6G measurement gap design (8.</span><span>6.</span><span>1</span><span>)</span></h1>
+
+<div class="zh-tr">6G测量间隙设计（8.6.1）</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>Scenarios to study for gap-less measurements</span></h2>
+
+<div class="zh-tr">研究无间隙测量的场景</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>During the SI, RAN4 will capture pros and cons
+for UE and network side as well for the S1 with both options.</span></p>
+
+<div class="zh-tr">在SI期间，RAN4将捕获UE和网络侧以及S1这两个选项的优缺点。</div><p class="MsoNormal" style="margin-bottom:12.0pt"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>Network configuration and UE indication for
+gap-less measurement</span></h2>
+
+<div class="zh-tr">用于无间隙测量的网络配置和 UE 指示</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Reporting
+granularity of UE indication for gap-less measurement</span></u></b></h3>
+
+<div class="zh-tr">用于无间隙测量的 UE 指示的报告粒度</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>Further study complexity for request granularity
+from NW side as well for both per-band and per-target-frequency/MO</span></p>
+
+<div class="zh-tr">进一步研究 NW 侧请求粒度的复杂性以及每个频段和每个目标频率/MO</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:12.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>FFS: per-band group </span></p>
+
+<div class="zh-tr">FFS：每频段组</div><p class="MsoNormal" style="margin-bottom:9.0pt"><span style="background:yellow"> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.3</span><span>Interruption associated with gap-less measurement</span></h2>
+
+<div class="zh-tr">与无间隙测量相关的中断</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Interruption
+granularity in frequency-domain</span></u></b></h3>
+
+<div class="zh-tr">频域中断粒度</div><p class="MsoNormal" style="text-indent:5.25pt"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>For next
+meeting, for a common understanding of this issue (indication associated a
+target measurement with the affected serving cell(s) or carrier(s) in frequency
+domain), companies are encouraged to provide views on below: </span></p>
+
+<div class="zh-tr">在下次会议上，为了对此问题达成共识（指示与频域中受影响的服务小区或载波相关的目标测量），鼓励公司提供以下观点：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>- The meaning
+of affected serving cell(s)/carrier(s)</span><span> </span><span>or cell(s)/carrier(s) group in frequency domain; visible
+interruption length (VIL) only or including the measurement length (ML) </span></p>
+
+<div class="zh-tr">- 频域中受影响的服务小区/载波或小区/载波组的含义；仅可见中断长度（VIL）或包括测量长度（ML）</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>- Whether case
+3~5 are feasible, and other possible cases are not precluded.</span></p>
+
+<div class="zh-tr">- 情况3~5是否可行，不排除其他可能的情况。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>Following
+example and figures are just information.</span></p>
+
+<div class="zh-tr">以下示例和图表仅供参考。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>[f1~f5 are
+serving CCs, and f6 is target measurement frequency.]</span></p>
+
+<div class="zh-tr">[f1~f5是服务CC，f6是目标测量频率。]</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span><img width="623" height="357" src="assets/R42632237_img01.gif" class="w-img" alt="R42632237 figure 1"></span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span>Mobility related RRM (8.</span><span>6.</span><span>4</span><span>)</span></h1>
+
+<div class="zh-tr">移动相关 RRM (8.6.4)</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">2.1</span><span style="font-size:12.0pt">UE Processing, Point B and
+Interruption Reduction</span></h2>
+
+<div class="zh-tr">UE 处理、B 点和减少中断</div><h3 style="margin-left:0cm;text-indent:0cm"><b><u><span style='font-size:12.0pt;font-family:"Times New Roman",serif'>Alignment of
+interruption starts (Point B)</span></u></b></h3>
+
+<div class="zh-tr">中断开始对齐（B点）</div><p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:44.0pt;text-indent:-22.0pt;line-height:95%"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>To reduce interruption time during handover
+without compromising handover completion latency, RAN4 to consider Point B as
+follows:</span></p>
+
+<div class="zh-tr">为了减少切换期间的中断时间而不影响切换完成延迟，RAN4 对 B 点进行如下考虑：</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:66.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Case 1: Point B is a fixed time point at X ms
+after handover command</span></p>
+
+<div class="zh-tr">情况1：B点为切换命令后X ms的固定时间点</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>X is predefined in the RAN4 RRM specification,
+or FFS indicated by the UE (as part of UE capability or other signaling).</span></p>
+
+<div class="zh-tr">X在RAN4 RRM规范中预定义，或由UE指示的FFS（作为UE能力或其他信令的一部分）。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>The value of X can be smaller than T_RRC if X is
+indicated by UE. Otherwise, X is equal to T_RRC.</span></p>
+
+<div class="zh-tr">如果X由UE指示，则X的值可以小于T_RRC。否则，X等于T_RRC。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>No NW indication for Point B is needed in the
+handover command.</span></p>
+
+<div class="zh-tr">切换命令中不需要B点的NW指示。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:66.0pt;line-height:95%"><span> </span></p>
+
+<p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:66.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">■</span><span>Case 2: Point B can be later than X ms after
+handover command</span></p>
+
+<div class="zh-tr">情况2：切换命令后，B点可以晚于X ms</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>FFS: X is the earliest starting point of the
+interruption assumed at NW side.</span></p>
+
+<div class="zh-tr">FFS：X是NW侧假设的最早中断起点。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>NW may indicate Point B (the starting point of
+the interruption) along with the HO command.</span></p>
+
+<div class="zh-tr">NW可以与HO命令一起指示B点（中断的起始点）。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>The earliest Point B in time may correspond to
+the slot occurring X ms after reception of the handover command.</span></p>
+
+<div class="zh-tr">时间上最早的点B可以对应于在接收到切换命令之后出现X ms 的时隙。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>The latest Point B in time may correspond to the
+slot occurring Y ms before the first available RO of the target cell.</span></p>
+
+<div class="zh-tr">时间上的最新点B可以对应于在目标小区的第一个可用RO之前出现Yms的时隙。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>Option 1: The first available RO is defined as
+the first RO occurring at least T_RRC + max(T_processing_1, T_DL_sync) + Y ms
+after reception of the handover command.</span></p>
+
+<div class="zh-tr">选项1：第一个可用的RO被定义为在接收到切换命令之后至少出现T_RRC + max(T_processing_1, T_DL_sync) + Y ms的第一个RO。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>Option 2: The first available RO is defined as
+the first RO occurring at least T_RRC + T_processing+ T_DL_sync  ms after
+reception of the handover command.</span></p>
+
+<div class="zh-tr">选项2：第一个可用的RO被定义为在接收到切换命令之后至少出现T_RRC+T_processing+T_DL_sync ms的第一个RO。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>X and Y can be UE-indicated values (as part of
+UE capability)</span><span>,</span><span> values
+specified by RAN4 RRM specification</span><span>,</span><span> or determined based on signalling.</span></p>
+
+<div class="zh-tr">X和Y可以是UE指示的值（作为UE能力的一部分）、由RAN4 RRM规范指定的值或基于信令确定的值。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>The value of X can be smaller than T_RRC.</span></p>
+
+<div class="zh-tr">X的值可以小于T_RRC。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>If Y is not supported, Point B can only be X ms
+after reception of the handover command.</span></p>
+
+<div class="zh-tr">如果不支持Y，则B点收到切换命令后只能是X ms。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>A set of candidate values for X and Y will be
+discussed further, taking into account T_RRC, T_processing_1, T_processing_2,
+and T_processing without decomposition.</span></p>
+
+<div class="zh-tr">将进一步讨论 X 和 Y 的一组候选值，同时考虑 T_RRC、T_processing_1、T_processing_2 和 T_processing（无需分解）。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>T_RRC is subject to any updates in 6G from RAN2</span></p>
+
+<div class="zh-tr">T_RRC 受 RAN2 中 6G 中任何更新的影响</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:110.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">●</span><span>The sum of T_processing_1 and T_processing_2
+targets a value no greater than the T_processing value defined in the Rel-15
+RRM specification.</span></p>
+
+<div class="zh-tr">T_processing_1 和 T_processing_2 之和的目标值不大于 Rel-15 RRM 规范中定义的 T_processing 值。</div><p class="MsoNormal" style="margin-top:9.0pt;margin-right:0cm;margin-bottom:3.0pt;margin-left:88.0pt;text-indent:-22.0pt;line-height:95%"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:22.00pt" class="w-mark">◆</span><span>Whether/how to adjust and/or update Point B
+taking into account other factors such as channel condition can be further
+discussed.</span></p>
+
+<div class="zh-tr">可以进一步讨论是否/如何考虑诸如信道状况的其他因素来调整和/或更新B点。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span>[For
+information]</span></p>
+
+<div class="zh-tr">[供参考]</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:11.0pt">NOTE: The time diagrams below are provided only to
+illustrate the Point B concept. The handover latency timelines are also
+included for reference only</span></p>
+
+<div class="zh-tr">NOTE：下面的时序图仅用于说明 B 点概念。还包括切换延迟时间线，仅供参考</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Case 1:
+Point B cannot be later than X ms after HO command </span></b><span>(the
+value of X can be based on UE capability or specified by RAN4 RRM
+specification)</span></p>
+
+<div class="zh-tr">情况1：HO命令后B点不能晚于X ms（X的值可以基于UE能力或由RAN4 RRM规范指定）</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span><img width="643" height="135" src="assets/R42632237_img02.gif" class="w-img" alt="R42632237 figure 2"></span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span><img width="642" height="33" src="assets/R42632237_img03.gif" class="w-img" alt="R42632237 figure 3"></span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Case 2:
+Point B can be later than X ms after HO command </span></b><span>(the
+values of X and Y can be based on UE capability or specified by RAN4 RRM
+specification)</span></p>
+
+<div class="zh-tr">情况2：HO命令后，B点可以晚于X ms（X和Y的值可以基于UE能力或由RAN4 RRM规范指定）</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span><img width="643" height="134" src="assets/R42632237_img04.gif" class="w-img" alt="R42632237 figure 4"></span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt;text-indent:24.0pt"><b><span>Case 2a: Point B can be at the later of the end of T_processing_1
+and the end of T_DL_sync</span></b></p>
+
+<div class="zh-tr">情况2a：B点可以位于T_processing_1的末尾和T_DL_sync的末尾中的较晚者</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span><img width="642" height="128" src="assets/R42632237_img05.gif" class="w-img" alt="R42632237 figure 5"></span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt;text-indent:24.0pt"><b><span>Case 2b: Point B cat be at the end of T_RRC and T_DL_sync</span></b></p>
+
+<div class="zh-tr">情况2b：B点位于T_RRC和T_DL_sync的末尾</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span><img width="643" height="141" src="assets/R42632237_img06.gif" class="w-img" alt="R42632237 figure 6"></span></b></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">3</span><span>Other RRM Topics (</span><span>Other
+RRM Topics (driven by LS and the discussion of other RAN4 topics)</span><span> (8.</span><span>6.</span><span>5</span><span>)</span></h1>
+
+<div class="zh-tr">其他 RRM 主题（其他 RRM 主题（由 LS 和其他 RAN4 主题的讨论驱动）(8.6.5)</div></div>
+
+<h2><span style="font-size:12.0pt;display:inline-block;text-indent:0;width:28.80pt" class="w-mark">3.1</span><span style="font-size:12.0pt">UE DBF</span></h2>
+
+<p class="MsoNormal"><span style="background:lime">Agreement</span></p>
+
+<div class="zh-tr">达成一致（Agreement）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:44.0pt;text-indent:-22.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:22.00pt' class="w-mark">-</span><span>At this stage, no further discussion on UE DBF
+is expected within the 6G RRM SI.</span></p><div class="zh-tr">现阶段，预计 6G RRM SI 内不会进一步讨论 UE DBF。</div></div></div></section><div class="nav-foot"><a href="bilingual_chapter_rrm1.html">← 上一议题：6G RRM (part I)</a><a href="bilingual_chapter_ai1.html">下一议题：6G AI (part I) →</a></div></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function normTxt(s){return (s||'').toLowerCase().replace(/\s+/g,' ');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlightEl(el, re, splitRe){
+  var nodes=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p)return NodeFilter.FILTER_REJECT;
+      var tag=p.nodeName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='MARK'||tag==='TEXTAREA'||tag==='INPUT')return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  },false);
+  while(tw.nextNode())nodes.push(tw.currentNode);
+  var count=0;
+  nodes.forEach(function(node){
+    var txt=node.nodeValue;
+    if(!txt||!re.test(txt))return;
+    var frag=document.createDocumentFragment(),last=0,m;
+    splitRe.lastIndex=0;
+    while((m=splitRe.exec(txt))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+      frag.appendChild(mk);count++;last=m.index+m[0].length;
+      if(m[0].length===0)splitRe.lastIndex++;
+    }
+    if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+    if(node.parentNode)node.parentNode.replaceChild(frag,node);
+  });
+  return count;
+}
+function initSearch(){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.topic-box'));
+  var isIndex=boxes.length===0;
+  boxes.forEach(function(b){b.dataset.search=normTxt(b.textContent+' '+(b.getAttribute('data-extra')||''));});
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card[data-search]'));
+  cards.forEach(function(c){c.dataset.search=normTxt(c.dataset.search+' '+c.textContent);});
+  var sbox=document.getElementById('sbox');
+  if(!sbox)return;
+  function apply(){
+    clearHits();
+    var q=normTxt(sbox.value).trim();
+    var terms=q?q.split(' ').filter(Boolean):[];
+    var shown=0, total=0, marks=0;
+    var items=isIndex?cards:boxes;
+    total=items.length;
+    var re=null,splitRe=null;
+    if(terms.length){
+      re=new RegExp(terms.map(escRe).join('|'),'i');
+      splitRe=new RegExp('('+terms.map(escRe).join('|')+')','gi');
+    }
+    items.forEach(function(it){
+      var hay=it.dataset.search||'';
+      var ok=!terms.length||terms.every(function(t){return hay.indexOf(t)>=0;});
+      it.style.display=ok?'':'none';
+      if(ok){
+        shown++;
+        if(re){marks+=highlightEl(it,re,splitRe);}
+      }
+      if(!isIndex){
+        it.classList.toggle('hit',!!(terms.length&&ok));
+      }
+    });
+    if(isIndex){
+      // hide empty sections? keep sections, cards hidden individually
+      document.querySelectorAll('.card[data-search]').forEach(function(c){c.classList.toggle('hit',!!(terms.length&&c.style.display!=='none'));});
+    }else{
+      // hide sidebar links whose target is hidden
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach(function(a){
+        var tgt=document.getElementById(a.getAttribute('href').slice(1));
+        if(tgt&&tgt.classList.contains('topic-box')){a.style.display=(tgt.style.display==='none')?'none':'';}
+      });
+    }
+    var st=document.getElementById('statline');
+    if(st)st.textContent=terms.length?('显示 '+shown+' / '+total+(isIndex?' 张卡片':' 个议题框')+' · 高亮 '+marks+' 处'):'';
+    var nr=document.getElementById('noresult');
+    if(nr)nr.style.display=(terms.length&&shown===0)?'block':'none';
+  }
+  sbox.addEventListener('input',apply);
+  sbox.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sbox.value='';apply();}});
+  apply();
+  // scroll spy for sidebar
+  var anchors=Array.prototype.slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+  if(anchors.length){
+    var targets=anchors.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    function update(){
+      var y=window.scrollY+90, best=-1;
+      targets.forEach(function(t,i){if(t&&t.offsetTop<=y)best=i;});
+      anchors.forEach(function(a,i){a.classList.toggle('active',i===best);});
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    update();
+  }
+}
+document.addEventListener('DOMContentLoaded',initSearch);
+</script></body></html>

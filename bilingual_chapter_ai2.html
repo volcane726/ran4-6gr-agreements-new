@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6G AI (part II)（中英对照） · RAN4 6G 协议进展</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4338ca;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,#1e1b4b,#312e81 55%,#3730a3);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand a{color:#fff}
+.brand small{opacity:.72;font-weight:400;font-size:12px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:5px 12px;border-radius:6px;font-size:13px}
+.nav-links a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.nav-links a.active{background:#fff;color:#312e81;font-weight:600}
+.nav-links a.backhome{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{padding:6px 10px 6px 30px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:13px;width:300px;outline:none}
+.searchbox input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.75}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:278px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0 40px;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}
+.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{opacity:.55;font-size:11px;white-space:nowrap}
+.sidebar .grp{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.main{flex:1;min-width:0;padding:24px 28px 64px}
+.wrap{max-width:1160px;margin:0 auto}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 4px;font-size:24px;color:#1e1b4b;line-height:1.3}
+.hero .subtitle{color:#475569;font-size:14px;margin:2px 0 8px}
+.hero p{margin:6px 0 0;color:#475569;font-size:14px}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
+.hero .contact b{color:#1e1b4b}
+.hero .contact svg{vertical-align:-2px;margin-right:4px}
+/*BUSUANZI*/
+.pvbar{text-align:right;font-size:14px;color:#475569;margin:0 0 10px}
+.pvbox{display:none}
+.pvbox b{color:#4f46e5;font-size:15px;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block;vertical-align:middle}
+.bd-ok{background:#dcfce7;color:#166534}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}
+.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.bd-extra{background:#e2e8f0;color:#475569;margin-left:6px}
+.bd-rrm{background:#ede9fe;color:#5b21b6;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 14px;text-align:center;min-width:82px}
+.stat .n{font-size:20px;font-weight:700;color:#4338ca;line-height:1.2}
+.stat .l{font-size:11px;color:#475569;letter-spacing:.03em}
+#statline{color:#475569;font-size:13px;margin-left:4px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px 17px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:3px}
+.card .s{font-size:12px;color:#64748b;margin-bottom:5px}
+.card .c{font-size:12px;color:#64748b}
+.card .c b{color:#4338ca;font-size:15px;margin-right:2px}
+.card.hit,.topic-box.hit{border-color:#fbbf24;box-shadow:0 0 0 1px #fde68a}
+.topic-box{background:#fff;border:1px solid #dbe3ef;border-left:4px solid #16a34a;border-radius:10px;margin:18px 0;box-shadow:0 1px 3px rgba(15,23,42,.06);scroll-margin-top:66px;overflow:hidden}
+.box-head{padding:13px 18px 11px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0;position:relative}
+.box-title{font-size:17px;color:#1e1b4b;margin:6px 0 4px;font-weight:700;padding-right:150px}
+.box-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+.box-sub .sep{opacity:.55;margin:0 5px}
+.box-link{position:absolute;top:14px;right:18px;font-size:12px;color:#4f46e5;background:#eef2ff;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.box-link:hover{background:#e0e7ff;text-decoration:none}
+.box-body{padding:14px 18px 18px}
+.topic-box.variant{border-left-color:#d97706}
+.doc-part + .doc-part{border-top:1px dashed #cbd5e1;margin-top:16px;padding-top:14px}
+.doc-part-head{margin-bottom:8px}
+.doc-part-title{font-weight:600;color:#1e1b4b;font-size:14px;margin-top:3px}
+.box-hint{font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+/* Word body base */
+.wbody{font-family:"Times New Roman",serif;font-size:10pt;color:#000;line-height:normal;max-width:740px;overflow-x:auto;overflow-wrap:break-word}
+.wbody img.w-img{max-width:100%;height:auto}
+.wbody .w-table-wrap{overflow-x:auto;max-width:100%;margin:6px 0}
+.wbody table{border-collapse:collapse;max-width:100%}
+.wbody ins{text-decoration:underline}
+.wbody del{text-decoration:line-through}
+.wbody .slide-stack{max-width:100%}
+.wbody .slide-img{display:block;width:100%;max-width:920px;height:auto;margin:10px auto;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+mark.hit{background:#fde047;color:#1f2937;padding:0 1px;border-radius:2px}
+.wbody mark.hit{color:inherit;font-weight:inherit}
+/* matrix */
+.matrix-wrap{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px}
+table.matrix{border-collapse:collapse;width:100%;font-size:12px;min-width:980px}
+table.matrix th,table.matrix td{border:1px solid #e2e8f0;padding:5px 6px;text-align:center;vertical-align:middle}
+table.matrix thead th{background:#eef2ff;color:#312e81;font-weight:600;white-space:nowrap}
+table.matrix thead th a{color:#312e81}
+table.matrix tbody th{text-align:left;background:#f8fafc;font-weight:600;white-space:normal;min-width:210px}
+table.matrix tbody th a{color:#1e1b4b}
+table.matrix tr.extra-row tbody th{background:#fafafa}
+.mx-cell{display:block;border-radius:6px;padding:3px 4px;font-size:10.5px;line-height:1.35;white-space:nowrap}
+a.mx-cell.has{background:#dcfce7;color:#166534;font-weight:600}
+a.mx-cell.has:hover{background:#bbf7d0;text-decoration:none}
+a.mx-cell.variant{background:#fef3c7;color:#92400e;font-weight:600}
+a.mx-cell.variant:hover{background:#fde68a;text-decoration:none}
+span.mx-empty{color:#cbd5e1}
+.matrix-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin:8px 2px 0;align-items:center}
+.noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+.note-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:9px 13px;font-size:13px;margin-top:10px}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+/* bilingual */
+.bi-bar{display:flex;justify-content:center;padding:10px 16px 0}
+.bi-switch{display:inline-block;background:#312e81;color:#fff;padding:6px 16px;border-radius:16px;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(49,46,129,.22)}
+.bi-switch:hover{background:#4338ca;color:#fff;text-decoration:none}
+.wbody .zh-tr{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:9.5pt;line-height:1.55;color:#1e3a8a;background:#f5f8ff;border-left:3px solid #93c5fd;padding:2px 7px;margin:2px 0 6px;border-radius:0 3px 3px 0;text-indent:0;display:block;white-space:normal}
+.wbody h1 + .zh-tr,.wbody h2 + .zh-tr,.wbody h3 + .zh-tr,.wbody h4 + .zh-tr,.wbody h5 + .zh-tr{font-weight:600}
+.wbody td .zh-tr{font-size:9pt;margin:2px 0;padding:1px 5px}
+.slide-bi{margin:6px auto 16px;max-width:920px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px}
+.slide-en{font-family:"Times New Roman",serif;font-size:10pt;color:#0f172a;margin:4px 0 0}
+.slide-bi .zh-tr{margin:2px 0 6px}
+@media(max-width:980px){.sidebar{display:none}.main{padding:16px 14px 50px}.topbar{gap:8px}.brand small{display:none}.searchbox{width:100%;margin-left:0}.searchbox input{width:100%}.hero{padding:16px}.box-title{padding-right:0}.box-link{position:static;display:inline-block;margin-top:6px}.wbody{max-width:100%}}
+
+#doc_R42607362 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607362 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607362 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607362 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607362 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607362 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42607362 p.MsoHeader{font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42607362 li.MsoHeader{font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42607362 div.MsoHeader{font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42607362 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607362 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607362 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42607362 span.a{font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42607362 span.a0{font-family:"MS Mincho"}
+#doc_R42607362 .MsoChpDefault{font-size:10.0pt}
+#doc_R42607362 ol{margin-bottom:0cm}
+#doc_R42607362 ul{margin-bottom:0cm}
+#doc_R42612301 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612301 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612301 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612301 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612301 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612301 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42612301 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612301 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612301 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42612301 span.a{font-family:"MS Mincho"}
+#doc_R42612301 .MsoChpDefault{font-size:10.0pt}
+#doc_R42612301 ol{margin-bottom:0cm}
+#doc_R42612301 ul{margin-bottom:0cm}
+#doc_R42621615 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621615 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621615 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621615 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621615 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42621615 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621615 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621615 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42621615 span.a{font-family:"MS Mincho"}
+#doc_R42621615 .MsoChpDefault{font-size:10.0pt}
+#doc_R42621615 ol{margin-bottom:0cm}
+#doc_R42621615 ul{margin-bottom:0cm}
+#doc_R42632206 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632206 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632206 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632206 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632206 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632206 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:99.25pt;text-indent:-99.25pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42632206 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632206 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632206 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42632206 span.a{font-family:"MS Mincho"}
+#doc_R42632206 .MsoChpDefault{font-size:10.0pt}
+#doc_R42632206 ol{margin-bottom:0cm}
+#doc_R42632206 ul{margin-bottom:0cm}</style></head><body><div class="topbar"><div class="brand"><a href="index.html">RAN4 · 6G 协议进展</a><small>TSG-RAN WG4 #116bis–#121 · 6G WF 汇编</small></div><div class="nav-links"><a href="index.html" class="backhome">← 回到RAN4主页</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索议题 / R4 文稿号 / 关键词…" autocomplete="off"></div></div><div class="bi-bar"><a class="bi-switch" href="chapter_ai2.html">返回英文原文页面</a></div><div class="layout"><aside class="sidebar"><h3>覆盖会议</h3><a href="#m119"><span>RAN4 #119</span><span class="count">1 份</span></a><a href="#m120"><span>RAN4 #120</span><span class="count">1 份</span></a><a href="#m120bis"><span>RAN4 #120bis</span><span class="count">1 份</span></a><a href="#m121"><span>RAN4 #121</span><span class="count">1 份</span></a><div class="grp"><h3>全部议题章节</h3><a href="bilingual_chapter_sys1.html"><span>6G system parameter (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_sys2.html"><span>6G system parameter (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_rf1.html"><span>6G general RF and UE RF (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_rf2.html"><span>6G general RF and UE RF (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_spec1.html"><span>6G spectrum (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_spec2.html"><span>6G spectrum (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_rrm1.html"><span>6G RRM (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_rrm2.html"><span>6G RRM (part II)</span><span class="count">4</span></a><a href="bilingual_chapter_ai1.html"><span>6G AI (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_ai2.html" class="active"><span>6G AI (part II)</span><span class="count">4</span></a><a href="bilingual_chapter_sharing.html"><span>6G spectrum sharing</span><span class="count">8</span></a><a href="bilingual_chapter_opef.html"><span>6G operation efficiency</span><span class="count">8</span></a><a href="bilingual_chapter_demod1.html"><span>6G_Demod_Part1</span><span class="count">8</span></a><a href="bilingual_chapter_demod2.html"><span>6G_Demod_Part2</span><span class="count">5</span></a><a href="bilingual_chapter_ota.html"><span>6G_testability_OTA</span><span class="count">8</span></a><a href="bilingual_chapter_bsrf.html"><span>6G BS RF and co-existence</span><span class="count">3</span></a><a href="bilingual_chapter_sensing.html"><span>6G sensing</span><span class="count">2</span></a><a href="bilingual_chapter_siplan.html"><span>6G SI workplan</span><span class="count">1</span></a><a href="bilingual_chapter_resp.html"><span>6G RRM test case responsibility (RAN4/RAN5)</span><span class="count">1</span></a></div></aside><main class="main"><div class="wrap"><div class="hero"><h1>6G AI (part II)</h1><div class="subtitle"><span class="badge bd-ok">核心议题 · Main session</span> · 6G AI RRM (part II) · 中英对照阅读</div><p>本页按会议时间顺序汇总该议题的 4 份已同意 WF，覆盖 4/8 次会议；每个会议的内容完整放在一个框内。</p><div class="note-box">本页为中英对照阅读版：每段英文后附中文翻译，缩写的专业术语（如 RAN4、WF、UE、BS、RF、RRM、AI、EVM、PAPR、LLS 等）保留原文不翻译。</div><div class="stats"><div class="stat"><div class="n">4</div><div class="l">覆盖会议</div></div><div class="stat"><div class="n">4</div><div class="l">WF 文档</div></div><div class="stat"><div class="n">3</div><div class="l">表格</div></div><div class="stat"><div class="n"></div><div class="l">图片 / 公式</div></div><span id="statline"></span></div></div><div id="noresult" class="noresult">没有匹配的内容。</div><section class="topic-box" id="m119" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_119.html#chap_ai2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2607362</span></div><h2 class="box-title">RAN4 #119</h2><div class="box-sub">WF on 6G AI RRM (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Ericsson<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42607362"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #1: </span><span>AI-RRM Sub-Case 1 (FR2-1
+L3 spatial domain beam-level prediction for Tx (intra-cell))</span></h1>
+
+<div class="zh-tr">主题 #1：AI-RRM 子案例 1（FR2-1 L3 空间域波束级预测 Tx（小区内））</div></div>
+
+<p class="MsoNormal" style="margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt"><span style='font-size:12.0pt;font-family:"Arial",sans-serif'>Sub-topic
+1-2 Study scope and target scenarios</span></p>
+
+<div class="zh-tr">分主题1-2 研究范围和目标场景</div><p class="MsoNormal"><b><u><span style="color:black">Issue 1-2-1:
+Reference signal for measurement and prediction</span></u></b></p>
+
+<div class="zh-tr">问题1-2-1：用于测量和预测的参考信号</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">The
+evaluation study starts with SSB to SSB use case. </span></p>
+
+<div class="zh-tr">评估研究从 SSB 到 SSB 用例开始。</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">Once
+the study of SSB to SSB use case is concluded, it will be further studied how
+to exend the related conclusion  to SSB to CSI-RS cases. If necessary (e.g. 
+the issues, which may impact the performance and LCM, are identified in SSB to
+CSI-RS case compared with SSB to SSB case), SSB to CSI-RS use case will be
+further studied. </span></p>
+
+<div class="zh-tr">一旦SSB到SSB用例的研究结束，将进一步研究如何将相关结论扩展到SSB到CSI-RS用例。如有必要（例如，与 SSB 至 SSB 案例相比，在 SSB 至 CSI-RS 案例中确定了可能影响性能和 LCM 的问题），将进一步研究 SSB 至 CSI-RS 用例。</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 1-3-5: L3
+filtering</span></u></b></p>
+
+<div class="zh-tr">问题1-3-5：L3过滤</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:12.0pt;color:black">For the study of L3 spatial domain
+beam-level prediction, the case when L3 filtering coefficient is equal to 0
+should be prioritized.</span></p>
+
+<div class="zh-tr">对于L3空间域波束级预测的研究，应优先考虑L3滤波系数等于0的情况。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:12.0pt;color:black">If the issue is identified when L3
+filtering coefficient&gt;0, the study can be further extended to the case
+where  L3 filtering coefficient&gt;0</span></p>
+
+<div class="zh-tr">如果当L3滤波系数&gt;0时发现问题，则研究可以进一步扩展到L3滤波系数&gt;0的情况</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal" style="margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt"><span style='font-size:12.0pt;font-family:"Arial",sans-serif'>Sub-topic
+1-4: KPIs</span></p>
+
+<div class="zh-tr">分主题 1-4：KPI</div><p class="MsoNormal"><b><u><span style="color:black">Issue 1-4-1: KPI
+for prediction accuracy evaluation</span></u></b></p>
+
+<div class="zh-tr">问题1-4-1：KPI用于预测精度评估</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:12.0pt;color:black">The evaluation metric for FR2-1 L3 spatial
+domain beam-level prediction for TX include</span></p>
+
+<div class="zh-tr">FR2-1 L3 空间域波束级预测 TX 的评估指标包括</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">The
+accuracy of the prediction of the beam ID of Top-K L3 beams, which are defined
+based on ground truth, </span></p>
+
+<div class="zh-tr">根据地面实况定义的 Top-K L3 光束的光束 ID 的预测精度，</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:46.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">The
+accuracy of corresponding reported beam level RSRP.</span></p>
+
+<div class="zh-tr">相应报告的波束水平 RSRP 的精度。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:12.0pt;color:black">The beam ID only prediction won’t be
+considered until the corresponding mechanism is clarified.</span></p>
+
+<div class="zh-tr">在明确相应的机制之前，仅考虑梁 ID 的预测。</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal" style="margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt"><u><span style='font-size:12.0pt;font-family:"Arial",sans-serif'>Simulation assumptions</span></u></p>
+
+<div class="zh-tr">模拟假设</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">Simulation
+parameters agreed in RAN4#119 for sub-case 1 may be revised based on further
+discussions at RAN4#120.</span></p>
+
+<div class="zh-tr">RAN4#119 中商定的子情况 1 仿真参数可能会根据 RAN4#120 的进一步讨论进行修改。</div><p class="MsoNormal" style="text-align:justify"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #2: </span><span>AI-RRM Sub-Case 2 (FR1
+L3 frequency domain (within the same FR) cell-level prediction (inter-cell,
+non-collocated))</span></h1>
+
+<div class="zh-tr">主题 #2：AI-RRM 子情况 2（FR1 L3 频域（在同一 FR 内）小区级预测（小区间，非并置））</div></div>
+
+<h3><span style="font-size:12.0pt">Sub-topic 2-1: Channel Model</span></h3>
+
+<div class="zh-tr">子主题2-1：渠道模型</div><p class="MsoNormal"><b><u><span style="color:black">Issue 2-1-1:
+Stochastic channel model and deterministic channel model</span></u></b></p>
+
+<div class="zh-tr">问题2-1-1：随机信道模型和确定性信道模型</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">The
+stochastic channel model in TR38.901 is taken as the baseline for evaluation</span></p>
+
+<div class="zh-tr">以TR38.901中的随机信道模型作为评估基线</div><h4 style="margin-left:43.2pt;text-indent:-43.2pt"><span style="font-size:11.0pt;color:black"> </span></h4>
+
+<p class="MsoNormal"><b><u><span style="color:black">Issue 2-1-2:
+Applicability of stochastic channel model in TR38.901</span></u></b></p>
+
+<div class="zh-tr">问题2-1-2：随机信道模型在TR38.901中的适用性</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">TR
+38.901 Clause 7 with spatial consistency (§7.6.3.1) and Type-2 EO (§7.9.5.2) is
+FFS to model the cross-site correlation at least for the case where the
+measurement of one link (e.g. between UE A and aNB X ) is predicted based on
+the measurement of another one link (e.g. between UE A and aNB Y).</span></p>
+
+<div class="zh-tr">TR 38.901 第 7 条具有空间一致性（第 7.6.3.1 节）和类型 2 EO（第 7.9.5.2 节）是 FFS，用于至少在以下情况下对跨站点相关性进行建模：一个链接的测量值（例如，UE A 和 aNB X 之间）是根据另一链接的测量值（例如，在UE A 和 aNB Y)。</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">It is
+FFS if the cross-site correlation modeling is needed for the case where the
+measurement of one link (e.g. between UE A and aNB X ) is predicted based on
+the measurement of multiple other links (e.g. the link between UE A and aNB Y
+and the link between UE A and aNB Z).</span></p>
+
+<div class="zh-tr">如果根据多个其他链路（例如 UE A 与 aNB Y 之间的链路、UE A 与 aNB Z 之间的链路）的测量来预测一条链路（例如 UE A 与 aNB X 之间）的测量值，则需要进行跨站点相关性建模，则为 FFS。</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">It is
+FFS on the assumption of the seeds including</span></p>
+
+<div class="zh-tr">假设种子包括 FFS</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">The
+training dataset is single seed based or multiple seeds based</span></p>
+
+<div class="zh-tr">训练数据集是基于单种子或多种子的</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">If the
+training and inference dataset should based on the same seed(s).</span></p>
+
+<div class="zh-tr">训练和推理数据集是否应基于相同的种子。</div><h4 style="margin-left:43.2pt;text-indent:-43.2pt"><span style="font-size:11.0pt;color:black"> </span></h4>
+
+<p class="MsoNormal" style="margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt"><u><span style='font-size:12.0pt;font-family:"Arial",sans-serif'>Simulation
+assumptions</span></u></p>
+
+<div class="zh-tr">模拟假设</div><p class="MsoNormal"><span style="font-size:12.0pt;color:black">Simulation
+parameters agreed in RAN4#119 for sub-case 2 may be revised based on further
+discussions at RAN4#120.</span></p><div class="zh-tr">RAN4#119 中商定的子情况 2 仿真参数可能会根据 RAN4#120 的进一步讨论进行修改。</div></div></div></section><section class="topic-box" id="m120" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_120.html#chap_ai2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2612301</span></div><h2 class="box-title">RAN4 #120</h2><div class="box-sub">WF on [120][107-B] 6G AI (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Ericsson<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42612301"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #1: Study Timeline</span></h1>
+
+<div class="zh-tr">主题#1：学习时间表</div></div>
+
+<p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">Aim to
+conclude the feasibility of AI-RRM Sub-Case 1 by RAN4#120bis meeting based on
+agreed simulation assumptions and results.</span></p>
+
+<div class="zh-tr">旨在通过 RAN4#120bis 会议根据商定的模拟假设和结果得出 AI-RRM 子案例 1 的可行性。</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">Aim to
+conclude the feasibility of AI-RRM Sub-Case 2 by RAN4#120bis meeting based on
+agreed simulation assumptions, and results.</span></p>
+
+<div class="zh-tr">旨在通过 RAN4#120bis 会议根据商定的模拟假设和结果得出 AI-RRM 子案例 2 的可行性。</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:99.25pt;text-indent:-99.25pt"><span style='font-size:11.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #2: </span><span>AI-RRM Sub-Case 1 (FR2-1
+L3 spatial domain beam-level prediction for Tx (intra-cell))</span></h1>
+
+<div class="zh-tr">主题 #2：AI-RRM 子案例 1（Tx（小区内）的 FR2-1 L3 空间域波束级预测）</div></div>
+
+<h3><span style="font-size:12.0pt">Sub-topic 2-1: Study Scope</span></h3>
+
+<div class="zh-tr">分主题2-1：研究范围</div><p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 1-1-1: Target
+scenario </span></u></b></p>
+
+<div class="zh-tr">问题1-1-1：目标场景</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">From simulation perspective,
+serving cell prediction of beam level L3 RSRP measurements based on serving
+cell measurement is in scope.</span></p>
+
+<div class="zh-tr">从仿真的角度来看，基于服务小区测量的波束电平 L3 RSRP 测量的服务小区预测也在范围内。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">From simulation perspective,
+neighour cell prediction of beam level L3 RSRP measurements based on neighbour
+cell measurement is in scope.</span></p>
+
+<div class="zh-tr">从仿真的角度来看，基于相邻小区测量的波束水平 L3 RSRP 测量的相邻小区预测在范围内。</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span style="font-size:12.0pt">Sub-topic 2-2 Simulation
+Assumptions</span></h3>
+
+<div class="zh-tr">子主题2-2模拟假设</div><p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 1-2-2: SNR/SINR
+threshold for data filtering </span></u></b></p>
+
+<div class="zh-tr">问题1-2-2：SNR/SINR数据过滤阈值</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Only the cell data for which at
+least 2 Set B beams out of 8 Set B beams meet threshold SINR≥-[6dB] is kept.</span></p>
+
+<div class="zh-tr">仅保留8个B组波束中至少有2个B组波束满足阈值SINR≥-[6dB]的小区数据。</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal" style="text-align:justify"><span> </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 1-2-6: BS
+antenna settings and beam configurations </span></u></b></p>
+
+<div class="zh-tr">问题1-2-6：BS天线设置和波束配置</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Keep previous agreement on 8x4
+Tx beams</span></p>
+
+<div class="zh-tr">保留先前关于 8x4 Tx 梁的协议</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Interested
+companies can present results for 2×16 UPA/Tx beams codebook pattern</span></p>
+
+<div class="zh-tr">有兴趣的公司可以展示 2×16 UPA/Tx 波束码本模式的结果</div><h3><span style="font-size:12.0pt">Sub-topic 2-3 KPIs and
+Performance Metrics</span></h3>
+
+<div class="zh-tr">子主题 2-3 KPI 和绩效指标</div><p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 1-3-1: Absolute
+and relative RSRP accuracy </span></u></b></p>
+
+<div class="zh-tr">问题 1-3-1：绝对和相对 RSRP 精度</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Consider both absolute and
+relative accuracy for the same cell. </span></p>
+
+<div class="zh-tr">考虑同一单元格的绝对精度和相对精度。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">The relative RSRP accuracy for
+reported beams within same cell during inference reporting = (predicted L3-RSRP
+of beam index i - predicted L3-RSRP of beam index n) - (ground truth of L3-RSRP
+of beam index i - ground truth of L3-RSRP of beam index n), where the beam
+index n has the largest reported value</span></p>
+
+<div class="zh-tr">推理报告期间同一小区内报告波束的相对 RSRP 精度 =（波束索引 i 的预测 L3-RSRP - 波束索引 n 的预测 L3-RSRP）-（波束索引 i 的 L3-RSRP 的地面实况 - 波束索引 n 的 L3-RSRP 的地面实况），其中波束索引 n 具有最大的报告值</div><p class="MsoListParagraph" style="text-indent:24.0pt"><span style="font-size:12.0pt;color:black"> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="font-size:12.0pt;color:black">i is any reported beam other than n</span></p>
+
+<div class="zh-tr">i 是除 n 之外的任何报告光束</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="font-size:12.0pt;color:black">FFS whether to consider cross-cell
+scenario in the relative L3-RSRP measurement accuracy definition</span></p>
+
+<div class="zh-tr">FFS相对L3-RSRP测量精度定义中是否考虑跨小区场景</div><h3><span style="font-size:12.0pt">Sub-topic 2-4 Testing Aspects</span></h3>
+
+<div class="zh-tr">子主题2-4测试方面</div><p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 1-4-2: Definition
+of ground truth </span></u></b></p>
+
+<div class="zh-tr">问题 1-4-2：基本事实的定义</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">As a baseline, the ground truth
+of L3-RSRP in FR2 is defined as the reported L3-RSRP measurement result.</span></p>
+
+<div class="zh-tr">作为基线，FR2 中 L3-RSRP 的基本事实被定义为报告的 L3-RSRP 测量结果。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:154.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">FFS on the
+side condition.</span></p>
+
+<div class="zh-tr">FFS 处于侧面状态。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:190.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">Option 1:
+under sufficiently high SINR</span></p>
+
+<div class="zh-tr">选项1：在足够高的SINR下</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:190.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">Option 2:
+under same SINR </span></p>
+
+<div class="zh-tr">方案2：同SINR下</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="color:#0070C0"> </span></p>
+
+<p class="MsoNormal" style="text-align:justify"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #3: </span><span>AI-RRM Sub-Case 2 (FR1
+L3 frequency domain (within the same FR) cell-level prediction (inter-cell,
+non-collocated))</span></h1>
+
+<div class="zh-tr">主题 #3：AI-RRM 子情况 2（FR1 L3 频域（在同一 FR 内）小区级预测（小区间，非并置））</div></div>
+
+<h3><span style="font-size:12.0pt">Sub-topic 3-1: Channel Model
+Assumptions</span></h3>
+
+<div class="zh-tr">子主题3-1：渠道模型假设</div><p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 3-1-1: Spatial
+consistency/correlation</span></u></b></p>
+
+<div class="zh-tr">问题 3-1-1：空间一致性/相关性</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">For the current study phase,
+RAN4 shall continue to use current TR 38.901 channel model as-is for Sub-Case 2
+evaluation, without introducing additional cross-site spatial or frequency
+correlation as the baseline.</span></p>
+
+<div class="zh-tr">对于当前研究阶段，RAN4 应继续按原样使用当前的 TR 38.901 通道模型进行子案例 2 评估，而不引入额外的跨站点空间或频率相关性作为基线。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Further enhancement and other
+feasible model is not precluded including taking RAN1’s relevant agreements
+into consideration.</span></p>
+
+<div class="zh-tr">不排除进一步增强和其他可行的模型，包括考虑RAN1的相关协议。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="font-size:12.0pt;color:black">RAN4 can trigger the potential TR 38.901
+related channel model enhancement request by sending LS to RAN1. RAN1 should be
+responsible for the eventual channel model modification if any.</span></p>
+
+<div class="zh-tr">RAN4可以通过发送LS到RAN1来触发潜在的TR 38.901相关信道模型增强请求。 RAN1 负责最终的通道模型修改（如有）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">If it is the consensus that the
+performance gain of this use case cannot be well justified due to the potential
+channel model limitation. RAN4 can suspend the study until receiving the
+updates from RAN1.</span></p>
+
+<div class="zh-tr">如果一致认为由于潜在的通道模型限制，该用例的性能增益无法得到很好的证明。 RAN4可以暂停研究，直到收到RAN1的更新。</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span style="font-size:12.0pt">Sub-topic 3-2: Simulation
+Assumptions</span></h3>
+
+<div class="zh-tr">子主题3-2：仿真假设</div><p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 3-2-3: RF
+error for different Tx beams </span></u></b></p>
+
+<div class="zh-tr">问题 3-2-3：不同 Tx 光束的 RF 误差</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">If RF error is to be
+considered:</span></p>
+
+<div class="zh-tr">如果要考虑RF错误：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="font-size:12.0pt;color:black">RF error same across cells within same
+frequency</span></p>
+
+<div class="zh-tr">RF 相同频率内小区之间的误差相同</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="font-size:12.0pt;color:black">RF error same across beams</span></p>
+
+<div class="zh-tr">RF 横梁误差相同</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span style="font-size:12.0pt;color:black">FFS: RF error  independent across
+frequencies </span></p>
+
+<div class="zh-tr">FFS：RF 误差与频率无关</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:154.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="font-size:12.0pt;color:black">Companies
+to report their assumptions on RF error across frequencies</span></p>
+
+<div class="zh-tr">公司报告其对跨频率 RF 误差的假设</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Case 1: Training and inference
+with error </span><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif">→</span><span style="font-size:12.0pt;color:black"> groundtruth
+with error</span></p>
+
+<div class="zh-tr">案例1：有错误的训练和推理→有错误的groundtruth</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Case 2: training and inference
+without error </span><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif">→</span><span style="font-size:12.0pt;color:black"> groundtruth
+without error</span></p>
+
+<div class="zh-tr">情况2：训练和推理没有错误→groundtruth没有错误</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 3-2-4: Data
+filtering assumptions </span></u></b></p>
+
+<div class="zh-tr">问题 3-2-4：数据过滤假设</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Data filtering agreed for Rel.
+20 AI/ML mobility evaluations at least applies to inference inputs for AI-RRM
+Sub-case 2.</span></p>
+
+<div class="zh-tr">数据过滤同意 Rel。 20 AI/ML 移动性评估至少适用于 AI-RRM 子情况 2 的推理输入。</div><div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:none">
+ <tr>
+  <td width="642" valign="top" style="width:481.45pt;border:solid #000000 1.0pt">
+  <p class="MsoNormal" style="margin-bottom:6.0pt;vertical-align:baseline"><span style="color:#0070C0">Agreement in <b>R4-2522668 in</b> RAN4#117 </span></p>
+  <div class="zh-tr">RAN4#117 中的 R4-2522668 协议</div><h4 style="margin-top:6.0pt;margin-right:0cm;margin-bottom:0cm;margin-left:0cm;text-align:justify"><span>Issue
+  1-2-6: Data filtering during the simulation</span></h4>
+  <div class="zh-tr">问题1-2-6：仿真过程中的数据过滤</div><p class="MsoNormal" style="margin-top:6.0pt;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;text-align:justify;vertical-align:baseline"><b><u><span style="color:red;background:lime">Online</span></u></b><b><u><span style="color:red;background:lime"> </span></u></b><b><u><span style="color:red;background:lime">agreements</span></u></b><b><u><span style="color:red;background:lime"> </span></u></b><b><u><span style="color:red;background:lime">on</span></u></b><b><u><span style="color:red;background:lime"> </span></u></b><b><u><span style="color:red;background:lime">Tuesday</span></u></b><b><u><span style="color:red;background:lime">:</span></u></b><b><u><span style="color:red"> </span></u></b></p>
+  <div class="zh-tr">周二在线协议：</div><p class="MsoNormal" style="margin-bottom:6.0pt;text-align:justify;vertical-align:baseline"><span style="background:lime">Agreement:</span></p>
+  <div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt;text-align:justify;vertical-align:baseline"><span style="background:lime">When
+  do the simulations, </span></p>
+  <div class="zh-tr">什么时候进行模拟，</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:42.0pt;text-align:justify;text-indent:-21.0pt;vertical-align:baseline"><span style="background:lime;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:21.00pt" class="w-mark">▯</span><span style="background:lime">For training input and output as well as
+  inference input, the data containing cells with too low SINR (i.e., &lt;-6dB)
+  should be excluded from the dataset.</span></p>
+  <div class="zh-tr">对于训练输入和输出以及推理输入，包含 SINR 过低（即 &lt;-6dB）的单元格的数据应从数据集中排除。</div></td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 3-2-6: Metric
+for performance validation </span></u></b></p>
+
+<div class="zh-tr">问题 3-2-6：性能验证指标</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><i><span style="font-size:12.0pt;color:black">Agreement from RAN4#119 is
+copied below for reference [4]:</span></i></p>
+
+<div class="zh-tr">现将RAN4#119的协议复制如下，供参考[4]：</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-align:justify;line-height:14.0pt"><i><span style="font-size:12.0pt;color:black">Absolute
+accuracy for predicted L3-RSRP</span></i></p>
+
+<div class="zh-tr">预测 L3-RSRP 的绝对精度</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-align:justify;text-indent:-18.0pt;line-height:14.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><i><span style="font-size:12.0pt;color:black">Max (abs
+(95%-tile L3-RSRP), abs (5%-tile L3-RSRP))</span></i><i><span style="font-size:12.0pt;color:black"> on the CDF curve of L3-RSRP difference
+between the predicted L3-RSRP and the <u>ground truth</u> of L3-RSRP for a
+certain cell</span></i></p>
+
+<div class="zh-tr">L3-RSRP 的 CDF 曲线上的 Max（abs（95%-tile L3-RSRP）、abs（5%-tile L3-RSRP））在某个单元格的预测 L3-RSRP 与 L3-RSRP 的真实值之间的差异</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:82.8pt;text-align:justify;line-height:14.0pt"><i><span style="font-size:12.0pt;color:black">Relative
+accuracy for predicted L3-RSRP</span></i></p>
+
+<div class="zh-tr">预测 L3-RSRP 的相对精度</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><i><span style="font-size:12.0pt;color:black">Max (abs
+(95%-tile L3-RSRP), abs (5%-tile L3-RSRP)) on the CDF </span></i><i><span style="font-size:12.0pt;color:black">curve </span></i><i><span style="font-size:12.0pt;color:black">of relative L3-RSRP difference
+between two cells.</span></i></p>
+
+<div class="zh-tr">两个细胞之间相对 L3-RSRP 差异的 CDF 曲线上的最大值（abs（95%-tile L3-RSRP）、abs（5%-tile L3-RSRP））。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">Discuss if additional metrics
+should also be considered based on the proposed options above.</span></p>
+
+<div class="zh-tr">讨论是否还应根据上述建议的选项考虑其他指标。</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><b><u><span style="color:#0070C0">Issue 3-2-7: Measured
+cell and target cell for measurement prediction</span></u></b></p>
+
+<div class="zh-tr">问题3-2-7：测量预测的被测小区和目标小区</div><p class="MsoNormal"><span style="font-size:12.0pt;background:lime">Agreement:</span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="font-size:12.0pt;color:black">The study should be based on
+the criteria defined on how to select the input cells in inference</span></p>
+
+<div class="zh-tr">研究应基于如何在推理中选择输入单元格定义的标准</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">1.</span><span style="font-size:12.0pt;color:black"># of cells,
+e.g. top-K non-collocated cells including serving cell, and/or</span></p>
+
+<div class="zh-tr">细胞数，例如前 K 个非并置小区，包括服务小区，和/或</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:154.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">a)</span><span style="font-size:12.0pt;color:black">One or more
+than one frequency layers (other than the target frequency layer) can be
+considered. The related simulation assumption should be clearly stated. </span></p>
+
+<div class="zh-tr">可以考虑一层或多于一层的频率层(除了目标频率层之外)。应明确说明相关的模拟假设。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:154.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">b)</span><span style="font-size:12.0pt;color:black">One layer
+based assumption is the baseline.</span></p>
+
+<div class="zh-tr">基于一层的假设是基线。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:118.8pt;text-indent:-18.0pt"><span style="font-size:12.0pt;color:black;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">2.</span><span style="font-size:12.0pt;color:black">SINR/RSRP
+threshold </span></p><div class="zh-tr">SINR/RSRP阈值</div></div></div></section><section class="topic-box" id="m120bis" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_120bis.html#chap_ai2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2621615</span></div><h2 class="box-title">RAN4 #120bis</h2><div class="box-sub">WF on [120bis][107-B] 6G AI (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Ericsson<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42621615"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #1: </span><span>AI-RRM Sub-Case 1 (FR2-1
+L3 spatial domain beam-level prediction for Tx (intra-cell))</span></h1>
+
+<div class="zh-tr">主题 #1：AI-RRM 子案例 1（FR2-1 L3 空间域波束级预测 Tx（小区内））</div></div>
+
+<h3><span>Sub-topic 1-3: KPIs and Performance Metrics</span></h3>
+
+<div class="zh-tr">分主题 1-3：KPI 和绩效指标</div><p class="MsoNormal"><span>Issue 1-3-4: Performance metric selection
+for beam ID prediction</span></p>
+
+<div class="zh-tr">问题 1-3-4：波束 ID 预测的性能指标选择</div><p class="MsoNormal"><span>Use following performance metric for
+determining feasibility of sub-case 1.</span></p>
+
+<div class="zh-tr">使用以下性能指标来确定子案例 1 的可行性。</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Consider success rate of [75] % of beam ID
+prediction accuracy for Top K beams with tolerance margin X dB with measurement
+error, where </span></p>
+
+<div class="zh-tr">考虑具有测量误差的公差裕度 X dB 的前 K 个梁的 [75]% 梁 ID 预测精度的成功率，其中</div><p class="MsoListParagraph" style="margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>K = [1] and X = [3]</span></p>
+
+<div class="zh-tr">K = [1] 且 X = [3]</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Predicted RSRP accuracy compared to ground truth
+RSRP should </span><span>be no </span><span>more than Y
+dB if MRSS is 8/32 with measurement error, where</span></p>
+
+<div class="zh-tr">如果 MRSS 为 8/32（存在测量误差），则与地面实况 RSRP 相比，预测的 RSRP 精度应不超过 Y dB，其中</div><p class="MsoListParagraph" style="margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>FFS: Y</span></p>
+
+<p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>It is assumed that predicted L3 beam level
+reports could be used for L3 mobility.</span></p>
+
+<div class="zh-tr">假设预测的 L3 波束水平报告可用于 L3 移动性。</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Further discuss ratio of the scenarios where 
+there are </span><span>less than two</span><span> detectable
+beams (i.e., the SINR of the beam is larger than -6dB) in set B to the scenarios
+where there is at least one detectable beam in set A.</span></p>
+
+<div class="zh-tr">进一步讨论集合B中可检测波束少于两个（即波束的SINR大于-6dB）的场景与集合A中至少有一个可检测波束的场景的比例。</div><p class="MsoNormal" style="text-align:justify"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #2: </span><span>AI-RRM Sub-Case 2 (FR1
+L3 frequency domain (within the same FR) cell-level prediction (inter-cell,
+non-collocated))</span></h1>
+
+<div class="zh-tr">主题 #2：AI-RRM 子情况 2（FR1 L3 频域（在同一 FR 内）小区级预测（小区间，非并置））</div></div>
+
+<h3><span>Sub-topic 2-1: Study Scope</span></h3>
+
+<div class="zh-tr">分主题2-1：研究范围</div><p class="MsoNormal"><span style="color:black">Issue 2-1-1:
+Feasibility conclusion for AI-RRM Sub-Case 2</span></p>
+
+<div class="zh-tr">问题 2-1-1：AI-RRM 子案例 2 的可行性结论</div><p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">By using the stochastic
+channel model in TR 38.901, sub-case 2 is infeasible (i.e. not able to meet
+corresponding legacy requirements) due to the lack of spatial correlation in
+the stochastic channel model</span></p>
+
+<div class="zh-tr">通过使用 TR 38.901 中的随机信道模型，由于随机信道模型中缺乏空间相关性，子情况 2 是不可行的（即无法满足相应的遗留要求）</div><p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">In TR 38.901 and 38.914,
+there are models which consider the spatial correlation, including</span></p>
+
+<div class="zh-tr">在TR 38.901和38.914中，有考虑空间相关性的模型，包括</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 1: Channel model for ISAC including EO
+type 2 (TR 38.901 clause 7.9.4 with the Type-2 EO in clause 7.9.5.2) with the
+urban grid scenario specified in specified in TR 38.914 clause 4.11;</span></p>
+
+<div class="zh-tr">选项1：ISAC的信道模型，包括EO类型2（TR 38.901第7.9.4条和第7.9.5.2条中的类型2 EO）以及TR 38.914第4.11条中指定的城市电网场景；</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 2: The LOS/NLOS state of TRP-UE links
+modelled according to TR 37.885 clause 6.2 is considered with the urban grid
+deployment scenario specified in TR 38.914 clause 4.11;</span></p>
+
+<div class="zh-tr">选项2：根据TR 37.885第6.2条建模的TRP-UE链路的LOS/NLOS状态与TR 38.914第4.11条中指定的城市电网部署场景一起考虑；</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 3: Map-based ray tracing (TR 38.901
+clause 8).</span></p>
+
+<div class="zh-tr">选项 3：基于地图的光线追踪（TR 38.901 第 8 条）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:0cm;margin-left:35.2pt;text-indent:7.4pt"><span>Note: The above options
+could be evaluated considering the interaction with building object. </span></p>
+
+<div class="zh-tr">注意：可以考虑与建筑对象的交互来评估上述选项。</div><p class="MsoNormal" style="margin-left:64.8pt"><span style="color:black;background:yellow"> </span></p>
+
+<p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">Send LS to RAN1 on</span></p>
+
+<div class="zh-tr">将 LS 发送至 RAN1</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black"> The outcome on sub-case 2 based on existing stochastic
+channel model in 38.901 and the identified root cause, i.e. lack of spatial
+correlation</span></p>
+
+<div class="zh-tr">子案例 2 的结果基于 38.901 中现有的随机通道模型以及已确定的根本原因，即缺乏空间相关性</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">The identified existing channel models which
+considered the spatial correlation in 38.901 and 38.914.</span></p>
+
+<div class="zh-tr">已确定的现有通道模型考虑了 38.901 和 38.914 中的空间相关性。</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Request RAN1 to evaluate the applicability of 
+the identified channel model with spatial correlation for AI-RRM Sub-Case 2.</span></p>
+
+<div class="zh-tr">请求 RAN1 评估已识别的具有空间相关性的通道模型对于 AI-RRM 子情况 2 的适用性。</div><p class="MsoListParagraph" style="margin-left:46.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span style="color:black">While RAN4 is waiting for
+the response from RAN1, sub-case 2 can be continued based on the
+identified/prioritize channel model which consider the spatial correlation.</span></p>
+
+<div class="zh-tr">当RAN4等待来自RAN1的响应时，可以基于考虑空间相关性的识别/优先化信道模型继续子情况2。</div><p class="MsoListParagraph" style="margin-left:82.8pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">RAN4 should strive to narrow down or prioritize
+the channel model(s) with spatial correlation in RAN4#120bis. </span></p><div class="zh-tr">RAN4 应努力缩小或优先考虑 RAN4#120bis 中具有空间相关性的信道模型。</div></div></div></section><section class="topic-box" id="m121" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_121.html#chap_ai2">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2632206</span></div><h2 class="box-title">RAN4 #121</h2><div class="box-sub">WF on 6G AI RRM (part II)<br>Agenda item 8.1.1<span class="sep">·</span>Source: Ericsson<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42632206"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #1: </span><span>AI-RRM Sub-Case 1 (FR2-1
+L3 spatial domain beam-level prediction for Tx (intra-cell))</span></h1>
+
+<div class="zh-tr">主题 #1：AI-RRM 子案例 1（FR2-1 L3 空间域波束级预测 Tx（小区内））</div></div>
+
+<h3><span>Sub-topic 1-1: Feasibility Assessment</span></h3>
+
+<div class="zh-tr">分主题1-1：可行性评估</div><p class="MsoNormal"><span>Issue 1-1-1: Feasibility conclusion</span></p>
+
+<div class="zh-tr">问题1-1-1：可行性结论</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>RAN4 </span><span>to conclude that
+AI-RRM Sub-Case 1</span><span> is feasible under the agreed
+simulation assumptions in R4-2612247</span><span> and provided that:</span></p>
+
+<div class="zh-tr">RAN4 得出结论，在 R4-2612247 中商定的模拟假设下，AI-RRM 子情况 1 是可行的，并且条件是：</div><p class="MsoListParagraph" style="margin-left:82.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>there are at least 2 set-B beams available for
+prediction,</span></p>
+
+<div class="zh-tr">至少有 2 个 B 组波束可用于预测，</div><p class="MsoListParagraph" style="margin-left:82.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>success rate is [90] %</span></p>
+
+<div class="zh-tr">成功率为 [90]%</div><p class="MsoListParagraph" style="margin-left:82.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>K=3, X = 3 dB and Y = [4-8.0] dB. </span></p>
+
+<p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Otherwise, this use case is infeasible. </span></p>
+
+<div class="zh-tr">否则，这个用例是不可行的。</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Value of Y is to be confirmed at next meeting.</span></p>
+
+<div class="zh-tr">Y 的值将在下次会议上确认。</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Discuss how to treat the issue of insufficient
+set-B beams (issue 1-3-2) in R4-2632167 as a package</span></p>
+
+<div class="zh-tr">讨论如何处理R4-2632167中B组光束不足的问题（问题1-3-2）</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span>Sub-topic 1-3: Simulation Assumptions</span></h3>
+
+<div class="zh-tr">分主题1-3：仿真假设</div><p class="MsoNormal"><span>Issue 1-3-1: Ground truth definition</span></p>
+
+<div class="zh-tr">问题 1-3-1：基本事实定义</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>For testing purpose, the ground truth of L3-RSRP
+in FR2 is defined as the reported L3-RSRP measurement result under sufficiently
+high SINR</span></p>
+
+<div class="zh-tr">出于测试目的，FR2 中的 L3-RSRP 的基本事实定义为在足够高的 SINR 下报告的 L3-RSRP 测量结果</div><p class="MsoNormal" style="text-align:justify"><span> </span></p>
+
+<h3><span>Sub-topic 1-4: Scope and Extensions</span></h3>
+
+<div class="zh-tr">分主题 1-4：范围和扩展</div><p class="MsoNormal"><span>Issue 1-4-1: Cross-cell relative L3-RSRP
+accuracy</span></p>
+
+<div class="zh-tr">问题 1-4-1：跨单元相对 L3-RSRP 精度</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>introduce cross-cell relative L3-RSRP accuracy
+for sub-case 1</span></p>
+
+<div class="zh-tr">引入子情况 1 的跨单元相对 L3-RSRP 精度</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Cross-cell relative L3-RSRP accuracy  =
+(predicted L3-RSRP of beam index i in Cell A- predicted L3-RSRP of beam index j
+in Cell B) - (ground truth of L3-RSRP of beam index i in Cell A- ground truth
+of L3-RSRP of beam index j in Cell B)</span></p>
+
+<div class="zh-tr">跨单元相对 L3-RSRP 准确度 =（单元 A 中波束索引 i 的预测 L3-RSRP - 单元 B 中波束索引 j 的预测 L3-RSRP）-（单元 A 中波束索引 i 的 L3-RSRP 的真实值 - 单元 B 中波束索引 j 的 L3-RSRP 的真实值）</div><p class="MsoListParagraph" style="margin-left:68.2pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>It is FFS on the applicability of the cross-cell
+relative L3-RSRP accuracy, e.g. if it only applies to the strongest predicted
+beam for cell A and B. </span></p>
+
+<div class="zh-tr">它是 FFS 对跨单元相对 L3-RSRP 精度的适用性，例如如果它仅适用于小区 A 和 B 的最强预测波束。</div><p class="MsoNormal" style="text-align:justify"><span> </span></p>
+
+<p class="MsoNormal"><span>Issue 1-4-2: SSB-to-CSI-RS prediction and
+scope extension</span></p>
+
+<div class="zh-tr">问题 1-4-2：SSB 到 CSI-RS 的预测和范围扩展</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>extend sub-case 1 to to L3 SSB-to-L3 CSI-RS
+prediction </span></p>
+
+<div class="zh-tr">将子情况 1 扩展到 L3 SSB 到 L3 CSI-RS 预测</div><p class="MsoListParagraph" style="margin-left:68.2pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>L3 SSB-to- L3 CSI-RS simulation follows its own
+simulation assumptions (different from SSB-to-SSB)</span></p>
+
+<div class="zh-tr">L3 SSB-to- L3 CSI-RS 仿真遵循其自己的仿真假设（与 SSB-to-SSB 不同）</div><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #2: </span><span>AI-RRM Sub-Case 2 (FR1
+L3 frequency domain (within the same FR) cell-level prediction (inter-cell,
+non-collocated))</span></h1>
+
+<div class="zh-tr">主题 #2：AI-RRM 子情况 2（FR1 L3 频域（在同一 FR 内）小区级预测（小区间，非并置））</div></div>
+
+<h3><span>Sub-topic 2-1: Study Scope</span></h3>
+
+<div class="zh-tr">分主题2-1：研究范围</div><p class="MsoNormal"><span style="color:black">Issue 2-1-1:
+Feasibility conclusion for AI-RRM Sub-Case 2</span></p>
+
+<div class="zh-tr">问题 2-1-1：AI-RRM 子案例 2 的可行性结论</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Continue the study for both option A and B.</span></p>
+
+<div class="zh-tr">继续研究选项 A 和 B。</div><p class="MsoListParagraph" style="margin-left:82.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Option A. Urban Grid with building blockage. </span></p>
+
+<div class="zh-tr">选项 A. 带有建筑物堵塞的城市网格。</div><p class="MsoListParagraph" style="margin-left:118.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>If necessary,  Type-2 EO wall reflections can be
+considered in the future.</span></p>
+
+<div class="zh-tr">如果有必要，将来可以考虑 Type-2 EO 墙壁反射。</div><p class="MsoListParagraph" style="margin-left:82.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Option B. Keep the agreed stochastic channel
+model and introduce modelling of cross-site correlation </span></p>
+
+<div class="zh-tr">选项 B. 保留商定的随机通道模型并引入跨站点相关性建模</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>RAN4 strives to finalize the detailed channel
+models and the configurations by RAN4#121 by taking the practical deployment
+scenarios into consideration.</span></p>
+
+<div class="zh-tr">RAN4力求结合实际部署场景，在RAN4#121中最终确定详细的通道模型和配置。</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:0cm"><span> </span></p>
+
+<h3><span>Sub-topic 2-2: Simulation Assumptions</span></h3>
+
+<div class="zh-tr">子主题2-2：仿真假设</div><p class="MsoNormal"><span>Issue 2-2-2: Additional model input
+features</span></p>
+
+<div class="zh-tr">问题 2-2-2：附加模型输入功能</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Update the simulation assumptions to include
+SS-SINR as additional input measurement. This is an optional case and
+interested companies can provide simulation results using SS-SINR as an
+additional input to AI/ML model to future meetings. FFS how estimation accuracy
+of SS-SINR impacts performance. </span></p>
+
+<div class="zh-tr">更新仿真假设以包括 SS-SINR 作为附加输入测量。这是一个可选案例，感兴趣的公司可以使用 SS-SINR 提供模拟结果，作为 AI/ML 模型的附加输入以供将来的会议使用。 FFS SS-SINR 的估计精度如何影响性能。</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><span>Issue 2-2-3: Additional frequency layer
+input</span></p>
+
+<div class="zh-tr">问题 2-2-3：附加频率层输入</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Update the simulation assumptions to include one
+additional frequency layer (e.g. 2GHz + 700MHz) as an input. This is an
+optional case and interested companies can provide simulation results for this
+optional case in future meetings.</span></p>
+
+<div class="zh-tr">更新仿真假设以包含一个附加频率层（例如 2GHz + 700MHz）作为输入。这是一个可选案例，感兴趣的公司可以在以后的会议中提供该可选案例的模拟结果。</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><span>Issue 2-2-4: Target cell eligibility and
+SINR/network topology</span></p>
+
+<div class="zh-tr">问题 2-2-4：目标小区资格和 SINR/网络拓扑</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>In case 2, only detectable cells, which meet the
+predefined side condition, should be considered as the model inputs.</span></p>
+
+<div class="zh-tr">在情况 2 中，只有满足预定义辅助条件的可检测细胞才应被视为模型输入。</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span>Sub-topic 2-4: Model Aspects</span></h3>
+
+<div class="zh-tr">子主题2-4：模型方面</div><p class="MsoNormal"><span>Issue 2-4-4: Cross-drop evaluation</span></p>
+
+<div class="zh-tr">问题 2-4-4：交叉点评估</div><p class="MsoListParagraph" style="margin-left:46.4pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Companies can perform simulations based on their
+preference wrt cross-drop, or same drop etc. But they are encouraged to
+indicate their assumptions together with the results. </span></p>
+
+<div class="zh-tr">公司可以根据他们对交叉下降或相同下降等的偏好进行模拟。但鼓励他们将他们的假设与结果一起表明。</div><p class="MsoNormal"><span style="color:black"> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span>Topic #3: Worksplit for AI RRM clause in TR</span></h1>
+
+<div class="zh-tr">主题 #3：TR 中 AI RRM 子句的工作拆分</div></div>
+
+<div class="w-table-wrap"><table class="MsoNormalTable w-table" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100.0%;border-collapse:collapse">
+ <thead>
+  <tr>
+   <td valign="bottom" style="border:solid #000000 1.0pt;background:whitesmoke">
+   <p class="MsoNormal"><b><span style="color:black">Clause</span></b></p>
+   <div class="zh-tr">条款</div></td>
+   <td valign="bottom" style="border:solid #000000 1.0pt;border-left:none;background:whitesmoke">
+   <p class="MsoNormal"><b><span style="color:black">Topic</span></b></p>
+   <div class="zh-tr">主题</div></td>
+   <td valign="bottom" style="border:solid #000000 1.0pt;border-left:none;background:whitesmoke">
+   <p class="MsoNormal"><b><span style="color:black">Proposed lead
+   company</span></b></p>
+   <div class="zh-tr">拟议牵头公司</div></td>
+   <td valign="bottom" style="border:solid #000000 1.0pt;border-left:none;background:whitesmoke">
+   <p class="MsoNormal"><b><span style="color:black">Supporting
+   company</span></b></p>
+   <div class="zh-tr">配套企业</div></td>
+  </tr>
+ </thead>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.1.1</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Use case description, Sub-case 1</span></p>
+  <div class="zh-tr">用例描述，子案例 1</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>ZTE</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Nokia</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.1.2</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Methodology/KPI, SSB→SSB</span></p>
+  <div class="zh-tr">方法/KPI、SSB→SSB</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>Samsung</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>ZTE</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.1.3</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Feasibility, SSB→SSB</span></p>
+  <div class="zh-tr">可行性，SSB→SSB</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>Nokia</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Samsung</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.1.4</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Methodology/KPI, SSB→CSI-RS</span></p>
+  <div class="zh-tr">方法/KPI、SSB→CSI-RS</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>QC</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>CATT</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.1.5</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Feasibility, SSB→CSI-RS</span></p>
+  <div class="zh-tr">可行性，SSB→CSI-RS</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>CATT</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>QC</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.1</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Use case description, Sub-case 2</span></p>
+  <div class="zh-tr">用例描述，子案例 2</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>LG</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>OPPO</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.2</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Methodology/KPI, stochastic, no
+  cross-correlation</span></p>
+  <div class="zh-tr">方法/KPI，随机，无互相关</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>Samsung</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>OPPO</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.3</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Feasibility, stochastic, no
+  cross-correlation</span></p>
+  <div class="zh-tr">可行性、随机、无互相关</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>OPPO</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Nokia</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.4</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Methodology/KPI, stochastic +
+  cross-correlation</span></p>
+  <div class="zh-tr">方法/KPI，随机+互相关</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>E///</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>HW</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.5</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Feasibility, stochastic +
+  cross-correlation</span></p>
+  <div class="zh-tr">可行性、随机+互相关</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>HW</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>E///</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.6</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Methodology/KPI, urban grid/blockage</span></p>
+  <div class="zh-tr">方法论/KPI，城市网格/堵塞</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>Apple</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Vivo</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td valign="bottom" style="border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoNormal"><b><span>4.7.2.3.2.7</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Feasibility, urban grid/blockage</span></p>
+  <div class="zh-tr">可行性，城市网格/堵塞</div></td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><b><span>Vivo</span></b></p>
+  </td>
+  <td valign="bottom" style="border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoNormal"><span>Apple</span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal"><span style='font-family:"Aptos",sans-serif;color:black'> </span></p>
+
+<p class="MsoNormal"><span style='font-family:"Aptos",sans-serif;color:black'> </span></p>
+
+<div class="w-table-wrap"><table class="MsoNormalTable w-table" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse">
+ <tr style="height:16.5pt">
+  <td width="120" valign="top" style="width:90.0pt;border:solid #ABABAB 1.0pt;height:16.5pt">
+  <p class="MsoNormal"><b><u><span style='font-family:"Aptos",sans-serif;color:black'>Clause</span></u></b></p>
+  <div class="zh-tr">条款</div></td>
+  <td width="762" valign="top" style="width:571.5pt;border:solid #ABABAB 1.0pt;border-left:none;height:16.5pt">
+  <p class="MsoNormal"><b><u><span style='font-family:"Aptos",sans-serif;color:black'>Content</span></u></b></p>
+  <div class="zh-tr">内容</div></td>
+ </tr>
+ <tr style="height:16.5pt">
+  <td width="120" valign="top" style="width:90.0pt;border:solid #ABABAB 1.0pt;border-top:none;height:16.5pt">
+  <p class="MsoNormal"><span style="color:black">Use case description</span></p>
+  <div class="zh-tr">用例描述</div></td>
+  <td width="762" valign="top" style="width:571.5pt;border-top:none;border-left:none;border-bottom:solid #ABABAB 1.0pt;border-right:solid #ABABAB 1.0pt;height:16.5pt">
+  <h6><b><span style="color:black"><br>
+  <br>
+  </span></b></h6>
+  <p class="MsoNormal"><i><span style="color:black">NOTE: This clause
+  may include at least:</span></i></p>
+  <div class="zh-tr">NOTE：该条款至少可以包括：</div><ul type="disc">
+   <li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>Target scenario / scope</span></i></li>
+   <div class="zh-tr">目标场景/范围</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>Expected benefits</span></i></li>
+   <div class="zh-tr">预期效益</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>AI/ML model input / output</span></i></li>
+   <div class="zh-tr">AI/ML型号输入/输出</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>AI/ML model design/complexity, if
+       any</span></i></li>
+  <div class="zh-tr">AI/ML 模型设计/复杂性（如果有）</div></ul>
+  </td>
+ </tr>
+ <tr style="height:16.5pt">
+  <td width="120" valign="top" style="width:90.0pt;border:solid #ABABAB 1.0pt;border-top:none;height:16.5pt">
+  <p class="MsoNormal"><span style="color:black">Evaluation
+  methodology, assumptions and KPIs</span></p>
+  <div class="zh-tr">评估方法、假设和关键绩效指标</div></td>
+  <td width="762" valign="top" style="width:571.5pt;border-top:none;border-left:none;border-bottom:solid #ABABAB 1.0pt;border-right:solid #ABABAB 1.0pt;height:16.5pt">
+  <p class="MsoNormal"><i><span style="color:black">NOTE: This clause
+  may include at least:</span></i></p>
+  <div class="zh-tr">NOTE：该条款至少可以包括：</div><ul type="disc">
+   <li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>Evaluation procedure</span></i></li>
+   <div class="zh-tr">评估程序</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>KPI definitions</span></i></li>
+   <div class="zh-tr">KPI 定义</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>SLS assumptions</span></i></li>
+   <div class="zh-tr">SLS 假设</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>Data filtering assumptions</span></i></li>
+   <div class="zh-tr">数据过滤假设</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>Error modeling for RF and BB</span></i></li>
+   <div class="zh-tr">RF 和 BB 的错误建模</div><li class="MsoNormal" style="color:black"><i><span style='font-family:"Aptos",sans-serif'>Ground truth definition</span></i></li>
+  <div class="zh-tr">基本事实定义</div></ul>
+  </td>
+ </tr>
+ <tr style="height:16.5pt">
+  <td width="120" valign="top" style="width:90.0pt;border:solid #ABABAB 1.0pt;border-top:none;height:16.5pt">
+  <p class="MsoNormal"><span style="color:black">Feasibility
+  evaluation and analysis</span></p>
+  <div class="zh-tr">可行性评估与分析</div></td>
+  <td width="762" valign="top" style="width:571.5pt;border-top:none;border-left:none;border-bottom:solid #ABABAB 1.0pt;border-right:solid #ABABAB 1.0pt;height:16.5pt">
+  <p class="MsoNormal"><i><span style="color:black">NOTE: This clause
+  may include at least:</span></i></p>
+  <div class="zh-tr">NOTE：该条款至少可以包括：</div><ul type="disc">
+   <li class="MsoNormal" style="color:black"><i><span>SLS results and
+       observations</span></i></li>
+   <div class="zh-tr">SLS 结果和观察结果</div><li class="MsoNormal" style="color:black"><i><span>Conclusion on
+       feasibility study</span></i></li>
+   <div class="zh-tr">可行性研究结论</div><li class="MsoNormal" style="color:black"><i><span>Potential
+       specification impact on RAN4 and other WGs, if any</span></i></li>
+  <div class="zh-tr">对 RAN4 和其他工作组的潜在规范影响（如果有）</div></ul>
+  </td>
+ </tr>
+</table>
+
+</div></div></div></section><div class="nav-foot"><a href="bilingual_chapter_ai1.html">← 上一议题：6G AI (part I)</a><a href="bilingual_chapter_sharing.html">下一议题：6G spectrum sharing →</a></div></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function normTxt(s){return (s||'').toLowerCase().replace(/\s+/g,' ');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlightEl(el, re, splitRe){
+  var nodes=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p)return NodeFilter.FILTER_REJECT;
+      var tag=p.nodeName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='MARK'||tag==='TEXTAREA'||tag==='INPUT')return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  },false);
+  while(tw.nextNode())nodes.push(tw.currentNode);
+  var count=0;
+  nodes.forEach(function(node){
+    var txt=node.nodeValue;
+    if(!txt||!re.test(txt))return;
+    var frag=document.createDocumentFragment(),last=0,m;
+    splitRe.lastIndex=0;
+    while((m=splitRe.exec(txt))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+      frag.appendChild(mk);count++;last=m.index+m[0].length;
+      if(m[0].length===0)splitRe.lastIndex++;
+    }
+    if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+    if(node.parentNode)node.parentNode.replaceChild(frag,node);
+  });
+  return count;
+}
+function initSearch(){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.topic-box'));
+  var isIndex=boxes.length===0;
+  boxes.forEach(function(b){b.dataset.search=normTxt(b.textContent+' '+(b.getAttribute('data-extra')||''));});
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card[data-search]'));
+  cards.forEach(function(c){c.dataset.search=normTxt(c.dataset.search+' '+c.textContent);});
+  var sbox=document.getElementById('sbox');
+  if(!sbox)return;
+  function apply(){
+    clearHits();
+    var q=normTxt(sbox.value).trim();
+    var terms=q?q.split(' ').filter(Boolean):[];
+    var shown=0, total=0, marks=0;
+    var items=isIndex?cards:boxes;
+    total=items.length;
+    var re=null,splitRe=null;
+    if(terms.length){
+      re=new RegExp(terms.map(escRe).join('|'),'i');
+      splitRe=new RegExp('('+terms.map(escRe).join('|')+')','gi');
+    }
+    items.forEach(function(it){
+      var hay=it.dataset.search||'';
+      var ok=!terms.length||terms.every(function(t){return hay.indexOf(t)>=0;});
+      it.style.display=ok?'':'none';
+      if(ok){
+        shown++;
+        if(re){marks+=highlightEl(it,re,splitRe);}
+      }
+      if(!isIndex){
+        it.classList.toggle('hit',!!(terms.length&&ok));
+      }
+    });
+    if(isIndex){
+      // hide empty sections? keep sections, cards hidden individually
+      document.querySelectorAll('.card[data-search]').forEach(function(c){c.classList.toggle('hit',!!(terms.length&&c.style.display!=='none'));});
+    }else{
+      // hide sidebar links whose target is hidden
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach(function(a){
+        var tgt=document.getElementById(a.getAttribute('href').slice(1));
+        if(tgt&&tgt.classList.contains('topic-box')){a.style.display=(tgt.style.display==='none')?'none':'';}
+      });
+    }
+    var st=document.getElementById('statline');
+    if(st)st.textContent=terms.length?('显示 '+shown+' / '+total+(isIndex?' 张卡片':' 个议题框')+' · 高亮 '+marks+' 处'):'';
+    var nr=document.getElementById('noresult');
+    if(nr)nr.style.display=(terms.length&&shown===0)?'block':'none';
+  }
+  sbox.addEventListener('input',apply);
+  sbox.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sbox.value='';apply();}});
+  apply();
+  // scroll spy for sidebar
+  var anchors=Array.prototype.slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+  if(anchors.length){
+    var targets=anchors.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    function update(){
+      var y=window.scrollY+90, best=-1;
+      targets.forEach(function(t,i){if(t&&t.offsetTop<=y)best=i;});
+      anchors.forEach(function(a,i){a.classList.toggle('active',i===best);});
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    update();
+  }
+}
+document.addEventListener('DOMContentLoaded',initSearch);
+</script></body></html>

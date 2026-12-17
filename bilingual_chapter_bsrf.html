@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6G BS RF and co-existence（中英对照） · RAN4 6G 协议进展</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4338ca;text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(90deg,#1e1b4b,#312e81 55%,#3730a3);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{font-weight:700;font-size:16px;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand a{color:#fff}
+.brand small{opacity:.72;font-weight:400;font-size:12px}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:5px 12px;border-radius:6px;font-size:13px}
+.nav-links a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.nav-links a.active{background:#fff;color:#312e81;font-weight:600}
+.nav-links a.backhome{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{padding:6px 10px 6px 30px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:13px;width:300px;outline:none}
+.searchbox input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.75}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:278px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0 40px;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}
+.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{opacity:.55;font-size:11px;white-space:nowrap}
+.sidebar .grp{margin-top:14px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+.main{flex:1;min-width:0;padding:24px 28px 64px}
+.wrap{max-width:1160px;margin:0 auto}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 4px;font-size:24px;color:#1e1b4b;line-height:1.3}
+.hero .subtitle{color:#475569;font-size:14px;margin:2px 0 8px}
+.hero p{margin:6px 0 0;color:#475569;font-size:14px}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap}
+.hero .contact b{color:#1e1b4b}
+.hero .contact svg{vertical-align:-2px;margin-right:4px}
+/*BUSUANZI*/
+.pvbar{text-align:right;font-size:14px;color:#475569;margin:0 0 10px}
+.pvbox{display:none}
+.pvbox b{color:#4f46e5;font-size:15px;font-weight:700}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block;vertical-align:middle}
+.bd-ok{background:#dcfce7;color:#166534}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}
+.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.bd-extra{background:#e2e8f0;color:#475569;margin-left:6px}
+.bd-rrm{background:#ede9fe;color:#5b21b6;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:8px 14px;text-align:center;min-width:82px}
+.stat .n{font-size:20px;font-weight:700;color:#4338ca;line-height:1.2}
+.stat .l{font-size:11px;color:#475569;letter-spacing:.03em}
+#statline{color:#475569;font-size:13px;margin-left:4px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:15px 17px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:3px}
+.card .s{font-size:12px;color:#64748b;margin-bottom:5px}
+.card .c{font-size:12px;color:#64748b}
+.card .c b{color:#4338ca;font-size:15px;margin-right:2px}
+.card.hit,.topic-box.hit{border-color:#fbbf24;box-shadow:0 0 0 1px #fde68a}
+.topic-box{background:#fff;border:1px solid #dbe3ef;border-left:4px solid #16a34a;border-radius:10px;margin:18px 0;box-shadow:0 1px 3px rgba(15,23,42,.06);scroll-margin-top:66px;overflow:hidden}
+.box-head{padding:13px 18px 11px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid #e2e8f0;position:relative}
+.box-title{font-size:17px;color:#1e1b4b;margin:6px 0 4px;font-weight:700;padding-right:150px}
+.box-sub{font-size:12.5px;color:#64748b;margin-top:2px}
+.box-sub .sep{opacity:.55;margin:0 5px}
+.box-link{position:absolute;top:14px;right:18px;font-size:12px;color:#4f46e5;background:#eef2ff;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.box-link:hover{background:#e0e7ff;text-decoration:none}
+.box-body{padding:14px 18px 18px}
+.topic-box.variant{border-left-color:#d97706}
+.doc-part + .doc-part{border-top:1px dashed #cbd5e1;margin-top:16px;padding-top:14px}
+.doc-part-head{margin-bottom:8px}
+.doc-part-title{font-weight:600;color:#1e1b4b;font-size:14px;margin-top:3px}
+.box-hint{font-size:12px;color:#64748b;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:7px 10px;margin-bottom:12px}
+/* Word body base */
+.wbody{font-family:"Times New Roman",serif;font-size:10pt;color:#000;line-height:normal;max-width:740px;overflow-x:auto;overflow-wrap:break-word}
+.wbody img.w-img{max-width:100%;height:auto}
+.wbody .w-table-wrap{overflow-x:auto;max-width:100%;margin:6px 0}
+.wbody table{border-collapse:collapse;max-width:100%}
+.wbody ins{text-decoration:underline}
+.wbody del{text-decoration:line-through}
+.wbody .slide-stack{max-width:100%}
+.wbody .slide-img{display:block;width:100%;max-width:920px;height:auto;margin:10px auto;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+mark.hit{background:#fde047;color:#1f2937;padding:0 1px;border-radius:2px}
+.wbody mark.hit{color:inherit;font-weight:inherit}
+/* matrix */
+.matrix-wrap{overflow-x:auto;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px}
+table.matrix{border-collapse:collapse;width:100%;font-size:12px;min-width:980px}
+table.matrix th,table.matrix td{border:1px solid #e2e8f0;padding:5px 6px;text-align:center;vertical-align:middle}
+table.matrix thead th{background:#eef2ff;color:#312e81;font-weight:600;white-space:nowrap}
+table.matrix thead th a{color:#312e81}
+table.matrix tbody th{text-align:left;background:#f8fafc;font-weight:600;white-space:normal;min-width:210px}
+table.matrix tbody th a{color:#1e1b4b}
+table.matrix tr.extra-row tbody th{background:#fafafa}
+.mx-cell{display:block;border-radius:6px;padding:3px 4px;font-size:10.5px;line-height:1.35;white-space:nowrap}
+a.mx-cell.has{background:#dcfce7;color:#166534;font-weight:600}
+a.mx-cell.has:hover{background:#bbf7d0;text-decoration:none}
+a.mx-cell.variant{background:#fef3c7;color:#92400e;font-weight:600}
+a.mx-cell.variant:hover{background:#fde68a;text-decoration:none}
+span.mx-empty{color:#cbd5e1}
+.matrix-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin:8px 2px 0;align-items:center}
+.noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0;font-size:14px}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:14px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600}
+.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+.note-box{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:9px 13px;font-size:13px;margin-top:10px}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+/* bilingual */
+.bi-bar{display:flex;justify-content:center;padding:10px 16px 0}
+.bi-switch{display:inline-block;background:#312e81;color:#fff;padding:6px 16px;border-radius:16px;font-size:13px;font-weight:600;box-shadow:0 2px 6px rgba(49,46,129,.22)}
+.bi-switch:hover{background:#4338ca;color:#fff;text-decoration:none}
+.wbody .zh-tr{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font-size:9.5pt;line-height:1.55;color:#1e3a8a;background:#f5f8ff;border-left:3px solid #93c5fd;padding:2px 7px;margin:2px 0 6px;border-radius:0 3px 3px 0;text-indent:0;display:block;white-space:normal}
+.wbody h1 + .zh-tr,.wbody h2 + .zh-tr,.wbody h3 + .zh-tr,.wbody h4 + .zh-tr,.wbody h5 + .zh-tr{font-weight:600}
+.wbody td .zh-tr{font-size:9pt;margin:2px 0;padding:1px 5px}
+.slide-bi{margin:6px auto 16px;max-width:920px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 14px}
+.slide-en{font-family:"Times New Roman",serif;font-size:10pt;color:#0f172a;margin:4px 0 0}
+.slide-bi .zh-tr{margin:2px 0 6px}
+@media(max-width:980px){.sidebar{display:none}.main{padding:16px 14px 50px}.topbar{gap:8px}.brand small{display:none}.searchbox{width:100%;margin-left:0}.searchbox input{width:100%}.hero{padding:16px}.box-title{padding-right:0}.box-link{position:static;display:inline-block;margin-top:6px}.wbody{max-width:100%}}
+
+#doc_R42514638 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514638 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514638 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514638 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514638 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514638 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514638 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514638 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514638 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42514638 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514638 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514638 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42514638 p.TAL{font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 li.TAL{font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 div.TAL{font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 p.TAH{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 li.TAH{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 div.TAH{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 p.TAC{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 li.TAC{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 div.TAC{text-align:center;font-size:9.0pt;font-family:"Arial",sans-serif}
+#doc_R42514638 span.TALChar{font-family:"Arial",sans-serif}
+#doc_R42514638 span.TAHCar{font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 span.TACChar{font-family:"Arial",sans-serif}
+#doc_R42514638 span.a{font-family:"MS Mincho"}
+#doc_R42514638 p.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 li.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 div.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42514638 .MsoChpDefault{font-size:10.0pt}
+#doc_R42514638 ol{margin-bottom:0cm}
+#doc_R42514638 ul{margin-bottom:0cm}
+#doc_R42522454 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42522454 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42522454 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42522454 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42522454 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42522454 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42522454 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42522454 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42522454 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42522454 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42522454 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42522454 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42522454 p.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 li.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 div.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42522454 span.CRCoverPageChar{font-family:"Arial",sans-serif}
+#doc_R42522454 span.a{font-family:"MS Mincho"}
+#doc_R42522454 p.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42522454 li.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42522454 div.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42522454 .MsoChpDefault{font-size:10.0pt}
+#doc_R42522454 ol{margin-bottom:0cm}
+#doc_R42522454 ul{margin-bottom:0cm}
+#doc_R42602282 p.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602282 li.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602282 div.MsoNormal{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602282 h1{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:21.6pt;text-indent:-21.6pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602282 h2{margin-top:9.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:28.8pt;text-indent:-28.8pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602282 h3{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:36.0pt;text-indent:-36.0pt;font-size:14.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602282 h4{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:43.2pt;text-indent:-43.2pt;font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602282 h5{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:50.4pt;text-indent:-50.4pt;font-size:11.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602282 h6{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:57.6pt;text-indent:-57.6pt;font-size:10.0pt;font-family:"Arial",sans-serif;font-weight:normal}
+#doc_R42602282 p.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 li.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 div.MsoHeading7{margin-top:6.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:64.8pt;text-indent:-64.8pt;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 p.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 li.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 div.MsoHeading8{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:72.0pt;text-indent:-72.0pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 p.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 li.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 div.MsoHeading9{margin-top:12.0pt;margin-right:0cm;margin-bottom:9.0pt;margin-left:79.2pt;text-indent:-79.2pt;border:none;font-size:18.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 p.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602282 li.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602282 div.MsoListParagraph{margin-top:0cm;margin-right:0cm;margin-bottom:9.0pt;margin-left:0cm;text-indent:21.0pt;font-size:10.0pt;font-family:"Times New Roman",serif}
+#doc_R42602282 p.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 li.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 div.CRCoverPage{margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:0cm;font-size:10.0pt;font-family:"Arial",sans-serif}
+#doc_R42602282 span.CRCoverPageChar{font-family:"Arial",sans-serif}
+#doc_R42602282 span.a{font-family:"MS Mincho"}
+#doc_R42602282 p.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42602282 li.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42602282 div.CH{font-size:12.0pt;font-family:"Arial",sans-serif;font-weight:bold}
+#doc_R42602282 .MsoChpDefault{font-size:10.0pt}
+#doc_R42602282 ol{margin-bottom:0cm}
+#doc_R42602282 ul{margin-bottom:0cm}</style></head><body><div class="topbar"><div class="brand"><a href="index.html">RAN4 · 6G 协议进展</a><small>TSG-RAN WG4 #116bis–#121 · 6G WF 汇编</small></div><div class="nav-links"><a href="index.html" class="backhome">← 回到RAN4主页</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索议题 / R4 文稿号 / 关键词…" autocomplete="off"></div></div><div class="bi-bar"><a class="bi-switch" href="chapter_bsrf.html">返回英文原文页面</a></div><div class="layout"><aside class="sidebar"><h3>覆盖会议</h3><a href="#m116bis"><span>RAN4 #116bis</span><span class="count">1 份</span></a><a href="#m117"><span>RAN4 #117</span><span class="count">1 份</span></a><a href="#m118"><span>RAN4 #118</span><span class="count">1 份</span></a><div class="grp"><h3>全部议题章节</h3><a href="bilingual_chapter_sys1.html"><span>6G system parameter (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_sys2.html"><span>6G system parameter (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_rf1.html"><span>6G general RF and UE RF (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_rf2.html"><span>6G general RF and UE RF (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_spec1.html"><span>6G spectrum (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_spec2.html"><span>6G spectrum (part II)</span><span class="count">6</span></a><a href="bilingual_chapter_rrm1.html"><span>6G RRM (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_rrm2.html"><span>6G RRM (part II)</span><span class="count">4</span></a><a href="bilingual_chapter_ai1.html"><span>6G AI (part I)</span><span class="count">8</span></a><a href="bilingual_chapter_ai2.html"><span>6G AI (part II)</span><span class="count">4</span></a><a href="bilingual_chapter_sharing.html"><span>6G spectrum sharing</span><span class="count">8</span></a><a href="bilingual_chapter_opef.html"><span>6G operation efficiency</span><span class="count">8</span></a><a href="bilingual_chapter_demod1.html"><span>6G_Demod_Part1</span><span class="count">8</span></a><a href="bilingual_chapter_demod2.html"><span>6G_Demod_Part2</span><span class="count">5</span></a><a href="bilingual_chapter_ota.html"><span>6G_testability_OTA</span><span class="count">8</span></a><a href="bilingual_chapter_bsrf.html" class="active"><span>6G BS RF and co-existence</span><span class="count">3</span></a><a href="bilingual_chapter_sensing.html"><span>6G sensing</span><span class="count">2</span></a><a href="bilingual_chapter_siplan.html"><span>6G SI workplan</span><span class="count">1</span></a><a href="bilingual_chapter_resp.html"><span>6G RRM test case responsibility (RAN4/RAN5)</span><span class="count">1</span></a></div></aside><main class="main"><div class="wrap"><div class="hero"><h1>6G BS RF and co-existence</h1><div class="subtitle"><span class="badge bd-extra">扩展议题 · Main session</span> · 中英对照阅读</div><p>本页按会议时间顺序汇总该议题的 3 份已同意 WF，覆盖 3/8 次会议；每个会议的内容完整放在一个框内。</p><div class="note-box">本页为中英对照阅读版：每段英文后附中文翻译，缩写的专业术语（如 RAN4、WF、UE、BS、RF、RRM、AI、EVM、PAPR、LLS 等）保留原文不翻译。</div><div class="stats"><div class="stat"><div class="n">3</div><div class="l">覆盖会议</div></div><div class="stat"><div class="n">3</div><div class="l">WF 文档</div></div><div class="stat"><div class="n">2</div><div class="l">表格</div></div><div class="stat"><div class="n"></div><div class="l">图片 / 公式</div></div><span id="statline"></span></div></div><div id="noresult" class="noresult">没有匹配的内容。</div><section class="topic-box" id="m116bis" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_116bis.html#chap_bsrf">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514638</span></div><h2 class="box-title">RAN4 #116bis</h2><div class="box-sub">WF on 6G BS RF and co-existence<br>Agenda item 8.1<span class="sep">·</span>Source: Feature Lead (Ericsson)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42514638"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>Agreements and Way Forward</span></h1>
+
+<div class="zh-tr">协议和前进方向</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>BS RF requirements</span></h2>
+
+<div class="zh-tr">BS RF 要求</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span>Issue 1-1-1: Starting point</span></h3>
+
+<div class="zh-tr">问题 1-1-1：起点</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b>Agreement: </b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt;text-indent:14.2pt"><span>5G BS RF requirements should be considered as starting point when
+defining the 6G BS RF requirements.</span></p>
+
+<div class="zh-tr">在定义 6G BS RF 要求时，应将 5G BS RF 要求视为起点。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:11.0pt"> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.2</span><span>Issue 1-1-2: Requirements to be re-assessed</span></h3>
+
+<div class="zh-tr">问题 1-1-2：需要重新评估的要求</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Way Forward:</span></b><span> </span></p>
+
+<div class="zh-tr">后续方向（Way forward）：</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:14.2pt"><span>For next meeting, companies are encouraged
+to evaluate how 5G BS RF requirements should be considered for 6G and provide
+their view using the table in Annex A as example.</span></p>
+
+<div class="zh-tr">在下一次会议上，鼓励公司评估如何考虑 6G 的 5G BS RF 要求，并使用附件 A 中的表格作为示例提供他们的观点。</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:14.2pt"><span> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:3.0pt"><span>Note: The goal
+is to identify:</span></p>
+
+<div class="zh-tr">注意：目标是确定：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>5G requirements that might also be applicable to
+6G.</span></p>
+
+<div class="zh-tr">5G 要求可能也适用于 6G。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>5G requirements which will need to be
+re-evaluated based on 6G system parameters but would not need a further study.</span></p>
+
+<div class="zh-tr">5G 要求需要根据 6G 系统参数重新评估，但不需要进一步研究。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>5G requirements which should be further studied
+in the scope of the 6G SI, a prioritization might be made in next meeting.</span></p>
+
+<div class="zh-tr">5G 要求应在 6G SI 范围内进一步研究，可能会在下次会议上确定优先顺序。</div><p class="MsoNormal"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.3</span><span>Issue 1-2-1: BS type 1-H enhancement</span></h3>
+
+<div class="zh-tr">问题 1-2-1：BS 1-H 型增强</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>A</span></b><b>greement:
+</b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>BS Hybrid
+beamforming type of architecture shall be studied.</span></p>
+
+<div class="zh-tr">应研究BS混合波束形成类型的架构。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>Requirements for cmWave bands</span></h2>
+
+<div class="zh-tr">厘米波段的要求</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.2.1</span><span>Issue 1-3-3: Rx Requirements </span></h3>
+
+<div class="zh-tr">问题 1-3-3：Rx 要求</div><p class="MsoNormal"><b>Agreement: </b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-left:14.2pt"><span>For above 7 GHz,
+further study how BS Rx requirements should be specified, using FR2 approach or
+not</span><span>, including </span><span>if blocking
+should be specified based on FR2 methodology. </span></p>
+
+<div class="zh-tr">对于上述7个GHz，进一步研究如何指定BS Rx要求，是否使用FR2方法，包括是否应基于FR2方法指定阻塞。</div><p class="MsoNormal"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.3</span><span>Coexistence studies</span></h2>
+
+<div class="zh-tr">共存研究</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.1</span><span>Issue 2-1-1: Coexistence studies</span></h3>
+
+<div class="zh-tr">问题 2-1-1：共存研究</div><p class="MsoNormal"><b>Way Forward: </b></p>
+
+<div class="zh-tr">后续方向（Way forward）：</div><p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:14.2pt"><span>List of candidate frequencies: 700 MHz, 2 GHz, 4 GHz, 7 GHz, 15 GHz
+and 30 GHz.</span></p>
+
+<div class="zh-tr">候选频率列表：700 MHz、2 GHz、4 GHz、7 GHz、15 GHz 和 30 GHz。</div><p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:14.2pt"><span>For each exemplary frequency, companies proposing to redo
+coexistence studies should:</span></p>
+
+<div class="zh-tr">对于每个示例频率，建议重新进行共存研究的公司应该：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Identify the key assumptions differences
+(comparing to the assumptions used when RAN4 did the coex study e.g. the work
+done in TR 38.921 for </span><span>6.425-7.125GHz</span></p>
+
+<div class="zh-tr">确定关键假设差异（与 RAN4 进行 coex 研究时使用的假设进行比较，例如 TR 38.921 中针对 6.425-7.125GHz 所做的工作</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Identify the potential impacts on the
+conclusions of previous coex studies (e.g. how much ACLR</span><span>/ACS</span><span> </span><span>difference</span><span> is expected).</span></p>
+
+<div class="zh-tr">确定对先前 coex 研究结论的潜在影响（例如，预计 ACLR/ACS 差异有多大）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Identify the next steps (update existing
+requirements? New requirements/new type? Regulation impacts?).</span></p>
+
+<div class="zh-tr">确定后续步骤（更新现有要求？新要求/新类型？法规影响？）。</div><p class="MsoNormal"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.4</span><span>MSR aspects</span></h2>
+
+<div class="zh-tr">MSR方面</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.4.1</span><span>Issue 3-1-1: RATs to be considered and new capability sets</span></h3>
+
+<div class="zh-tr">问题 3-1-1：要考虑的 RAT 和新的功能集</div><p class="MsoNormal"><b><span>Agreement: </span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="text-indent:14.2pt"><span>Consider only
+new capability set(s) with 4G, 5G and 6G for MSR as starting point.</span></p>
+
+<div class="zh-tr">仅考虑以 4G、5G 和 6G（针对 MSR）作为起点的新功能集。</div><p class="MsoNormal" style="text-indent:14.2pt"><span>Additional
+capability sets with 2G and/or 3G could be considered <s>in the future</s>, on
+operators’ request.</span></p>
+
+<div class="zh-tr">根据运营商的要求，将来可以考虑使用 2G 和/或 3G 的附加功能集。</div><p class="MsoNormal"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.5</span><span>SBFD</span></h2>
+
+<p class="MsoNormal"><b>Agreement: </b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-left:14.2pt"><span>For SBFD in 6G
+SI, RAN4 will leverage the Rel-19 and Rel-20 outcomes, and additional scope can
+be considered if the necessity is identified later.</span></p>
+
+<div class="zh-tr">对于 6G SI 中的 SBFD，RAN4 将利用 Rel-19 和 Rel-20 结果，如果稍后确定有必要，可以考虑附加范围。</div><p class="MsoNormal"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.6</span><span>NTN</span></h2>
+
+<p class="MsoNormal"><b>Way Forward: </b></p>
+
+<div class="zh-tr">后续方向（Way forward）：</div><p class="MsoNormal" style="text-indent:14.2pt"><span>Additional input
+from satellite companies is expected for RAN4#117: </span></p>
+
+<div class="zh-tr">预计卫星公司会对 RAN4#117 提供额外的意见：</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>List of requirements to be further studied
+(using the same format proposed in 1.1.2)</span></p>
+
+<div class="zh-tr">需要进一步研究的要求清单（使用1.1.2中提出的相同格式）</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>List of coexistence studies to be considered
+(using the format proposed in 1.3.1).</span></p>
+
+<div class="zh-tr">待考虑的共存研究列表（使用 1.3.1 中建议的格式）。</div><p class="MsoNormal"><span> </span></p>
+
+<span style='font-size:10.0pt;font-family:"Times New Roman",serif'><br clear="all">
+</span>
+
+<p class="MsoNormal" style="margin-bottom:0cm"><span> </span></p>
+
+<div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">2</span><span>Annex A - BS RF requirements analysis</span></h1>
+
+<div class="zh-tr">附件A - BS RF 需求分析</div></div>
+
+<p class="MsoNormal"><span> </span></p>
+
+<div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" width="737" style="width:552.85pt;margin-left:-28.6pt;border-collapse:collapse;border:none">
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt">
+  <p class="TAH" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>5G
+  BS RF requirements</span></p>
+  <div class="zh-tr">5G BS RF 要求</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="TAH" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>No
+  impact expected, might be reused as is for 6G</span></p>
+  <div class="zh-tr">预计不会产生影响，可能会按 6G 的原样重复使用</div></td>
+  <td width="161" valign="top" style="width:120.5pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="TAH" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>To
+  be re-evaluated based on system parameters decision for 6G (SU, channel BW,
+  …), following TR 38.817-02 principles/formula</span></p>
+  <div class="zh-tr">根据 6G（SU，通道 BW，...）的系统参数决策重新评估，遵循 TR 38.817-02 原则/公式</div></td>
+  <td width="161" valign="top" style="width:120.75pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="TAH" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Would
+  need to be studied in the 6G SI scope</span></p>
+  <div class="zh-tr">需要在 6G SI 范围内进行研究</div></td>
+ </tr>
+ <tr>
+  <td width="737" colspan="4" valign="top" style="width:552.85pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAH" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Conducted
+  requirements</span></i></p>
+  <div class="zh-tr">进行的要求</div></td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Base
+  station output power</span></p>
+  <div class="zh-tr">基站输出功率</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Output
+  power dynamics</span></i></p>
+  <div class="zh-tr">输出功率动态</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  RE power control dynamic range</span></p>
+  <div class="zh-tr">RE功率控制动态范围</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  </span><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Total
+  power dynamic range</span></p>
+  <div class="zh-tr">总功率动态范围</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Transmit
+  ON/OFF</span></p>
+  <div class="zh-tr">发送ON/OFF</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Transmitted
+  signal quality</span></i></p>
+  <div class="zh-tr">传输信号质量</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  Frequency error</span></p>
+  <div class="zh-tr">频率误差</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  Modulation quality</span></p>
+  <div class="zh-tr">调制质量</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  Time alignment error</span></p>
+  <div class="zh-tr">时间对齐错误</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Unwanted
+  emissions</span></i></p>
+  <div class="zh-tr">无用排放</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      Occupied
+  bandwidth</span></p>
+  <div class="zh-tr">占用带宽</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      ACLR</span></p>
+  </td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>       Operating
+  Band Unwanted Emissions</span></p>
+  <div class="zh-tr">工作频段无用发射</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>       <i>Transmitter
+  spurious emission</i></span></p>
+  <div class="zh-tr">发射机杂散发射</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>            
+  General requirement</span></p>
+  <div class="zh-tr">一般要求</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>            
+  Protection of BS receiver of own                     </span></p>
+  <div class="zh-tr">保护自己的BS接收机</div><p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>                 
+  </span><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>or
+  different BS</span></p>
+  <div class="zh-tr">或不同的BS</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>            
+  Additional spurious (coex)</span></p>
+  <div class="zh-tr">附加杂散 (coex)</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>             
+  Co-location</span></p>
+  <div class="zh-tr">主机托管</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Transmitter
+  intermodulation</span></p>
+  <div class="zh-tr">发射机互调</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Receiver
+  sensitivity level</span></p>
+  <div class="zh-tr">接收器灵敏度等级</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Dynamic
+  range</span></p>
+  <div class="zh-tr">动态范围</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>In-band
+  selectivity and blocking</span></i></p>
+  <div class="zh-tr">带内选择性和阻塞</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  </span><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>ACS</span></p>
+  </td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      
+  In-band blocking</span></p>
+  <div class="zh-tr">带内阻塞</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Out
+  of band blocking</span></p>
+  <div class="zh-tr">带外阻塞</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Receiver
+  spurious emissions</span></p>
+  <div class="zh-tr">接收器杂散发射</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Receiver
+  intermodulation</span></p>
+  <div class="zh-tr">接收机互调</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>In
+  channel selectivity</span></p>
+  <div class="zh-tr">通道选择性</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="737" colspan="4" valign="top" style="width:552.85pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" align="center" style="text-align:center;vertical-align:baseline"><b><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Radiated
+  requirements</span></i></b></p>
+  <div class="zh-tr">辐射要求</div></td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>Radiated
+  transmit power</span></p>
+  <div class="zh-tr">辐射发射功率</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  base station output power</span></p>
+  <div class="zh-tr">OTA基站输出功率</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  output power dynamics</span></i></p>
+  <div class="zh-tr">OTA输出功率动态</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  OTA RE power control dynamic range</span></p>
+  <div class="zh-tr">OTA RE 功率控制动态范围</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  OTA Total power dynamic range</span></p>
+  <div class="zh-tr">OTA 总功率动态范围</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  transmit ON/OFF</span></p>
+  <div class="zh-tr">OTA 发送 ON/OFF</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  transmitted signal quality</span></i></p>
+  <div class="zh-tr">OTA传输信号质量</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  OTA Frequency error</span></p>
+  <div class="zh-tr">OTA 频率误差</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  OTA Modulation quality</span></p>
+  <div class="zh-tr">OTA 调制质量</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  OTA Time alignment error</span></p>
+  <div class="zh-tr">OTA 时间校准错误</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  Unwanted emissions</span></i></p>
+  <div class="zh-tr">OTA 无用排放</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      OTA
+  Occupied bandwidth</span></p>
+  <div class="zh-tr">OTA 占用带宽</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      OTA
+  ACLR</span></p>
+  </td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      OTA
+  Operating Band Unwanted Emissions</span></p>
+  <div class="zh-tr">OTA 工作频段无用发射</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      </span><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  Transmitter spurious emission</span></i></p>
+  <div class="zh-tr">OTA 发射机杂散发射</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>            
+  OTA General requirement</span></p>
+  <div class="zh-tr">OTA 一般要求</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>            
+  OTA Protection of BS receiver of </span></p>
+  <div class="zh-tr">OTA BS 接收器的保护</div><p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>                
+  </span><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>own
+  or different BS</span></p>
+  <div class="zh-tr">自己的或不同的 BS</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>            
+  OTA Additional spurious (coex)</span></p>
+  <div class="zh-tr">OTA 附加杂散（共存）</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>             
+  OTA Co-location</span></p>
+  <div class="zh-tr">OTA 主机托管</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  transmitter intermodulation</span></p>
+  <div class="zh-tr">OTA发射机互调</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  sensitivity</span></p>
+  <div class="zh-tr">OTA灵敏度</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  receiver sensitivity level</span></p>
+  <div class="zh-tr">OTA接收灵敏度等级</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  dynamic range</span></p>
+  <div class="zh-tr">OTA动态范围</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><i><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  in-band selectivity and blocking</span></i></p>
+  <div class="zh-tr">OTA 带内选择性和阻塞</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>     
+  </span><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  ACS</span></p>
+  </td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>      
+  OTA In-band blocking</span></p>
+  <div class="zh-tr">OTA 带内阻塞</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  out of band blocking</span></p>
+  <div class="zh-tr">OTA 带外阻塞</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  receiver spurious emissions</span></p>
+  <div class="zh-tr">OTA 接收器杂散发射</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  receiver intermodulation</span></p>
+  <div class="zh-tr">OTA接收机互调</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="274" valign="top" style="width:205.3pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="TAL" style="vertical-align:baseline"><span style='font-size:10.0pt;font-family:"Times New Roman",serif'>OTA
+  in channel selectivity</span></p>
+  <div class="zh-tr">OTA 通道选择性</div></td>
+  <td width="142" valign="top" style="width:106.3pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAC" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.75pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="TAL" style="vertical-align:baseline"><span style="font-size:10.0pt"> </span></p>
+  </td>
+ </tr>
+</table>
+
+</div><p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><span> </span></p>
+
+<p class="MsoNormal"><b><u><span>Example on how to fill in the above
+table:</span></u></b></p>
+
+<div class="zh-tr">如何填写上表的示例：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>Considering the
+following analysis: </span></p>
+
+<div class="zh-tr">考虑到以下分析：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>The limits and interferer power + offset(s) of
+the following Rx requirements (below 7 GHz) should be re-calculated with the
+conclusion of 6G system parameters (spectrum utilization, channel BW,
+waveform…), based on NR TR 38.817-02 formula, but they don’t need a new
+re-evaluation/study: </span></p>
+
+<div class="zh-tr">应根据 NR TR 38.817-02 公式，根据 6G 系统参数（频谱利用率、信道 BW、波形...）的结论，重新计算以下 Rx 要求（低于 7 GHz）的限制和干扰功率 + 偏移，但它们不需要新的重新评估/研究：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>REFSENS</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>The following requirement should be put “On
+hold” (not studied in the 6G SI, for the time being) – pending on Rel-19/Rel-20
+conclusions</span></p>
+
+<div class="zh-tr">以下要求应“搁置”（暂时不在 6G SI 中研究）——等待 Rel-19/Rel-20 结论</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Spurious Co-location</span></p>
+
+<div class="zh-tr">虚假共置</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>The following requirement should  be considered
+for further study: </span></p>
+
+<div class="zh-tr">进一步研究应考虑以下要求：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>In band blocking</span></p>
+
+<div class="zh-tr">带内阻塞</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>The following requirement should still be
+applicable to 6G BS RF:</span></p>
+
+<div class="zh-tr">以下要求仍应适用于 6G BS RF：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Tx spurious – general requirement</span></p>
+
+<div class="zh-tr">Tx 杂散 – 一般要求</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:0cm"><span> </span></p>
+
+<p class="MsoNormal"><span>The above table would then be filled in
+with the following information: </span></p>
+
+<div class="zh-tr">然后，上表将填写以下信息：</div><div class="w-table-wrap"><table class="MsoTableGrid w-table" border="1" cellspacing="0" cellpadding="0" width="699" style="width:524.25pt;border-collapse:collapse;border:none">
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><b><span style="color:black">5G BS RF requirements</span></b></p>
+  <div class="zh-tr">5G BS RF 要求</div></td>
+  <td width="123" valign="top" style="width:92.1pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><b><span style="color:black">No impact expected, might be reused as is for
+  6G</span></b></p>
+  <div class="zh-tr">预计不会产生影响，可能会按 6G 的原样重复使用</div></td>
+  <td width="161" valign="top" style="width:120.5pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><b><span style="color:black">To be re-evaluated based on system parameters
+  decision for 6G (SU, channel BW, …), following TR </span></b><b><span style="color:black">38.817-02 principles/formula</span></b></p>
+  <div class="zh-tr">根据 6G（SU，通道 BW，...）的系统参数决策重新评估，遵循 TR 38.817-02 原则/公式</div></td>
+  <td width="170" valign="top" style="width:127.6pt;border:solid #000000 1.0pt;border-left:none">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><b><span style="color:black">Would need to be studied in the 6G SI scope</span></b></p>
+  <div class="zh-tr">需要在 6G SI 范围内进行研究</div></td>
+ </tr>
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black">      </span><i><span style="color:black">Transmitter spurious emission</span></i></p>
+  <div class="zh-tr">发射机杂散发射</div></td>
+  <td width="123" valign="top" style="width:92.1pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.6pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black">             General requirement</span></p>
+  <div class="zh-tr">一般要求</div></td>
+  <td width="123" valign="top" style="width:92.1pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black">X</span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.6pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black">              Co-location</span></p>
+  <div class="zh-tr">主机托管</div></td>
+  <td width="123" valign="top" style="width:92.1pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.6pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black">On hold, pending on Rel-19/20 conclusions</span></p>
+  <div class="zh-tr">暂停，等待 Rel-19/20 结论</div></td>
+ </tr>
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black">REFSENS</span></p>
+  </td>
+  <td width="123" valign="top" style="width:92.1pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black">X</span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.6pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><i><span style="color:black">In-band selectivity and blocking</span></i></p>
+  <div class="zh-tr">带内选择性和阻塞</div></td>
+  <td width="123" valign="top" style="width:92.1pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.6pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+ </tr>
+ <tr>
+  <td width="245" valign="top" style="width:184.05pt;border:solid #000000 1.0pt;border-top:none">
+  <p class="MsoListParagraph" style="margin-bottom:6.0pt;text-indent:0cm"><span style="color:black">       </span><span style="color:black">In-band
+  blocking</span></p>
+  <div class="zh-tr">带内阻塞</div></td>
+  <td width="123" valign="top" style="width:92.1pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="161" valign="top" style="width:120.5pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black"> </span></p>
+  </td>
+  <td width="170" valign="top" style="width:127.6pt;border-top:none;border-left:none;border-bottom:solid #000000 1.0pt;border-right:solid #000000 1.0pt">
+  <p class="MsoListParagraph" align="center" style="margin-bottom:6.0pt;text-align:center;text-indent:0cm"><span style="color:black">X + justification</span></p>
+  <div class="zh-tr">X + 理由</div></td>
+ </tr>
+</table>
+
+</div></div></div></section><section class="topic-box" id="m117" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_117.html#chap_bsrf">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2522454</span></div><h2 class="box-title">RAN4 #117</h2><div class="box-sub">WF on [117][103] 6G BS RF and co-existence<br>Agenda item 8.1<span class="sep">·</span>Source: Feature Lead (Ericsson)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42522454"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>Agreements and Way Forward</span></h1>
+
+<div class="zh-tr">协议和前进方向</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>BS RF requirements</span></h2>
+
+<div class="zh-tr">BS RF 要求</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span>Issue 1-1-1: 5G RF requirements applicable to 6G</span></h3>
+
+<div class="zh-tr">问题 1-1-1：适用于 6G 的 5G RF 要求</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement: </span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:3.0pt;text-indent:14.2pt"><span>The following existing 5G BS RF requirements are applicable to 6G BS
+RF at least for the 5G re-farming bands. </span></p>
+
+<div class="zh-tr">以下现有的 5G BS RF 要求至少对于 5G 重耕频段适用于 6G BS RF。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Frequency error</span></p>
+
+<div class="zh-tr">频率误差</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Occupied bandwidth</span></p>
+
+<div class="zh-tr">占用带宽</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Spurious general requirement</span></p>
+
+<div class="zh-tr">杂散一般要求</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Receiver spurious requirement</span></p>
+
+<div class="zh-tr">接收器杂散要求</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span style="font-size:11.0pt"> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.2</span><span>Issue 1-1-2: </span><span>5G RF requirements to be
+re-evaluated without any new study for 6G</span></h3>
+
+<div class="zh-tr">问题 1-1-2：5G RF 要求重新评估，无需对 6G 进行任何新研究</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement</span></b><b><span>:</span></b><span> </span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:14.2pt"><span>The following 5G BS RF requirements would
+need to be re-evaluated based on TR 38.817-02, e.g. the existing formula is
+reused, once the spectrum utilization and channel bandwidths list will be
+decided for 6G. No further study would be needed for those requirements.</span></p>
+
+<div class="zh-tr">以下 5G BS RF 要求需要根据 TR 38.817-02 重新评估，例如一旦 6G 的频谱利用率和信道带宽列表确定，将重复使用现有公式。这些要求不需要进一步研究。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Reference sensitivity</span></p>
+
+<div class="zh-tr">参考灵敏度</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:7.2pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Receiver intermodulation</span></p>
+
+<div class="zh-tr">接收机互调</div><p class="MsoNormal" style="margin-top:0cm;margin-right:0cm;margin-bottom:7.2pt;margin-left:14.2pt;text-indent:14.2pt"><span>And at least for the 5G
+re-farming bands:</span></p>
+
+<div class="zh-tr">至少对于 5G 重耕频段来说：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Sensitivity (OTA)</span></p>
+
+<div class="zh-tr">灵敏度（OTA）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:7.2pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Dynamic Range</span></p>
+
+<div class="zh-tr">动态范围</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:3.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>In channel </span><span>s</span><span>electivity</span></p>
+
+<div class="zh-tr">通道选择性</div><span style='font-size:9.0pt;font-family:"Arial",sans-serif'><br clear="all">
+</span>
+
+<p class="MsoNormal" style="margin-bottom:0cm"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.3</span><span>Issues 1-1-3 to 1-1-12: BS RF requirements to be studied</span></h3>
+
+<div class="zh-tr">问题1-1-3至1-1-12：需要研究的BS RF要求</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>A</span></b><b><span>greement: </span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>The following
+BS RF requirements will be studied during the 6G SI: </span></p>
+
+<div class="zh-tr">在 6G SI 期间将研究以下 BS RF 要求：</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:6.55pt"><span style="display:inline-block;text-indent:0;min-width:1.1em" class="w-mark">-</span><span>1st priority:</span></p>
+
+<div class="zh-tr">第一优先级：</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>EVM, detailed scope to be further discussed:</span></p>
+
+<div class="zh-tr">EVM，详细范围待进一步讨论：</div><p class="MsoListParagraph" style="margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>For new 6G modulation </span></p>
+
+<div class="zh-tr">对于新的 6G 调制</div><p class="MsoListParagraph" style="margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>Study + measurement methodologies </span></p>
+
+<div class="zh-tr">研究+测量方法</div><p class="MsoListParagraph" style="margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>More pragmatic EVM requirement framework (e.g.,
+MIMO layers dependent framework, other considerations are not precluded)</span></p>
+
+<div class="zh-tr">更务实的EVM需求框架（例如MIMO层依赖框架，不排除其他考虑）</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>In-band and Out of band blocking</span></p>
+
+<div class="zh-tr">带内和带外阻塞</div><p class="MsoListParagraph" style="margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>Reconsidering approach taken for UTRA </span></p>
+
+<div class="zh-tr">重新考虑 UTRA 采取的方法</div><p class="MsoListParagraph" style="margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>For bands in upper FR1 and/or for new 6G bands
+only.</span></p>
+
+<div class="zh-tr">仅适用于上部 FR1 频段和/或新 6G 频段。</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Protection of the BS receiver of own or
+different BS</span></p>
+
+<div class="zh-tr">保护自己或不同BS的BS接收器</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>OBUE for wider channel BW</span></p>
+
+<div class="zh-tr">OBUE 用于更宽的通道 BW</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Time alignment error</span></p>
+
+<div class="zh-tr">时间对齐错误</div><p class="MsoListParagraph" style="margin-left:60.6pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span>2nd priority:</span></p>
+
+<div class="zh-tr">第二优先级：</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>BS output power </span></p>
+
+<div class="zh-tr">BS输出功率</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>RE power control dynamic range </span></p>
+
+<div class="zh-tr">RE功率控制动态范围</div><p class="MsoListParagraph" style="margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Total power dynamic range </span></p>
+
+<div class="zh-tr">总功率动态范围</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Transmit ON/OFF, only for new 6G bands</span></p>
+
+<div class="zh-tr">传输ON/OFF，仅适用于新的6G频段</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>ACLR absolute limit clarification </span></p>
+
+<div class="zh-tr">ACLR绝对极限澄清</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span>The 1st
+priority means the technical discussion should start from next meeting, focus
+will be on these 1st priority topics.</span></p>
+
+<div class="zh-tr">第一优先级意味着技术讨论应从下次会议开始，重点将放在这些第一优先级主题上。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>The 2nd
+priority means tdoc could be submitted from next meeting but the discussion
+will only happen if there is time left during the meetings. </span></p>
+
+<div class="zh-tr">第二优先级意味着 tdoc 可以从下次会议开始提交，但只有在会议期间有剩余时间时才会进行讨论。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>Note: SBFD
+related requirements (e.g., In-channel adjacent subband leakage for SBFD, In-channel
+adjacent subband blocking for SBFD, etc.) to be considered by leveraging the
+Rel-19 and Rel-20 outcomes.</span></p>
+
+<div class="zh-tr">注：SBFD 相关要求（例如，SBFD 的信道内相邻子带泄漏、SBFD 的信道内相邻子带阻塞等）要通过利用 Rel-19 和 Rel-20 结果来考虑。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>Requirements for cmWave bands</span></h2>
+
+<div class="zh-tr">厘米波段的要求</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.2.1</span><span>Issue 1-2-1: Conducted requirements and FR2 like methodology</span></h3>
+
+<div class="zh-tr">问题 1-2-1：执行要求和类似 FR2 的方法</div><p class="MsoNormal"><b><span>Agreement: </span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>For bands in
+the 5-8 GHz:</span></p>
+
+<div class="zh-tr">对于 5-8 GHz 中的频段：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span>Conducted and OTA requirements will be studied.</span></p>
+
+<div class="zh-tr">进行了OTA要求的研究。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span>FFS if similar approach as FR2 could be used
+(e.g. single declared sensitivity).</span></p>
+
+<div class="zh-tr">FFS 如果可以使用与 FR2 类似的方法（例如单个声明的灵敏度）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:0cm"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.2.2</span><span>Issue 1-2-2: RF requirements to be studied for bands above 7 GHz</span></h3>
+
+<div class="zh-tr">问题 1-2-2：7 GHz 以上频段需要研究的 RF 要求</div><p class="MsoNormal"><b><span>Way Forward: </span></b></p>
+
+<div class="zh-tr">后续方向（Way forward）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>The following
+list of requirements for bands above 7 GHz would be considered:</span></p>
+
+<div class="zh-tr">将考虑以下 7 GHz 以上频段的要求列表：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span>If RAN4 agrees to redo coexistence study for
+~7GHz: </span></p>
+
+<div class="zh-tr">如果 RAN4 同意重做 ~7GHz 的共存研究：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>ACLR/ACS</span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>BS Rx requirements based on coexistence results,
+including ICS.</span></p>
+
+<div class="zh-tr">BS Rx 要求基于共存结果，包括 ICS。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>Dynamic range</span></p>
+
+<div class="zh-tr">动态范围</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span>For further discussion: </span></p>
+
+<div class="zh-tr">进一步讨论：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>RE power control dynamic range</span></p>
+
+<div class="zh-tr">RE功率控制动态范围</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>Transmit On/Off power requirements</span></p>
+
+<div class="zh-tr">发射开/关功率要求</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:0cm"><span> </span></p>
+
+<p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:0cm"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.3</span><span>Coexistence studies</span></h2>
+
+<div class="zh-tr">共存研究</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.1</span><span>Issue 2-1-1: Coexistence studies</span></h3>
+
+<div class="zh-tr">问题 2-1-1：共存研究</div><p class="MsoNormal"><b><span>Agreement on the 6G coexistence study</span></b></p>
+
+<div class="zh-tr">关于6G共存研究的协议</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:14.2pt;text-indent:0cm"><span>Prioritized scenario: ~7
+GHz including n104, Urban Macro, PC2 UE (FFS if PC3 and/or PC1.5 or PC1 will be
+considered).</span></p>
+
+<div class="zh-tr">优先场景：~7 GHz，包括 n104、Urban Macro、PC2 UE（如果考虑 PC3 和/或 PC1.5 或 PC1，则为 FFS）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:14.2pt;text-indent:0cm"><span>It is for further
+discussion on the necessity of the new 6G coexistence study.</span></p>
+
+<div class="zh-tr">有待进一步讨论新的6G共存研究的必要性。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:14.2pt;text-indent:0cm"><span>The companies who propose
+not to introduce the new 6G coexistence study are encouraged to provide the
+justification, including how the conclusions of the existing study can be
+extended to 6G scenarios and how it will impact to extend the existing 5G requirements
+to 6G.</span></p>
+
+<div class="zh-tr">鼓励建议不引入新的 6G 共存研究的公司提供理由，包括如何将现有研究的结论扩展到 6G 场景，以及将现有的 5G 要求扩展到 6G 会产生什么影响。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:14.2pt;text-indent:0cm"><span>Interested companies who
+propose to introduce the new 6G coexistence study are encouraged to </span></p>
+
+<div class="zh-tr">鼓励有兴趣提出引入新的 6G 共存研究的公司</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Identify the key assumptions differences
+(comparing to the assumptions </span><span>a</span><span>nd
+works done in TR 38.921 for </span><span>6.425-7.125GHz and TR
+38.922 for 7.125 – 8.4 GHz).</span></p>
+
+<div class="zh-tr">确定关键假设差异（与 6.425-7.125GHz 的 TR 38.921 和 7.125 – 8.4 GHz 的 TR 38.922 中的假设和工作进行比较）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Identify the potential impacts on the
+conclusions of previous coexistence studies if any (e.g. how much ACLR</span><span>/ACS</span><span> </span><span>difference</span><span> is expected).</span></p>
+
+<div class="zh-tr">确定对先前共存研究结论的潜在影响（如果有的话）（例如，预计 ACLR/ACS 差异有多大）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:70.9pt;text-indent:-14.2pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:14.20pt" class="w-mark">○</span><span>Identify the next steps (e.g. update existing
+requirements? New requirements/new type? Regulation impacts?).</span></p>
+
+<div class="zh-tr">确定后续步骤（例如更新现有要求？新要求/新类型？法规影响？）。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:70.9pt;text-indent:-14.2pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:14.20pt" class="w-mark">○</span><span>Identify specific band/ frequence range (e.g.,
+n104 and/or 7.125 – 8.4 GHz frequency range)</span></p>
+
+<div class="zh-tr">识别特定频段/频率范围（例如，n104 和/或 7.125 – 8.4 GHz 频率范围）</div><p class="MsoNormal" style="margin-left:28.4pt"><span>Other scenarios
+(e.g. Urban micro, Indoor hotspot, Dense urban, …) are not precluded but the
+interested companies are encouraged to justify why the proposed scenario(s)
+would be more stringent comparing to Urban Macro, impacting the coexistence
+study results.</span></p>
+
+<div class="zh-tr">不排除其他情景（例如城市微观、室内热点、密集城市等），但鼓励感兴趣的公司证明为什么所提出的情景比城市宏观更为严格，从而影响共存研究结果。</div><p class="MsoNormal" style="margin-left:14.2pt;text-indent:.05pt"><span>Note: Coexistence study for less than 1 GHz is on hold.</span></p>
+
+<div class="zh-tr">注：少于 1 个 GHz 的共存研究已暂停。</div><span style='font-size:10.0pt;font-family:"Times New Roman",serif'><br clear="all">
+</span>
+
+<p class="MsoNormal" style="margin-bottom:0cm"><span> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.4</span><span>NTN aspects</span></h2>
+
+<div class="zh-tr">NTN方面</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.4.1</span><span>Issue 3-1-3: NTN-NTN RF coexistence scenarios</span></h3>
+
+<div class="zh-tr">问题3-1-3：NTN-NTN RF共存场景</div><p class="MsoNormal"><b><span>Agreement: </span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal"><span>The following coexistence studies are
+considered for the 6G SI with the motivation and needs of such study to be
+discussed and clarified:</span></p>
+
+<div class="zh-tr">6G SI 考虑进行以下共存研究，此类研究的动机和需求有待讨论和澄清：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">1-</span><span>NTN-NTN coexistence - S-band</span></p>
+
+<div class="zh-tr">NTN-NTN 共存 - S 波段</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">2-</span><span>NTN-TN coexistence: New satellite orbit MEO for S-/Ku-/Ka-band</span></p>
+
+<div class="zh-tr">NTN-TN 共存：S/Ku/Ka 频段的新卫星轨道 MEO</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">3-</span><span>NTN and TN coverage overlap – adjacent channel – ~2 GHz</span><span> </span></p>
+
+<div class="zh-tr">NTN 和 TN 覆盖重叠 – 相邻信道 – ~2 GHz</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:0cm"><span>Study performance
+impacts based on existing requirements.</span></p>
+
+<div class="zh-tr">根据现有要求研究性能影响。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">4-</span><span>NTN-TN coexistence: New satellite orbit vLEO for S-band</span></p>
+
+<div class="zh-tr">NTN-TN 共存：S 频段的新卫星轨道 vLEO</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">5-</span><span>NTN-TN coexistence: New 6G C-band considering LEO600 and GEO</span></p>
+
+<div class="zh-tr">NTN-TN 共存：考虑 LEO600 和 GEO 的新 6G C 频段</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">6-</span><span>NTN-TN coexistence: New 6G Q/V-band considering LEO600 and GEO</span></p>
+
+<div class="zh-tr">NTN-TN 共存：考虑 LEO600 和 GEO 的新 6G Q/V 频段</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:0cm"><span> </span></p>
+
+<p class="MsoNormal"><span>The priority order for #2 to #6 will be decided
+in RAN4#118 meeting.</span></p>
+
+<div class="zh-tr">#2到#6的优先顺序将在RAN4#118会议上决定。</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.4.2</span><span>Issue 3-2-1: SAN RF requirements to be studied</span></h3>
+
+<div class="zh-tr">问题3-2-1：需要研究的SAN RF要求</div><p class="MsoNormal"><b>Agreement: </b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>1st priority:</span></p>
+
+<div class="zh-tr">第一优先级：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Time Alignment Error  </span></p>
+
+<div class="zh-tr">时间对准错误</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Frequency error based on non-ideal feeder link,
+… </span></p>
+
+<div class="zh-tr">基于非理想馈线链路的频率误差，……</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Modulation quality based on real world
+experience from SAN development, SAN PA models + EVM improvement </span></p>
+
+<div class="zh-tr">调制质量基于 SAN 开发、SAN PA 模型 + EVM 改进的实际经验</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Total power dynamic range, based on evolved SAN
+architecture, PA model, waveform </span></p>
+
+<div class="zh-tr">总功率动态范围，基于演进的SAN架构，PA模型，波形</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:-18.0pt"><span style='font-family:"Arial",sans-serif;display:inline-block;text-indent:0;width:18.00pt' class="w-mark">-</span><span>2nd priority (will be discussed only if time
+left in next meetings):</span></p>
+
+<div class="zh-tr">第二优先事项（仅在下次会议剩余时间时讨论）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>RE power control dynamic range, based on
+waveform and PA model </span></p>
+
+<div class="zh-tr">RE 功率控制动态范围，基于波形和 PA 模型</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Additional spurious coexistence (NTN/NTN
+coexistence) </span></p>
+
+<div class="zh-tr">附加杂散共存（NTN/NTN 共存）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Receiver sensitivity level based on new channel
+models </span></p>
+
+<div class="zh-tr">基于新通道模型的接收器灵敏度级别</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Dynamic range based on new channel models </span></p>
+
+<div class="zh-tr">基于新通道模型的动态范围</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>In band blocking for corner SAN – SAN cases </span></p>
+
+<div class="zh-tr">角 SAN – SAN 情况的带内阻塞</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Out of band blocking for corner SAN – SAN cases </span></p>
+
+<div class="zh-tr">角落 SAN – SAN 情况的带外阻塞</div><p class="MsoNormal"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><span>The 1st
+priority means the technical discussion should start from next meeting, focus
+will be on these 1st priority topics.</span></p>
+
+<div class="zh-tr">第一优先级意味着技术讨论应从下次会议开始，重点将放在这些第一优先级主题上。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>The 2nd
+priority means tdoc could be submitted from next meeting but the discussion
+will only happen if there is time left during the meetings. </span></p><div class="zh-tr">第二优先级意味着 tdoc 可以从下次会议开始提交，但只有在会议期间有剩余时间时才会进行讨论。</div></div></div></section><section class="topic-box" id="m118" data-extra=""><div class="box-head"><a class="box-link" href="bilingual_meeting_118.html#chap_bsrf">本次会议议题 →</a><div class="box-tags"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2602282</span></div><h2 class="box-title">RAN4 #118</h2><div class="box-sub">WF on [118][103] 6G BS RF and co-existence<br>Agenda item 8.1<span class="sep">·</span>Source: Feature Lead (Ericsson)<span class="sep">·</span>Document for: Approval</div></div><div class="box-body"><div class="wbody" id="doc_R42602282"><div style="border:none;border-top:solid #000000 1.5pt">
+
+<h1><span style="display:inline-block;text-indent:0;width:21.60pt" class="w-mark">1</span><span>Agreements and Way Forward</span></h1>
+
+<div class="zh-tr">协议和前进方向</div></div>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.1</span><span>BS RF requirements</span></h2>
+
+<div class="zh-tr">BS RF 要求</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.1.1</span><span>Issue 2-1-1: </span><span style="font-size:12.0pt">Coexistence
+study for ~7 GHz</span></h3>
+
+<div class="zh-tr">问题 2-1-1：~7 GHz 的共存研究</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement: </span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>In the 6G SI scope, RAN4 will do coexistence
+study for ~7 GHz:</span></p>
+
+<div class="zh-tr">在 6G SI 范围内，RAN4 将为 ~7 GHz 进行共存研究：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>RAN4 acknowledges the studies done in TR 38.922
+and that the objective of this coexistence study to complement on what was
+communicated to ITU-R WP 5D in R4-2414302 </span></p>
+
+<div class="zh-tr">RAN4 承认 TR 38.922 中所做的研究，并且这项共存研究的目的是补充 R4-2414302 中向 ITU-R WP 5D 传达的内容</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>List of aspects that might be studied during the
+coexistence study: </span></p>
+
+<div class="zh-tr">共存研究期间可能研究的方面列表：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Parameters:</span></p>
+
+<div class="zh-tr">参数：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>HPUE power class (i.e., PC1 or PC2/PC1.5 UEs)</span></p>
+
+<div class="zh-tr">HPUE 功率等级（即 PC1 或 PC2/PC1.5 UE）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>BS vertical coverage range</span></p>
+
+<div class="zh-tr">BS垂直覆盖范围</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>UL power control parameters</span></p>
+
+<div class="zh-tr">UL电源控制参数</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>BS antenna parameters </span></p>
+
+<div class="zh-tr">BS天线参数</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>SNR range and other parameters for throughput
+evaluation of higher order modulations</span></p>
+
+<div class="zh-tr">用于高阶调制吞吐量评估的 SNR 范围和其他参数</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>&gt;100MHz Channel BWs</span></p>
+
+<div class="zh-tr">&gt;100MHz 信道带宽</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>UE antenna pattern</span></p>
+
+<div class="zh-tr">UE 天线方向图</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>Other parameters are not precluded</span></p>
+
+<div class="zh-tr">不排除其他参数</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:96.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Scenario: Urban macro (prioritized scenario)</span></p>
+
+<div class="zh-tr">场景：城市宏观（优先场景）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:132.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">▪</span><span>Other scenarios are not precluded</span></p>
+
+<div class="zh-tr">不排除其他场景</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Assumptions and methodology updates: to be
+finalized by RAN4#119 meeting</span></p>
+
+<div class="zh-tr">假设和方法更新：由 RAN4#119 会议最终确定</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:60.6pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">•</span><span>Outcomes for HPUE should strive to keep consistent
+with the outcomes from the former studies for PC3 UE</span></p>
+
+<div class="zh-tr">HPUE 的结果应努力与 PC3 UE 之前研究的结果保持一致</div><span style='font-size:11.0pt;font-family:"Times New Roman",serif'><br clear="all">
+</span>
+
+<p class="MsoNormal" style="margin-bottom:0cm"><span style="font-size:11.0pt"> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.2</span><span>NTN aspects</span></h2>
+
+<div class="zh-tr">NTN方面</div><h3><span style="font-size:12.0pt;display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.2.1</span><span style="font-size:12.0pt">Issue 3-1-1: NTN coexistence
+studies – priority settings</span></h3>
+
+<div class="zh-tr">问题 3-1-1：NTN 共存研究 – 优先级设置</div><p class="MsoNormal"><b><span>Agreement:</span></b></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal"><span>At least MEO will be studied. The example
+bands can include, but not limited to, Ku Ka and/or L-band.</span></p>
+
+<div class="zh-tr">至少会研究MEO。示例频带可以包括但不限于Ku Ka和/或L频带。</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement</span></b><b><span>:</span></b><span> </span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span>The following
+priorities have been set for the NTN coexistence studies: </span></p>
+
+<div class="zh-tr">NTN 共存研究已确定以下优先事项：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">1-</span><span>Priority #1: NTN-NTN coexistence – S-band (agreed in RAN4#117)</span></p>
+
+<div class="zh-tr">优先级 #1：NTN-NTN 共存 – S 频段（在 RAN4#117 中达成一致）</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">a.</span><span>The DL-UL scenarios are put on hold, waiting for
+RAN clarification on the same topic.</span></p>
+
+<div class="zh-tr">DL-UL 场景被搁置，等待 RAN 对同一主题的澄清。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">b.</span><span>The DL-DL scenarios will be studied from next RAN4#118bis meeting.</span></p>
+
+<div class="zh-tr">DL-DL 场景将从下一次 RAN4#118bis 会议开始研究。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">2-</span><span>Priority #2: satellite orbit MEO for L-/Ku-/Ka-band </span></p>
+
+<div class="zh-tr">优先级#2：L-/Ku-/Ka 频段的卫星轨道 MEO</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">3-</span><span>Priority #3: Q/V band</span></p>
+
+<div class="zh-tr">优先事项#3：Q/V 频段</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">4-</span><span>Priority #4: C-band</span></p>
+
+<div class="zh-tr">优先事项#4：C 波段</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">5-</span><span>Priority #5: vLEO</span></p>
+
+<div class="zh-tr">优先事项#5：vLEO</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:0cm"><span> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Way Forward:</span></b></p>
+
+<div class="zh-tr">后续方向（Way forward）：</div><p class="MsoNormal" style="margin-bottom:6.0pt"><span> Study on NTN
+and TN coverage overlap – adjacent channel – ~2 GHz :</span></p>
+
+<div class="zh-tr">NTN 和 TN 覆盖重叠的研究 – 相邻信道 – ~2 GHz ：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:36.0pt;text-indent:-18.0pt"><span style="display:inline-block;text-indent:0;width:18.00pt" class="w-mark">-</span><span>Proponents of this study are encouraged to:</span></p>
+
+<div class="zh-tr">鼓励这项研究的支持者：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Further detailed which aspects and which
+parameters they would like to further study.</span></p>
+
+<div class="zh-tr">进一步详细说明他们希望进一步研究哪些方面和哪些参数。</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span>Early evidence (e.g. preliminary results) of the
+expected gains that would motivate studying again this scenario.</span></p>
+
+<div class="zh-tr">预期收益的早期证据（例如初步结果）将激励再次研究这种情况。</div><p class="MsoNormal" style="margin-bottom:0cm"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<p class="MsoNormal" style="margin-bottom:0cm"><span style='font-size:9.0pt;font-family:"Arial",sans-serif'> </span></p>
+
+<h2><span style="display:inline-block;text-indent:0;width:28.80pt" class="w-mark">1.3</span><span>AAS BS below 1 GHz</span></h2>
+
+<div class="zh-tr">AAS BS 低于 1 GHz</div><h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.1</span><span>Issue 4-1-2: Antenna model</span></h3>
+
+<div class="zh-tr">问题4-1-2：天线模型</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement</span></b><b><span>:</span></b><span> </span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoNormal"><span>For an AAS BS operating within 694 to 960
+MHz, the AAS BS array antenna model described in TR 38.922 shall be used.</span></p>
+
+<div class="zh-tr">对于在 694 至 960 MHz 范围内运行的 AAS BS，应使用 TR 38.922 中描述的 AAS BS 阵列天线模型。</div><p class="MsoNormal"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.2</span><span>Issue 4-1-3: Element parameters</span></h3>
+
+<div class="zh-tr">问题 4-1-3：元素参数</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement</span></b><b><span>:</span></b><span> </span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Front-to-back ratio:  <i>Am = </i>30dB</span></p>
+
+<div class="zh-tr">前后比：Am=30dB</div><p class="MsoListParagraph" style="margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Side-lobe suppression: <i>SLAv</i> = 30 dB  </span></p>
+
+<div class="zh-tr">旁瓣抑制：SLAv = 30 dB</div><p class="MsoListParagraph" style="margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Horizontal half power beamwidth:</span><span style='font-size:9.0pt;font-family:"Arial",sans-serif;color:black'> </span><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif">φ</span><sub><span style="color:black">3dB</span></sub><span style="color:black"> </span><span style="color:black">= 90 deg</span></p>
+
+<div class="zh-tr">水平半功率波束宽度： φ3dB = 90 deg</div><p class="MsoListParagraph" style="margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Vertical half power beamwidth:</span><span style='font-size:9.0pt;font-family:"Arial",sans-serif;color:black'> </span><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif">θ</span><sub><span style="color:black">3dB </span></sub><span style="color:black">= 65 deg</span><span style="color:black"> </span></p>
+
+<div class="zh-tr">垂直半功率波束宽度：θ3dB = 65 度</div><p class="MsoNormal" style="text-indent:14.2pt"><span style="color:black"> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.3</span><span>Issue 4-1-4: Element separation parameters</span></h3>
+
+<div class="zh-tr">问题 4-1-4：元素分离参数</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement</span></b><b><span>:</span></b><span> </span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Vertical element separation
+in sub-array: d<sub>v,sub</sub>=0.7</span><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif">λ</span></p>
+
+<div class="zh-tr">子阵列中垂直元素间隔：dv,sub=0.7λ</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Horizontal sub-array
+separation: d<sub>h</sub>=0.5</span><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif">λ</span></p>
+
+<div class="zh-tr">水平子阵间隔：dh=0.5λ</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Vertical sub-array
+separation: d<sub>v</sub>=M<sub>sub * </sub>d<sub>v,sub</sub></span></p>
+
+<div class="zh-tr">垂直子数组间隔：dv=Msub * dv,sub</div><p class="MsoNormal" style="text-indent:14.2pt"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.4</span><span>Issue 4-1-4: Element separation parameters</span></h3>
+
+<div class="zh-tr">问题 4-1-4：元素分离参数</div><p class="MsoNormal"><b><span>Way forward:</span></b></p>
+
+<div class="zh-tr">后续方向（Way forward）：</div><p class="MsoNormal"><span>2 options to be further discussed in next
+RAN4#118bis meeting:</span></p>
+
+<div class="zh-tr">下一次 RAN4#118bis 会议将进一步讨论 2 个选项：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 1: </span><span style="color:black">M<sub>sub</sub>=4 </span></p>
+
+<div class="zh-tr">选项1：Msub=4</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Option 2: M<sub>sub</sub>=5 </span></p>
+
+<div class="zh-tr">选项2：Msub=5</div><p class="MsoListParagraph" style="margin-left:36.0pt;text-indent:0cm"><span> </span></p>
+
+<h3><span style="display:inline-block;text-indent:0;width:36.00pt" class="w-mark">1.3.5</span><span>Issue 4-1-6: Array parameter values</span></h3>
+
+<div class="zh-tr">问题 4-1-6：数组参数值</div><p class="MsoNormal" style="margin-bottom:6.0pt"><b><span>Agreement</span></b><b><span>:</span></b><span> </span></p>
+
+<div class="zh-tr">达成一致（Agreement）：</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Number of sub-array rows in
+array: M = 2 </span></p>
+
+<div class="zh-tr">数组中子数组的行数：M = 2</div><p class="MsoListParagraph" style="margin-top:0cm;margin-right:0cm;margin-bottom:6.0pt;margin-left:72.0pt;text-indent:-18.0pt"><span style="color:black;font-family:'Segoe UI Symbol','Arial Unicode MS',Arial,sans-serif;display:inline-block;text-indent:0;width:18.00pt" class="w-mark">○</span><span style="color:black">Number of sub-array columns
+in array N=4</span></p><div class="zh-tr">数组 N=4 中的子数组列数</div></div></div></section><div class="nav-foot"><a href="bilingual_chapter_ota.html">← 上一议题：6G_testability_OTA</a><a href="bilingual_chapter_sensing.html">下一议题：6G sensing →</a></div></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function normTxt(s){return (s||'').toLowerCase().replace(/\s+/g,' ');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlightEl(el, re, splitRe){
+  var nodes=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p)return NodeFilter.FILTER_REJECT;
+      var tag=p.nodeName;
+      if(tag==='SCRIPT'||tag==='STYLE'||tag==='MARK'||tag==='TEXTAREA'||tag==='INPUT')return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  },false);
+  while(tw.nextNode())nodes.push(tw.currentNode);
+  var count=0;
+  nodes.forEach(function(node){
+    var txt=node.nodeValue;
+    if(!txt||!re.test(txt))return;
+    var frag=document.createDocumentFragment(),last=0,m;
+    splitRe.lastIndex=0;
+    while((m=splitRe.exec(txt))!==null){
+      if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+      frag.appendChild(mk);count++;last=m.index+m[0].length;
+      if(m[0].length===0)splitRe.lastIndex++;
+    }
+    if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+    if(node.parentNode)node.parentNode.replaceChild(frag,node);
+  });
+  return count;
+}
+function initSearch(){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('.topic-box'));
+  var isIndex=boxes.length===0;
+  boxes.forEach(function(b){b.dataset.search=normTxt(b.textContent+' '+(b.getAttribute('data-extra')||''));});
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card[data-search]'));
+  cards.forEach(function(c){c.dataset.search=normTxt(c.dataset.search+' '+c.textContent);});
+  var sbox=document.getElementById('sbox');
+  if(!sbox)return;
+  function apply(){
+    clearHits();
+    var q=normTxt(sbox.value).trim();
+    var terms=q?q.split(' ').filter(Boolean):[];
+    var shown=0, total=0, marks=0;
+    var items=isIndex?cards:boxes;
+    total=items.length;
+    var re=null,splitRe=null;
+    if(terms.length){
+      re=new RegExp(terms.map(escRe).join('|'),'i');
+      splitRe=new RegExp('('+terms.map(escRe).join('|')+')','gi');
+    }
+    items.forEach(function(it){
+      var hay=it.dataset.search||'';
+      var ok=!terms.length||terms.every(function(t){return hay.indexOf(t)>=0;});
+      it.style.display=ok?'':'none';
+      if(ok){
+        shown++;
+        if(re){marks+=highlightEl(it,re,splitRe);}
+      }
+      if(!isIndex){
+        it.classList.toggle('hit',!!(terms.length&&ok));
+      }
+    });
+    if(isIndex){
+      // hide empty sections? keep sections, cards hidden individually
+      document.querySelectorAll('.card[data-search]').forEach(function(c){c.classList.toggle('hit',!!(terms.length&&c.style.display!=='none'));});
+    }else{
+      // hide sidebar links whose target is hidden
+      document.querySelectorAll('.sidebar a[href^="#"]').forEach(function(a){
+        var tgt=document.getElementById(a.getAttribute('href').slice(1));
+        if(tgt&&tgt.classList.contains('topic-box')){a.style.display=(tgt.style.display==='none')?'none':'';}
+      });
+    }
+    var st=document.getElementById('statline');
+    if(st)st.textContent=terms.length?('显示 '+shown+' / '+total+(isIndex?' 张卡片':' 个议题框')+' · 高亮 '+marks+' 处'):'';
+    var nr=document.getElementById('noresult');
+    if(nr)nr.style.display=(terms.length&&shown===0)?'block':'none';
+  }
+  sbox.addEventListener('input',apply);
+  sbox.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sbox.value='';apply();}});
+  apply();
+  // scroll spy for sidebar
+  var anchors=Array.prototype.slice.call(document.querySelectorAll('.sidebar a[href^="#"]'));
+  if(anchors.length){
+    var targets=anchors.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+    function update(){
+      var y=window.scrollY+90, best=-1;
+      targets.forEach(function(t,i){if(t&&t.offsetTop<=y)best=i;});
+      anchors.forEach(function(a,i){a.classList.toggle('active',i===best);});
+    }
+    window.addEventListener('scroll',update,{passive:true});
+    update();
+  }
+}
+document.addEventListener('DOMContentLoaded',initSearch);
+</script></body></html>
